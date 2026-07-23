@@ -4,52 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- ════════════════════════════════════════════════════════════════
-    👉 À MODIFIER : titre de l'onglet et description Google
-    ═══════════════════════════════════════════════════════════════ -->
-<title> Celina AIT BOUALI </title>
-<meta name="description" content="Développeuse web à Paris. Je conçois des applications rapides et accessibles, du schéma de base de données à l'interface.">
+<title>Celina Ait Bouali — Technicienne systèmes, réseaux &amp; cloud</title>
+<meta name="description" content="Technicienne systèmes, réseaux et cloud à Ivry-sur-Seine. Virtualisation VMware et Nutanix, sauvegarde Veeam, supervision Zabbix. Recherche une alternance.">
 
-<!-- Aperçu quand on partage le lien (LinkedIn, Slack, Discord…) -->
-<meta property="og:title" content="Celina AIT BOUALI ">
-<meta property="og:description" content="Technicienne data protection chez SPIE ICS - A la recherche d'une alternance ">
-<meta property="og:type" content="website">
-<!-- <meta property="og:image" content="https://Celinaaitbouali.github.io/apercu.png"> -->
+<meta property="og:title" content="Celina Ait Bouali — Technicienne systèmes, réseaux & cloud">
+<meta property="og:description" content="Virtualisation, sauvegarde, supervision. Deux ans d'alternance. Je cherche mon alternance de Bachelor.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://celinaaitbouali.github.io/">
+<!-- 👉 Plus tard : déposez une image apercu.png (1200×630) dans le dépôt et décommentez -->
+<!-- <meta property="og:image" content="https://celinaaitbouali.github.io/apercu.png"> -->
 
-<!-- Favicon intégré : pas de fichier à téléverser. Changez la lettre et la couleur. -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%232438E8'/><text x='50' y='72' font-family='sans-serif' font-size='62' font-weight='800' fill='%23EDEDE7' text-anchor='middle'>C</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23C41F5F'/><text x='50' y='73' font-family='Verdana,sans-serif' font-size='58' font-weight='bold' fill='%23FFF3E9' text-anchor='middle'>C</text></svg>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-/* ════════════════════════════════════════════════════════════════
-  1. LES RÉGLAGES — changez ces valeurs pour tout reskinner
-  ════════════════════════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════════════════════════
+   1. LES RÉGLAGES — changez ces valeurs pour tout re-colorier
+   ══════════════════════════════════════════════════════════════════ */
 :root{
-  --papier:      #EDEDE7;   /* fond de page */
-  --papier-2:    #E4E4DC;   /* fond secondaire */
-  --encre:       #15191F;   /* texte principal */
-  --encre-doux:  #565C64;   /* texte secondaire */
-  --trait:       #C9C9BF;   /* filets et bordures */
-  --signal:      #2438E8;   /* couleur d'accent (liens, ticks) */
-  --signal-doux: #DEE2FF;   /* accent très clair (survol) */
-  --vif:         #FF4A17;   /* réservé au point "disponible" */
+  --creme:        #FFF6EE;   /* fond de page */
+  --beige:        #F7E8DA;   /* fond des panneaux */
+  --beige-2:      #EFD9C6;   /* jauges vides, séparateurs */
+  --contour:      #E2C3AC;   /* bordures et ombres portées */
+  --peche:        #FFB185;   /* accent chaud */
+  --peche-fonce:  #F08A55;   /* jauges « en progression » */
+  --framboise:    #C41F5F;   /* accent principal */
+  --framboise-2:  #FFD9E5;   /* fond doux framboise */
+  --prune:        #3B1B2A;   /* texte principal */
+  --prune-doux:   #7C5666;   /* texte secondaire */
 
-  --display: 'Archivo', system-ui, sans-serif;
-  --texte:   'Newsreader', Georgia, serif;
-  --mono:    'JetBrains Mono', ui-monospace, monospace;
+  --display: 'Fredoka', system-ui, sans-serif;
+  --texte:   'Nunito Sans', system-ui, sans-serif;
+  --pixel:   'Silkscreen', monospace;
 
-  --marge: clamp(1.25rem, 4vw, 4rem);
-  --rythme: clamp(4rem, 9vw, 8rem);   /* espace entre les sections */
+  --arrondi: 16px;
+  --marge: clamp(1rem, 4vw, 3rem);
 }
 
-/* ════════════════════════════════════════════════════════════════
+/* ══════════════════════════════════════════════════════════════════
    2. BASE
-   ════════════════════════════════════════════════════════════════ */
+   ══════════════════════════════════════════════════════════════════ */
 *, *::before, *::after{ box-sizing: border-box; }
-
 html{ scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior: auto; }
@@ -57,217 +55,274 @@ html{ scroll-behavior: smooth; }
 }
 
 body{
-  margin:0;
-  background: var(--papier);
-  color: var(--encre);
+  margin: 0;
+  background: var(--creme);
+  color: var(--prune);
   font-family: var(--texte);
-  font-size: clamp(1.0625rem, .4vw + 1rem, 1.1875rem);
-  line-height: 1.65;
+  font-size: clamp(1rem, .3vw + .95rem, 1.0625rem);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  /* Damier très discret, comme un fond de plateau de jeu */
+  background-image:
+    radial-gradient(var(--beige) 1.2px, transparent 1.3px),
+    radial-gradient(var(--beige) 1.2px, transparent 1.3px);
+  background-size: 34px 34px;
+  background-position: 0 0, 17px 17px;
 }
 
-h1, h2, h3{ font-family: var(--display); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; margin: 0; }
-p{ margin: 0 0 1em; }
+h1, h2, h3{ font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0; }
+
+p{ margin: 0 0 .9em; }
 p:last-child{ margin-bottom: 0; }
 
-a{ color: var(--signal); text-decoration-thickness: 1px; text-underline-offset: .18em; }
-a:hover{ text-decoration-thickness: 2px; }
+a{ color: var(--framboise); font-weight: 600; text-underline-offset: .2em; }
 
-:focus-visible{ outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+:focus-visible{ outline: 3px solid var(--framboise); outline-offset: 3px; border-radius: 4px; }
 
-/* Lien d'évitement pour la navigation au clavier */
+img{ max-width: 100%; display: block; }
+
 .evitement{
-  position: absolute; left: var(--marge); top: -4rem; z-index: 20;
-  background: var(--encre); color: var(--papier);
-  padding: .6rem 1rem; font-family: var(--mono); font-size: .8rem;
-  text-decoration: none; transition: top .18s ease;
+  position: absolute; left: 1rem; top: -5rem; z-index: 60;
+  background: var(--prune); color: var(--creme);
+  padding: .7rem 1.1rem; border-radius: 10px;
+  font-family: var(--pixel); font-size: .7rem; text-decoration: none;
+  transition: top .2s ease;
 }
-.evitement:focus{ top: .75rem; }
+.evitement:focus{ top: 1rem; }
 
-/* Petit label en majuscules, utilisé partout comme repère */
-.etiquette{
-  font-family: var(--mono); font-size: .7rem; font-weight: 500;
-  letter-spacing: .13em; text-transform: uppercase; color: var(--encre-doux);
-}
-
-/* ════════════════════════════════════════════════════════════════
-  3. GABARIT — colonne d'identité fixe + colonne de contenu
-   ════════════════════════════════════════════════════════════════ */
-.page{
-  max-width: 1240px;
-  margin-inline: auto;
-  padding: var(--marge);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 3.5rem;
-}
-@media (min-width: 62rem){
-  .page{
-    grid-template-columns: 15.5rem minmax(0, 1fr);
-    gap: clamp(3rem, 7vw, 7rem);
-    padding-block: 5rem;
-  }
+/* Micro-étiquette pixel, le seul rappel « jeu » dans la typo */
+.pix{
+  font-family: var(--pixel); font-size: .68rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--framboise);
 }
 
-/* ─── Colonne de gauche ─────────────────────────────────────── */
-.identite{ align-self: start; }
-@media (min-width: 62rem){
-  .identite{ position: sticky; top: 5rem; }
+/* ══════════════════════════════════════════════════════════════════
+   3. LE PANNEAU — brique de base, réutilisée partout
+   ══════════════════════════════════════════════════════════════════ */
+.panneau{
+  background: var(--beige);
+  border: 2px solid var(--contour);
+  border-radius: var(--arrondi);
+  box-shadow: 5px 5px 0 var(--contour);
+  padding: clamp(1.1rem, 2.5vw, 1.75rem);
 }
 
-.identite__nom{
-  font-size: clamp(2.1rem, 5vw, 2.6rem);
-  margin-bottom: .5rem;
-}
-.identite__role{
-  font-family: var(--texte); font-style: italic;
-  color: var(--encre-doux); margin-bottom: 1.5rem;
-}
+.page{ max-width: 1080px; margin-inline: auto; padding: var(--marge); }
 
-.dispo{ display: flex; align-items: center; gap: .55rem; margin-bottom: 2rem; }
-.dispo__point{
-  inline-size: .5rem; block-size: .5rem; border-radius: 50%;
-  background: var(--vif); flex: none;
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--vif) 60%, transparent);
-  animation: pouls 2.6s ease-out infinite;
+.section{ margin-top: clamp(3rem, 7vw, 5rem); scroll-margin-top: 6rem; }
+.section__tete{ margin-bottom: 1.5rem; }
+.section__titre{
+  font-size: clamp(1.55rem, 3.5vw, 2.1rem); margin-top: .15rem;
+  display: flex; align-items: center; gap: .7rem;
 }
-@keyframes pouls{
-  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--vif) 55%, transparent); }
-  70%  { box-shadow: 0 0 0 .5rem color-mix(in srgb, var(--vif) 0%, transparent); }
-  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--vif) 0%, transparent); }
+/* Le petit motif pixel devant chaque titre (3 carrés dans une case 2×2) */
+.section__titre::before{
+  content: ''; inline-size: 1.5rem; block-size: 1.5rem; flex: none;
+  background:
+    linear-gradient(var(--framboise) 0 0)   0    0    / 50% 50%,
+    linear-gradient(var(--framboise-2) 0 0) 0    100% / 50% 50%,
+    linear-gradient(var(--peche) 0 0)       100% 100% / 50% 50%;
+  background-repeat: no-repeat;
 }
 
-/* Menu */
-.menu{ border-top: 1px solid var(--trait); margin-bottom: 2rem; }
-.menu a{
-  display: flex; justify-content: space-between; align-items: center;
-  padding: .7rem 0; border-bottom: 1px solid var(--trait);
-  font-family: var(--mono); font-size: .78rem; letter-spacing: .06em;
-  color: var(--encre); text-decoration: none;
+/* ══════════════════════════════════════════════════════════════════
+   4. BARRE DE NAVIGATION — style menu de jeu
+   ══════════════════════════════════════════════════════════════════ */
+.hud{
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--creme) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px solid var(--contour);
 }
-.menu a::after{ content: '→'; opacity: 0; transform: translateX(-.4rem); transition: .18s ease; }
-.menu a:hover{ color: var(--signal); }
-.menu a:hover::after{ opacity: 1; transform: none; }
-.menu a[aria-current="true"]{ color: var(--signal); }
-.menu a[aria-current="true"]::after{ opacity: 1; transform: none; }
+.hud__inner{
+  max-width: 1080px; margin-inline: auto;
+  padding: .6rem var(--marge);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  flex-wrap: wrap;
+}
+.hud__nom{ font-family: var(--display); font-weight: 600; font-size: 1rem; }
+.hud nav{ display: flex; gap: .3rem; flex-wrap: wrap; }
+.hud nav a{
+  font-family: var(--pixel); font-size: .66rem; letter-spacing: .04em;
+  color: var(--prune-doux); text-decoration: none;
+  padding: .45rem .6rem; border-radius: 8px;
+}
+.hud nav a:hover{ background: var(--framboise-2); color: var(--framboise); }
+.hud nav a[aria-current="true"]{ background: var(--framboise); color: var(--creme); }
 
-/* Liens externes */
-.contacts{ display: grid; gap: .55rem; font-family: var(--mono); font-size: .82rem; }
-.contacts a{ text-decoration: none; border-bottom: 1px solid var(--trait); padding-bottom: .3rem; }
-.contacts a:hover{ border-color: var(--signal); }
-
-/* ─── Colonne de droite : la réglette ────────────────────────── */
-.contenu{ min-width: 0; }
-@media (min-width: 48rem){
-  .contenu{ border-left: 1px solid var(--trait); padding-left: clamp(1.5rem, 3vw, 3rem); }
+/* ══════════════════════════════════════════════════════════════════
+   5. CARTE DE PERSONNAGE — l'en-tête, avec la photo
+   ══════════════════════════════════════════════════════════════════ */
+.heros{ margin-top: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1.5rem; }
+@media (min-width: 46rem){
+  .heros{ grid-template-columns: 15rem minmax(0, 1fr); align-items: start; gap: 2rem; }
 }
 
-.bloc{ position: relative; padding-top: var(--rythme); }
-.bloc:first-child{ padding-top: 0; }
-
-/* Le tick sur la réglette, en face de chaque titre de section */
-@media (min-width: 48rem){
-  .bloc__entete::before{
-    content: ''; position: absolute;
-    left: calc(-1 * clamp(1.5rem, 3vw, 3rem) - 1px);
-    inline-size: clamp(1rem, 2vw, 1.75rem); block-size: 1px;
-    background: var(--signal); top: .55rem;
-  }
+/* — La photo, encadrée comme un portrait de personnage — */
+.portrait{ position: relative; }
+.portrait__cadre{
+  aspect-ratio: 1; border-radius: var(--arrondi);
+  border: 3px solid var(--prune);
+  background: var(--framboise-2);
+  box-shadow: 6px 6px 0 var(--framboise);
+  overflow: hidden;
 }
-.bloc__entete{ margin-bottom: 2rem; }
-.bloc__titre{ font-size: clamp(1.5rem, 2.5vw, 1.9rem); margin-top: .35rem; }
+.portrait__cadre img{ inline-size: 100%; block-size: 100%; object-fit: cover; }
 
-/* ════════════════════════════════════════════════════════════════
-   4. ACCROCHE
-   ════════════════════════════════════════════════════════════════ */
-.accroche{ font-family: var(--display); font-weight: 700;
-  font-size: clamp(1.85rem, 4.4vw, 3.15rem); line-height: 1.08;
-  letter-spacing: -.032em; margin: 0 0 1.75rem; max-width: 20ch;
+/* Affiché tant que photo.jpg n'existe pas — la page n'a jamais l'air cassée */
+.portrait__vide{
+  display: none;
+  block-size: 100%; place-items: center; align-content: center;
+  text-align: center; gap: .5rem; padding: 1rem;
 }
-.accroche em{ font-style: normal; color: var(--signal); }
-.intro{ max-width: 56ch; color: var(--encre-doux); }
-.intro strong{ color: var(--encre); font-weight: 500; }
+.portrait--sans-photo .portrait__cadre img{ display: none; }
+.portrait--sans-photo .portrait__vide{ display: grid; }
+.portrait__initiales{ font-family: var(--display); font-weight: 700; font-size: 3.5rem; color: var(--framboise); line-height: 1; }
+.portrait__aide{ font-family: var(--pixel); font-size: .6rem; color: var(--prune-doux); line-height: 1.5; }
 
-/* ════════════════════════════════════════════════════════════════
-   5. PROJETS — présentés en fiches techniques
-   ════════════════════════════════════════════════════════════════ */
+/* Badge de disponibilité, posé sur le coin de la photo */
+.badge-dispo{
+  position: absolute; inset-block-end: -.7rem; inset-inline-start: -.4rem;
+  background: var(--framboise); color: var(--creme);
+  font-family: var(--pixel); font-size: .62rem; letter-spacing: .04em;
+  padding: .5rem .7rem; border-radius: 10px;
+  border: 2px solid var(--prune);
+  display: inline-flex; align-items: center; gap: .4rem;
+}
+.badge-dispo span{ animation: clignote 2.2s steps(1) infinite; }
+@keyframes clignote{ 0%,60%{opacity:1} 61%,100%{opacity:.25} }
+
+/* — Le bloc texte à droite — */
+.heros__nom{ font-size: clamp(2.1rem, 6vw, 3.2rem); font-weight: 700; letter-spacing: -.01em; }
+.heros__classe{
+  font-family: var(--display); font-weight: 500;
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem); color: var(--framboise);
+  margin: .3rem 0 1rem;
+}
+.heros__bio{ max-width: 54ch; color: var(--prune-doux); }
+.heros__bio strong{ color: var(--prune); font-weight: 700; }
+
+/* Petites infos : ville, permis, école */
+.infos{ list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.infos li{
+  font-family: var(--pixel); font-size: .62rem; letter-spacing: .03em;
+  background: var(--creme); border: 2px solid var(--contour);
+  border-radius: 999px; padding: .4rem .75rem; color: var(--prune-doux);
+}
+
+/* Boutons de liens */
+.liens{ display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
+.bouton{
+  font-family: var(--display); font-weight: 600; font-size: .95rem;
+  text-decoration: none; border: 2px solid var(--prune); border-radius: 12px;
+  padding: .6rem 1rem; background: var(--creme); color: var(--prune);
+  box-shadow: 3px 3px 0 var(--prune);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.bouton:hover{ transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--prune); }
+.bouton--plein{ background: var(--framboise); color: var(--creme); }
+
+/* ══════════════════════════════════════════════════════════════════
+   6. COMPÉTENCES — la feuille de stats
+   ══════════════════════════════════════════════════════════════════ */
+.stats{ display: grid; gap: 1rem; }
+@media (min-width: 40rem){ .stats{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (min-width: 64rem){ .stats{ grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+.groupe h3{ font-size: 1.05rem; margin-bottom: .9rem; }
+.groupe ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.groupe li{ display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .92rem; }
+
+/* La jauge en blocs — le motif signature de la page */
+.jauge{ display: flex; gap: 3px; flex: none; }
+.jauge i{
+  inline-size: 11px; block-size: 15px;
+  background: var(--beige-2);
+  border-radius: 2px;
+  transition: background .35s ease;
+}
+.jauge.vu[data-niveau="1"] i:nth-child(-n+1),
+.jauge.vu[data-niveau="2"] i:nth-child(-n+2),
+.jauge.vu[data-niveau="3"] i:nth-child(-n+3),
+.jauge.vu[data-niveau="4"] i:nth-child(-n+4),
+.jauge.vu[data-niveau="5"] i:nth-child(-n+5){ background: var(--remplissage, var(--framboise)); }
+.jauge i:nth-child(2){ transition-delay: .06s; }
+.jauge i:nth-child(3){ transition-delay: .12s; }
+.jauge i:nth-child(4){ transition-delay: .18s; }
+.jauge i:nth-child(5){ transition-delay: .24s; }
+
+/* Le groupe « en cours d'apprentissage » se remplit en pêche : c'est honnête et lisible */
+.groupe--progression{ --remplissage: var(--peche-fonce); }
+
+/* ══════════════════════════════════════════════════════════════════
+   7. EXPÉRIENCES
+   ══════════════════════════════════════════════════════════════════ */
+.experiences{ display: grid; gap: 1rem; }
+
+.exp{ transition: transform .14s ease, box-shadow .14s ease; }
+.exp:hover{ transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--contour); }
+
+.exp__haut{ display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .2rem; }
+.exp__poste{ font-size: 1.2rem; }
+.exp__dates{ font-family: var(--pixel); font-size: .64rem; color: var(--prune-doux); white-space: nowrap; }
+.exp__lieu{ font-weight: 700; color: var(--framboise); font-size: .95rem; margin-bottom: .9rem; }
+
+.missions{ list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.missions li{ display: grid; grid-template-columns: 1.15rem minmax(0,1fr); gap: .6rem; font-size: .93rem; align-items: start; }
+.missions li::before{
+  content: '✓'; color: var(--framboise); font-weight: 700;
+  font-size: .8rem; line-height: 1.7;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   8. PROJETS
+   ══════════════════════════════════════════════════════════════════ */
 .projets{ display: grid; gap: 1rem; }
+@media (min-width: 46rem){ .projets{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
 
-.projet{
-  padding: 1.6rem clamp(1rem, 2vw, 1.6rem);
-  background: var(--papier-2);
-  border: 1px solid transparent;
-  transition: background .2s ease, border-color .2s ease;
+.projet{ display: flex; flex-direction: column; transition: transform .14s ease, box-shadow .14s ease; }
+.projet:hover{ transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--contour); }
+.projet__nom{ font-size: 1.12rem; margin: .3rem 0 .5rem; }
+.projet__texte{ font-size: .93rem; color: var(--prune-doux); margin-bottom: 1rem; }
+
+.etiquettes{ list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.etiquettes li{
+  font-family: var(--pixel); font-size: .58rem; letter-spacing: .03em;
+  background: var(--framboise-2); color: var(--framboise);
+  border-radius: 999px; padding: .32rem .6rem;
 }
-.projet:hover{ background: var(--signal-doux); border-color: color-mix(in srgb, var(--signal) 25%, transparent); }
-.projet:focus-within{ background: var(--signal-doux); }
+.projet__lien{ margin-top: auto; font-size: .9rem; }
 
-.projet__nom{ font-size: 1.3rem; margin-bottom: .4rem; }
-.projet__resume{ font-style: italic; color: var(--encre-doux); margin-bottom: 1.25rem; }
+/* ══════════════════════════════════════════════════════════════════
+   9. FORMATION — une progression, du plus récent au plus ancien
+   ══════════════════════════════════════════════════════════════════ */
+.formations{ list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
+.forme{ display: grid; gap: .6rem; }
+@media (min-width: 40rem){ .forme{ grid-template-columns: 7.5rem minmax(0,1fr); gap: 1.25rem; align-items: start; } }
 
-/* La fiche : Rôle / Stack / Année, en filets fins */
-.fiche{ margin: 0 0 1.25rem; border-top: 1px solid var(--trait); }
-.fiche > div{
-  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr);
-  gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--trait);
+.forme__an{
+  font-family: var(--pixel); font-size: .62rem; letter-spacing: .03em;
+  background: var(--prune); color: var(--creme);
+  border-radius: 999px; padding: .4rem .7rem; text-align: center;
+  justify-self: start; white-space: nowrap;
 }
-.fiche dt{
-  font-family: var(--mono); font-size: .68rem; letter-spacing: .12em;
-  text-transform: uppercase; color: var(--encre-doux); padding-top: .18em;
-}
-.fiche dd{ margin: 0; font-size: .95rem; }
+.forme__an--actif{ background: var(--framboise); }
+.forme__titre{ font-size: 1.02rem; }
+.forme__ecole{ font-weight: 700; color: var(--framboise); font-size: .9rem; }
+.forme__detail{ font-size: .92rem; color: var(--prune-doux); margin-top: .25rem; }
 
-.projet__texte{ max-width: 60ch; margin-bottom: 1.25rem; }
-
-.projet__liens{ display: flex; flex-wrap: wrap; gap: 1.4rem; font-family: var(--mono); font-size: .8rem; }
-.projet__liens a{ text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .15rem; }
-
-/* ════════════════════════════════════════════════════════════════
-   6. PARCOURS — écrit comme un CHANGELOG, parce que c'en est un
-   ════════════════════════════════════════════════════════════════ */
-.parcours{ list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
-.etape{ display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; }
-@media (min-width: 40rem){
-  .etape{ grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.5rem; }
-}
-.etape__date{
-  font-family: var(--mono); font-size: .78rem; color: var(--encre-doux);
-  padding-top: .3em; white-space: nowrap;
-}
-.etape__titre{ font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; }
-.etape__lieu{ color: var(--encre-doux); font-size: .95rem; }
-.etape__detail{ font-size: .95rem; margin-top: .35rem; max-width: 58ch; }
-
-/* ════════════════════════════════════════════════════════════════
-   7. STACK
-   ════════════════════════════════════════════════════════════════ */
-.stack{ display: grid; gap: 1.5rem; }
-@media (min-width: 40rem){ .stack{ grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2rem; } }
-.stack h3{ font-size: .95rem; font-weight: 700; margin-bottom: .6rem; }
-.stack ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-.stack li{
-  font-family: var(--mono); font-size: .76rem;
-  border: 1px solid var(--trait); padding: .28rem .6rem;
-}
-
-/* ════════════════════════════════════════════════════════════════
-   8. CONTACT
-   ════════════════════════════════════════════════════════════════ */
-.contact__phrase{ font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.025em; margin-bottom: 1.5rem; max-width: 22ch; }
-.mail{
-  display: inline-flex; align-items: center; gap: .75rem;
-  font-family: var(--mono); font-size: clamp(.85rem, 1.8vw, 1rem);
-  background: var(--encre); color: var(--papier);
-  padding: .85rem 1.2rem; border: 0; cursor: pointer; text-decoration: none;
-}
-.mail:hover{ background: var(--signal); color: #fff; }
-.mail__etat{ font-size: .72rem; opacity: .7; }
+/* ══════════════════════════════════════════════════════════════════
+   10. CONTACT
+   ══════════════════════════════════════════════════════════════════ */
+.contact{ text-align: center; background: var(--framboise-2); }
+.contact__titre{ font-size: clamp(1.4rem, 3.5vw, 2rem); margin-bottom: .6rem; }
+.contact__texte{ color: var(--prune-doux); max-width: 48ch; margin-inline: auto; margin-bottom: 1.5rem; }
+.contact .liens{ justify-content: center; }
 
 .pied{
-  margin-top: var(--rythme); padding-top: 1.25rem;
-  border-top: 1px solid var(--trait);
-  font-family: var(--mono); font-size: .72rem; color: var(--encre-doux);
-  display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between;
+  margin-top: 2.5rem; padding-top: 1.25rem; border-top: 2px solid var(--contour);
+  font-family: var(--pixel); font-size: .6rem; color: var(--prune-doux);
+  display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; justify-content: space-between;
 }
 .pied a{ color: inherit; }
 </style>
@@ -276,235 +331,312 @@ a:hover{ text-decoration-thickness: 2px; }
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 
-<div class="page">
-
-  <!-- ═══════════════════════════════════════════════════════════
-       COLONNE DE GAUCHE — 👉 votre nom, votre statut, vos liens
-       ═══════════════════════════════════════════════════════════ -->
-  <header class="identite">
-    <h1 class="identite__nom">Celina<br>AIT BOUALI</h1>
-    <p class="identite__role">Technicienne data protection — Paris</p>
-
-    <p class="dispo">
-      <span class="dispo__point" aria-hidden="true"></span>
-      <span class="etiquette">Disponible en alternance</span>
-    </p>
-
-    <nav class="menu" aria-label="Sections du site">
+<!-- ═══ BARRE DU HAUT ═══════════════════════════════════════════ -->
+<div class="hud">
+  <div class="hud__inner">
+    <span class="hud__nom">Celina Ait Bouali</span>
+    <nav aria-label="Sections du site">
+      <a href="#competences">Compétences</a>
+      <a href="#experiences">Expériences</a>
       <a href="#projets">Projets</a>
-      <a href="#parcours">Parcours</a>
-      <a href="#stack">Outils</a>
+      <a href="#formation">Formation</a>
       <a href="#contact">Contact</a>
     </nav>
+  </div>
+</div>
 
-    <div class="contacts">
-      <a href="https://github.com/Celinaaitbouali">GitHub ↗</a>
-      <a href="https://www.linkedin.com/in/celina-ait-bouali/">LinkedIn ↗</a>
-      <a href="cv.pdf">CV (PDF) ↗</a>
+<div class="page" id="contenu">
+
+  <!-- ═══ CARTE DE PERSONNAGE ══════════════════════════════════
+       👉 LA PHOTO : déposez un fichier nommé exactement photo.jpg
+          à la racine du dépôt, à côté de index.html.
+          Format carré de préférence (800×800 px suffit).
+       ═════════════════════════════════════════════════════════ -->
+  <header class="heros">
+
+    <div class="portrait">
+      <div class="portrait__cadre">
+        <img src="photo.jpg" alt="Portrait de Celina Ait Bouali"
+             onerror="this.closest('.portrait').classList.add('portrait--sans-photo')">
+        <div class="portrait__vide">
+          <span class="portrait__initiales">CA</span>
+          <span class="portrait__aide">Déposez photo.jpg<br>dans le dépôt</span>
+        </div>
+      </div>
+      <p class="badge-dispo"><span>◆</span> Dispo en alternance</p>
+    </div>
+
+    <div>
+      <h1 class="heros__nom">Celina Ait Bouali</h1>
+      <p class="heros__classe">Technicienne systèmes, réseaux &amp; cloud</p>
+
+      <div class="heros__bio">
+        <p>Deux ans d'alternance, un BTS SIO option SISR, et un Bachelor Systèmes, Réseaux &amp; Cloud en cours. Je travaille au quotidien sur la <strong>virtualisation</strong>, la <strong>sauvegarde</strong> et la <strong>supervision</strong> d'infrastructures.</p>
+        <p>Aujourd'hui chez SPIE ICS, je déploie des appliances Veeam à grande échelle et j'automatise le paramétrage d'environnements VMware et Nutanix. Je cherche l'alternance qui accompagnera mon Bachelor.</p>
+      </div>
+
+      <ul class="infos">
+        <li>Ivry-sur-Seine</li>
+        <li>Permis B</li>
+        <li>Sup de Vinci</li>
+        <li>Français · Anglais</li>
+      </ul>
+
+      <div class="liens">
+        <a class="bouton bouton--plein" href="mailto:celinaaitbouali03@gmail.com">Me contacter</a>
+        <a class="bouton" href="cv.pdf">Mon CV (PDF)</a>
+        <a class="bouton" href="https://github.com/Celinaaitbouali">GitHub</a>
+        <a class="bouton" href="https://www.linkedin.com/in/celina-ait-bouali/">LinkedIn</a>
+      </div>
     </div>
   </header>
 
-  <!-- ═══════════════════════════════════════════════════════════
-       COLONNE DE DROITE
-       ═══════════════════════════════════════════════════════════ -->
-  <main class="contenu" id="contenu">
+  <!-- ═══ COMPÉTENCES ══════════════════════════════════════════
+       👉 Pour changer un niveau, modifiez data-niveau="4"
+          (valeurs possibles : 1, 2, 3, 4 ou 5). Rien d'autre à toucher.
+       ═════════════════════════════════════════════════════════ -->
+  <section class="section" id="competences">
+    <div class="section__tete">
+      <span class="pix">Feuille de stats</span>
+      <h2 class="section__titre">Compétences</h2>
+    </div>
 
-    <!-- ─── Accroche : une phrase, la plus concrète possible ──── -->
-    <section class="bloc">
-      <p class="accroche">Je construis des interfaces qui <em>tiennent la charge</em> et qui restent lisibles.</p>
-      <div class="intro">
-        <p>Je suis en <strong>deuxième année de licence informatique</strong> et je cherche une alternance à partir de septembre. Je travaille surtout en TypeScript, côté navigateur comme côté serveur.</p>
-        <p>Ce que j'aime : reprendre un projet lent ou confus et le rendre simple. Les trois cas ci-dessous racontent chacun un problème précis et ce que j'ai fait pour le résoudre.</p>
-      </div>
-    </section>
+    <div class="stats">
 
-    <!-- ─── PROJETS ────────────────────────────────────────────
-         👉 Dupliquez un bloc <article class="projet"> pour ajouter
-            un projet. Visez 3 ou 4 projets, pas plus.
-         ──────────────────────────────────────────────────────── -->
-    <section class="bloc" id="projets">
-      <div class="bloc__entete">
-        <span class="etiquette">Sélection</span>
-        <h2 class="bloc__titre">Projets</h2>
-      </div>
-
-      <div class="projets">
-
-        <article class="projet">
-          <h3 class="projet__nom">Relevé</h3>
-          <p class="projet__resume">Lire ses dépenses bancaires sans téléverser ses données chez qui que ce soit.</p>
-          <dl class="fiche">
-            <div><dt>Rôle</dt><dd>Conception et développement, seule</dd></div>
-            <div><dt>Stack</dt><dd>TypeScript, Svelte, SQLite (WASM)</dd></div>
-            <div><dt>Année</dt><dd>2026 — 6 semaines</dd></div>
-          </dl>
-          <p class="projet__texte">Les relevés CSV des banques françaises n'ont ni le même format ni le même encodage. J'ai écrit un analyseur qui reconnaît sept formats et normalise les libellés, puis une interface qui classe les dépenses et se souvient des corrections. Tout tourne dans le navigateur : aucune donnée ne quitte la machine.</p>
-          <p class="projet__liens">
-            <a href="#">Démo en ligne</a>
-            <a href="#">Code source</a>
-          </p>
-        </article>
-
-        <article class="projet">
-          <h3 class="projet__nom">Pas à Pas</h3>
-          <p class="projet__resume">Un plan du métro parisien utilisable par une personne en fauteuil.</p>
-          <dl class="fiche">
-            <div><dt>Rôle</dt><dd>Développement front, à deux</dd></div>
-            <div><dt>Stack</dt><dd>React, MapLibre, données RATP ouvertes</dd></div>
-            <div><dt>Année</dt><dd>2025 — hackathon, 48 h</dd></div>
-          </dl>
-          <p class="projet__texte">Le calculateur d'itinéraire officiel ignore l'état réel des ascenseurs. On a croisé le flux temps réel des équipements avec le graphe du réseau pour ne proposer que des trajets réellement praticables, et signaler les ruptures en cours de trajet. Deuxième prix sur dix-neuf équipes.</p>
-          <p class="projet__liens">
-            <a href="#">Démo en ligne</a>
-            <a href="#">Code source</a>
-          </p>
-        </article>
-
-        <article class="projet">
-          <h3 class="projet__nom">apostrophe</h3>
-          <p class="projet__resume">Une bibliothèque de 2 ko qui applique la typographie française à un texte.</p>
-          <dl class="fiche">
-            <div><dt>Rôle</dt><dd>Autrice et mainteneuse</dd></div>
-            <div><dt>Stack</dt><dd>TypeScript, zéro dépendance</dd></div>
-            <div><dt>Année</dt><dd>2025 → aujourd'hui</dd></div>
-          </dl>
-          <p class="projet__texte">Espaces insécables avant les deux-points, guillemets français, apostrophes courbes : des règles simples, mais que presque aucun site n'applique. Le module fait une seule chose, il est testé sur un corpus de 400 phrases, et il est utilisé par une soixantaine de projets.</p>
-          <p class="projet__liens">
-            <a href="#">Voir sur npm</a>
-            <a href="#">Code source</a>
-          </p>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ─── PARCOURS ──────────────────────────────────────────── -->
-    <section class="bloc" id="parcours">
-      <div class="bloc__entete">
-        <span class="etiquette">Du plus récent au plus ancien</span>
-        <h2 class="bloc__titre">Parcours</h2>
+      <div class="groupe panneau">
+        <h3>Systèmes &amp; réseaux</h3>
+        <ul>
+          <li>Windows Server <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>Linux <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>Cisco <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>DHCP <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>DNS <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+        </ul>
       </div>
 
-      <ol class="parcours">
-        <li class="etape">
-          <span class="etape__date">2025 → 2027</span>
-          <div>
-            <p class="etape__titre">Licence informatique</p>
-            <p class="etape__lieu">Université Paris Cité</p>
-            <p class="etape__detail">Algorithmique, bases de données, réseaux. Projet de fin d'année : un moteur de recherche plein texte écrit en C.</p>
-          </div>
-        </li>
-        <li class="etape">
-          <span class="etape__date">Été 2025</span>
-          <div>
-            <p class="etape__titre">Stage — développement web</p>
-            <p class="etape__lieu">Studio Quatorze, Paris (2 mois)</p>
-            <p class="etape__detail">Refonte du site vitrine d'un client : passage de 4,1 s à 0,9 s de chargement, et mise en conformité RGAA sur les points bloquants.</p>
-          </div>
-        </li>
-        <li class="etape">
-          <span class="etape__date">2024</span>
-          <div>
-            <p class="etape__titre">Premiers projets en autodidacte</p>
-            <p class="etape__lieu">En parallèle du lycée</p>
-            <p class="etape__detail">HTML, CSS, puis JavaScript. Un bot Discord pour le club de jeux du lycée, toujours en service.</p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <!-- ─── OUTILS ────────────────────────────────────────────── -->
-    <section class="bloc" id="stack">
-      <div class="bloc__entete">
-        <span class="etiquette">Ce que j'utilise vraiment</span>
-        <h2 class="bloc__titre">Outils</h2>
+      <div class="groupe panneau">
+        <h3>Virtualisation</h3>
+        <ul>
+          <li>VMware / vSphere <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>Nutanix <span class="jauge" data-niveau="3" role="img" aria-label="3 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>VirtualBox <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+        </ul>
       </div>
 
-      <div class="stack">
-        <div>
-          <h3>Au quotidien</h3>
-          <ul>
-            <li>TypeScript</li><li>React</li><li>Svelte</li>
-            <li>Node.js</li><li>PostgreSQL</li><li>Git</li>
-          </ul>
+      <div class="groupe panneau">
+        <h3>Supervision &amp; stockage</h3>
+        <ul>
+          <li>Zabbix <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>TrueNAS <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>Veeam Backup <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+        </ul>
+      </div>
+
+      <div class="groupe panneau">
+        <h3>Sécurité &amp; ITSM</h3>
+        <ul>
+          <li>Gestion des accès <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>Cybersécurité <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>GLPI <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>Jira <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>Notion <span class="jauge" data-niveau="3" role="img" aria-label="3 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+        </ul>
+      </div>
+
+      <div class="groupe panneau">
+        <h3>Développement &amp; bases de données</h3>
+        <ul>
+          <li>Python <span class="jauge" data-niveau="3" role="img" aria-label="3 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>SQL <span class="jauge" data-niveau="3" role="img" aria-label="3 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>JavaScript <span class="jauge" data-niveau="2" role="img" aria-label="2 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+        </ul>
+      </div>
+
+      <div class="groupe groupe--progression panneau">
+        <h3>Automatisation <span class="pix">· en cours</span></h3>
+        <ul>
+          <li>PowerShell <span class="jauge" data-niveau="3" role="img" aria-label="3 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>Terraform <span class="jauge" data-niveau="2" role="img" aria-label="2 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+          <li>Ansible <span class="jauge" data-niveau="2" role="img" aria-label="2 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ EXPÉRIENCES ═════════════════════════════════════════ -->
+  <section class="section" id="experiences">
+    <div class="section__tete">
+      <span class="pix">Deux ans sur le terrain</span>
+      <h2 class="section__titre">Expériences</h2>
+    </div>
+
+    <div class="experiences">
+
+      <article class="exp panneau">
+        <div class="exp__haut">
+          <h3 class="exp__poste">Technicienne data protection &amp; automatisation</h3>
+          <span class="exp__dates">Sept. 2025 → Août 2026</span>
         </div>
-        <div>
-          <h3>En cours d'apprentissage</h3>
-          <ul>
-            <li>Rust</li><li>Docker</li><li>Playwright</li>
-          </ul>
+        <p class="exp__lieu">SPIE ICS · Alternance</p>
+        <ul class="missions">
+          <li>Déploiement de scripts d'automatisation et paramétrage d'environnements virtualisés VMware, vSphere et Nutanix.</li>
+          <li>Standardisation et déploiement d'appliances de sauvegarde Veeam Backup à grande échelle.</li>
+          <li>Participation aux activités techniques d'avant-vente.</li>
+        </ul>
+      </article>
+
+      <article class="exp panneau">
+        <div class="exp__haut">
+          <h3 class="exp__poste">Technicienne support informatique</h3>
+          <span class="exp__dates">Déc. 2024 → Août 2025</span>
         </div>
-        <div>
-          <h3>Aussi</h3>
-          <ul>
-            <li>Python</li><li>C</li><li>Figma</li><li>Linux</li>
-          </ul>
+        <p class="exp__lieu">Carrefour · Alternance</p>
+        <ul class="missions">
+          <li>Configuration, dépannage et redémarrage de terminaux de paiement et de logiciels de caisse.</li>
+          <li>Mise à jour des logiciels de sécurité, contrôle des accès et prévention des risques cyber.</li>
+          <li>Maintenance corrective et préventive de systèmes Windows en production.</li>
+        </ul>
+      </article>
+
+      <article class="exp panneau">
+        <div class="exp__haut">
+          <h3 class="exp__poste">Technicienne informatique — réparation &amp; maintenance</h3>
+          <span class="exp__dates">Fév. 2020 → Juil. 2021</span>
         </div>
+        <p class="exp__lieu">En indépendante</p>
+        <ul class="missions">
+          <li>Diagnostic, réparation matérielle, installation et configuration de systèmes d'exploitation.</li>
+          <li>Maintenance préventive pour garantir la disponibilité et la fiabilité des équipements.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══ PROJETS ═════════════════════════════════════════════
+       👉 Remplacez les href="#" par les liens vers vos dépôts GitHub.
+          Dupliquez un bloc <article class="projet"> pour en ajouter un.
+       ════════════════════════════════════════════════════════ -->
+  <section class="section" id="projets">
+    <div class="section__tete">
+      <span class="pix">Travaux menés de bout en bout</span>
+      <h2 class="section__titre">Projets</h2>
+    </div>
+
+    <div class="projets">
+
+      <article class="projet panneau">
+        <span class="pix">IMIE Paris · 2025 – 2026</span>
+        <h3 class="projet__nom">Supervision réseau et stockage centralisé</h3>
+        <p class="projet__texte">Mise en place d'une supervision Zabbix sur un parc de serveurs et d'équipements réseau, avec remontée d'alertes, puis déploiement d'un NAS centralisé sous TrueNAS pour mutualiser le stockage.</p>
+        <ul class="etiquettes"><li>Zabbix</li><li>TrueNAS</li><li>Linux</li></ul>
+        <p class="projet__lien"><a href="#">Voir le dépôt →</a></p>
+      </article>
+
+      <article class="projet panneau">
+        <span class="pix">IMIE Paris · 2024</span>
+        <h3 class="projet__nom">Déploiement et administration d'un réseau Cisco</h3>
+        <p class="projet__texte">Configuration de routeurs et de switches Cisco, mise en place des services DHCP et DNS, et virtualisation des postes de test sous VMware et VirtualBox.</p>
+        <ul class="etiquettes"><li>Cisco</li><li>DHCP</li><li>DNS</li><li>VMware</li></ul>
+        <p class="projet__lien"><a href="#">Voir le dépôt →</a></p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══ FORMATION ═══════════════════════════════════════════ -->
+  <section class="section" id="formation">
+    <div class="section__tete">
+      <span class="pix">Du plus récent au plus ancien</span>
+      <h2 class="section__titre">Formation</h2>
+    </div>
+
+    <ol class="formations">
+      <li class="forme panneau">
+        <span class="forme__an forme__an--actif">En cours</span>
         <div>
-          <h3>Langues</h3>
-          <ul>
-            <li>Français — natif</li><li>Anglais — C1</li>
-          </ul>
+          <h3 class="forme__titre">Bachelor Systèmes, Réseaux, Cloud et Cybersécurité</h3>
+          <p class="forme__ecole">Sup de Vinci</p>
+          <p class="forme__detail">Administration des systèmes et des réseaux, cloud et cybersécurité.</p>
         </div>
+      </li>
+      <li class="forme panneau">
+        <span class="forme__an">2026</span>
+        <div>
+          <h3 class="forme__titre">BTS SIO option SISR</h3>
+          <p class="forme__ecole">IMIE Paris</p>
+          <p class="forme__detail">Services informatiques aux organisations, option solutions d'infrastructure, systèmes et réseaux.</p>
+        </div>
+      </li>
+      <li class="forme panneau">
+        <span class="forme__an">2024</span>
+        <div>
+          <h3 class="forme__titre">Licence d'électronique — première année</h3>
+          <p class="forme__ecole">Sorbonne Université</p>
+        </div>
+      </li>
+      <li class="forme panneau">
+        <span class="forme__an">2021</span>
+        <div>
+          <h3 class="forme__titre">Baccalauréat technique, spécialité mathématiques</h3>
+          <p class="forme__ecole">Lycée Ben Boulaid, Algérie</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ═══ CONTACT ═════════════════════════════════════════════ -->
+  <section class="section" id="contact">
+    <div class="panneau contact">
+      <span class="pix">Prochaine étape</span>
+      <h2 class="contact__titre">Je cherche mon alternance de Bachelor</h2>
+      <p class="contact__texte">Systèmes, réseaux, cloud, sauvegarde ou supervision : si votre équipe recrute, écrivez-moi. Je réponds vite.</p>
+      <div class="liens">
+        <a class="bouton bouton--plein" href="mailto:celinaaitbouali03@gmail.com">celinaaitbouali03@gmail.com</a>
+        <a class="bouton" href="https://www.linkedin.com/in/celina-ait-bouali/">LinkedIn</a>
       </div>
-    </section>
+    </div>
 
-    <!-- ─── CONTACT ───────────────────────────────────────────── -->
-    <section class="bloc" id="contact">
-      <div class="bloc__entete">
-        <span class="etiquette">Écrivez-moi</span>
-        <h2 class="bloc__titre">Contact</h2>
-      </div>
+    <footer class="pied">
+      <span>Celina Ait Bouali · 2026</span>
+      <span><a href="https://github.com/Celinaaitbouali/Celinaaitbouali.github.io">Code de ce site</a></span>
+    </footer>
+  </section>
 
-      <p class="contact__phrase">Une alternance, une question, un projet : la boîte est ouverte.</p>
-
-      <!-- 👉 Remplacez l'adresse aux DEUX endroits (href et data-mail) -->
-      <a class="mail" href="mailto:celinaaitbouali03@gmail.com" data-mail="celinaaitbouali03@gmail.com">
-        celinaaitbouali03@gmail.com
-        <span class="mail__etat" data-etat>copier</span>
-      </a>
-
-      <footer class="pied">
-        <span>celina AIT BOUALI — 2026</span>
-        <span><a href="https://github.com/Celinaaitbouali/celinaaitbouali.github.io">Code de ce site ↗</a></span>
-      </footer>
-    </section>
-
-  </main>
 </div>
 
 <script>
-// ── Le menu suit la lecture ───────────────────────────────────
-const liens = [...document.querySelectorAll('.menu a')];
-const cibles = liens.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+// ── La navigation suit la lecture ────────────────────────────────
+const liens = [...document.querySelectorAll('.hud nav a')];
+const sections = liens.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 
-if ('IntersectionObserver' in window && cibles.length) {
-  const vu = new IntersectionObserver(entrees => {
+if ('IntersectionObserver' in window && sections.length){
+  const suivi = new IntersectionObserver(entrees => {
     entrees.forEach(e => {
       if (!e.isIntersecting) return;
       liens.forEach(a => a.removeAttribute('aria-current'));
       const actif = liens.find(a => a.getAttribute('href') === '#' + e.target.id);
       if (actif) actif.setAttribute('aria-current', 'true');
     });
-  }, { rootMargin: '-25% 0px -65% 0px' });
-  cibles.forEach(c => vu.observe(c));
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => suivi.observe(s));
 }
 
-// ── Clic sur l'adresse : copie au lieu d'ouvrir le client mail ──
-const bouton = document.querySelector('.mail');
-const etat = bouton?.querySelector('[data-etat]');
-
-bouton?.addEventListener('click', async (e) => {
-  if (!navigator.clipboard) return;          // sinon : comportement mailto normal
-  e.preventDefault();
-  try {
-    await navigator.clipboard.writeText(bouton.dataset.mail);
-    etat.textContent = 'copié ✓';
-    setTimeout(() => { etat.textContent = 'copier'; }, 2000);
-  } catch {
-    window.location.href = bouton.getAttribute('href');
-  }
-});
+// ── Les jauges se remplissent quand elles arrivent à l'écran ─────
+const jauges = document.querySelectorAll('.jauge');
+if ('IntersectionObserver' in window){
+  const remplir = new IntersectionObserver((entrees, obs) => {
+    entrees.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('vu');
+      obs.unobserve(e.target);
+    });
+  }, { threshold: .4 });
+  jauges.forEach(j => remplir.observe(j));
+} else {
+  jauges.forEach(j => j.classList.add('vu'));
+}
 </script>
 </body>
 </html>
