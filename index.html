@@ -15,7 +15,7 @@
 
 <style>
 /* ══════════════════════════════════════════════════════════════════
-   1. VARIABLES & DESIGN SYSTEM
+   1. VARIABLES & PALETTE IMMERSIVE
    ══════════════════════════════════════════════════════════════════ */
 :root {
   --bg:          #141113;
@@ -34,8 +34,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html, body {
-  width: 100%;
-  height: 100%;
+  width: 100%; height: 100%;
   overflow-x: hidden;
   background-color: var(--bg);
   color: var(--texte);
@@ -44,7 +43,7 @@ html, body {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   2. FOND PARTICULES & GLOW IMMERSIONAL
+   2. FOND ANIMÉ EN CANVAS & GLOW
    ══════════════════════════════════════════════════════════════════ */
 #particles-canvas {
   position: fixed;
@@ -126,7 +125,7 @@ nav.hud__nav button.active {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   4. SECTIONS FULLSCREEN ET TRANSITIONS
+   4. STRUCTURE DE PAGE FULLSCREEN & TRANSITIONS
    ══════════════════════════════════════════════════════════════════ */
 main.container {
   position: relative;
@@ -166,7 +165,7 @@ main.container {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   5. ACCUEIL ET BOUTONS SPECIFIQUES DU SCRIPT
+   5. ACCUEIL ET BOUTONS SPECIFIQUES
    ══════════════════════════════════════════════════════════════════ */
 .hero-center {
   text-align: center;
@@ -219,149 +218,382 @@ main.container {
   border-color: var(--rose-pale);
   transform: translateY(-3px) scale(1.01);
   box-shadow: 0 8px 25px rgba(232, 180, 188, 0.2);
-  color: #fff;
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   6. GRILLES DES PROJETS (STYLE SCREENSHOT MODERNISE)
+   6. SECTION À PROPOS ANIMÉE AVEC PORTRAIT 3D
    ══════════════════════════════════════════════════════════════════ */
-.projects-grid {
+.apropos-layout {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
 }
 
-.project-card {
+@media (min-width: 850px) {
+  .apropos-layout { grid-template-columns: 0.8fr 1.2fr; }
+}
+
+.profile-card {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  aspect-ratio: 4/5;
+  border-radius: 24px;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  backdrop-filter: blur(12px);
-  border-radius: 16px;
-  overflow: hidden;
-  display: flex;
-  height: 180px;
-  transition: all 0.3s ease;
-}
-
-.project-card:hover {
-  border-color: var(--rose-pale);
-  transform: translateY(-5px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-}
-
-.project-card__info {
-  flex: 1;
-  padding: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.project-card__title {
-  font-family: var(--font-titre);
-  font-size: 1.1rem;
-  color: var(--rose-pale);
-  font-weight: 700;
-}
-
-.project-card__desc {
-  font-size: 0.85rem;
-  color: var(--texte-doux);
-  line-height: 1.4;
-}
-
-.project-card__preview {
-  width: 45%;
-  background: rgba(255, 255, 255, 0.03);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-left: 1px solid var(--card-border);
-}
-
-.project-card__preview img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  backdrop-filter: blur(16px);
+  padding: 12px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
   transition: transform 0.5s ease;
 }
 
-.project-card:hover .project-card__preview img {
-  transform: scale(1.08);
+.profile-card:hover {
+  transform: translateY(-8px) rotateX(4deg) rotateY(-4deg);
 }
 
-/* Placeholder si pas d'image */
-.project-card__placeholder {
+.profile-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.profile-card__fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(232, 180, 188, 0.1), rgba(212, 139, 151, 0.05));
+  border-radius: 16px;
   font-family: var(--font-titre);
-  font-size: 1rem;
-  color: var(--rose-doux);
-  text-align: center;
-  padding: 1rem;
-}
-
-/* ══════════════════════════════════════════════════════════════════
-   7. TITRES DE SECTION & COMPOSANTS
-   ══════════════════════════════════════════════════════════════════ */
-.section-header {
-  margin-bottom: 2.5rem;
-  text-align: center;
-}
-
-.section-header__tag {
+  font-size: 4rem;
   color: var(--rose-pale);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-}
-
-.section-header__title {
-  font-family: var(--font-titre);
-  font-size: clamp(2rem, 3.5vw, 2.5rem);
   font-weight: 700;
 }
 
-.grid-cards {
+.stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
 }
 
-.card {
+.stat-item {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--card-border);
+  padding: 1rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat-number {
+  font-family: var(--font-titre);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--rose-pale);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   7. PROJETS HIÉRARCHISÉS (PROJETS MAJEURS VS AUTRES)
+   ══════════════════════════════════════════════════════════════════ */
+.project-section-title {
+  font-family: var(--font-titre);
+  font-size: 1.3rem;
+  color: var(--rose-pale);
+  margin: 2rem 0 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.project-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--card-border);
+}
+
+/* --- Projets Majeurs (Mise en avant) --- */
+.featured-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.featured-card {
+  background: linear-gradient(135deg, rgba(232, 180, 188, 0.08) 0%, rgba(20, 17, 19, 0.6) 100%);
+  border: 1px solid rgba(232, 180, 188, 0.4);
+  backdrop-filter: blur(16px);
+  border-radius: 20px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(232, 180, 188, 0.08);
+}
+
+.featured-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--rose-pale);
+  box-shadow: 0 15px 40px rgba(232, 180, 188, 0.25);
+}
+
+.featured-badge {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  background: var(--rose-pale);
+  color: var(--bg);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  border-radius: 99px;
+}
+
+.featured-card__title {
+  font-family: var(--font-titre);
+  font-size: 1.4rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.featured-card__desc {
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+  line-height: 1.5;
+  margin-bottom: 1.2rem;
+}
+
+.doc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--card-border);
+  color: var(--texte);
+  text-decoration: none;
+  font-size: 0.8rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.doc-btn:hover {
+  background: var(--rose-pale);
+  color: var(--bg);
+  border-color: var(--rose-pale);
+}
+
+/* --- Projets Secondaires (Compact) --- */
+.secondary-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.secondary-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  backdrop-filter: blur(12px);
-  border-radius: 20px;
-  padding: 2rem;
+  padding: 1.2rem;
+  border-radius: 14px;
   transition: all 0.3s ease;
 }
 
-.card:hover {
-  border-color: rgba(232, 180, 188, 0.4);
-  transform: translateY(-4px);
+.secondary-card:hover {
+  border-color: var(--rose-doux);
+  transform: translateY(-3px);
 }
 
-/* Responsive */
+.secondary-card__title {
+  font-family: var(--font-titre);
+  font-size: 1rem;
+  color: var(--rose-pale);
+  margin-bottom: 0.3rem;
+}
+
+.secondary-card__desc {
+  font-size: 0.8rem;
+  color: var(--texte-doux);
+  margin-bottom: 0.8rem;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   8. VEILLE TECHNOLOGIQUE (RECHERCHE + LISTE PAR LIGNE)
+   ══════════════════════════════════════════════════════════════════ */
+.search-container {
+  margin-bottom: 2rem;
+  position: relative;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.search-input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  border-radius: 99px;
+  color: var(--texte);
+  font-family: var(--font-corps);
+  font-size: 0.95rem;
+  outline: none;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: var(--rose-pale);
+  box-shadow: 0 0 20px rgba(232, 180, 188, 0.2);
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.news-item {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 1.2rem 1.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.news-item:hover {
+  border-color: rgba(232, 180, 188, 0.4);
+  transform: translateX(5px);
+  background: rgba(255, 245, 247, 0.06);
+}
+
+.news-date {
+  font-size: 0.8rem;
+  color: var(--rose-pale);
+  font-weight: 600;
+  min-width: 90px;
+}
+
+.news-content {
+  flex: 1;
+}
+
+.news-title {
+  font-family: var(--font-titre);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.news-desc {
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+.news-tag {
+  background: rgba(232, 180, 188, 0.1);
+  color: var(--rose-pale);
+  padding: 0.3rem 0.8rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   9. FORMULAIRE DE CONTACT
+   ══════════════════════════════════════════════════════════════════ */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  color: var(--rose-pale);
+  font-weight: 600;
+}
+
+.form-input, .form-textarea {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 0.9rem 1.2rem;
+  color: var(--texte);
+  font-family: var(--font-corps);
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--rose-pale);
+  box-shadow: 0 0 15px rgba(232, 180, 188, 0.15);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, var(--rose-pale), var(--rose-doux));
+  color: var(--bg);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(212, 139, 151, 0.25);
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(212, 139, 151, 0.4);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   10. RESPONSIVE DESIGN
+   ══════════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
-  header.hud {
-    padding: 0.8rem;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
+  header.hud { padding: 0.8rem; flex-direction: column; gap: 0.6rem; }
   nav.hud__nav button { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
   .page-section { padding-top: 10rem; }
+  .news-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- Fond Canvas & Lumière -->
+<!-- Fond Animé Canvas & Lumières -->
 <canvas id="particles-canvas"></canvas>
 <div class="glow-bg"></div>
 
-<!-- Menu HUD Fige -->
+<!-- Menu HUD -->
 <header class="hud">
   <a class="hud__logo" onclick="switchPage('accueil')">Celina<span>.ab</span></a>
   <nav class="hud__nav">
@@ -380,11 +612,10 @@ main.container {
   <section class="page-section active" id="accueil">
     <div class="content-wrap">
       <div class="hero-center">
-        <p class="section-header__tag">Bienvenue sur mon portfolio</p>
+        <p style="color: var(--rose-pale); font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem;">Bienvenue sur mon portfolio</p>
         <h1 class="hero__subtitle-main">Administrateur systèmes & réseaux en formation</h1>
         <p class="hero__desc">Je conçois, administre et sécurise des infrastructures systèmes et réseaux</p>
         
-        <!-- Menu boutons centraux -->
         <div class="quick-menu">
           <div class="quick-menu-btn" onclick="switchPage('apropos')">À PROPOS</div>
           <div class="quick-menu-btn" onclick="switchPage('competences')">COMPÉTENCES</div>
@@ -396,23 +627,41 @@ main.container {
     </div>
   </section>
 
-  <!-- ═══ PAGE 2 : À PROPOS ════════════════════════════════════════ -->
+  <!-- ═══ PAGE 2 : À PROPOS (AVEC PHOTO ET STATS) ══════════════════ -->
   <section class="page-section" id="apropos">
     <div class="content-wrap">
-      <div class="section-header">
-        <p class="section-header__tag">Présentation</p>
-        <h2 class="section-header__title">À Propos de moi</h2>
-      </div>
-      <div class="card" style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
-        <p style="margin-bottom: 1rem;">
-          Passionnée par les technologies d'infrastructures informatiques, je prépare actuellement mon diplôme en <strong>Systèmes, Réseaux, Cloud & Cybersécurité</strong>.
-        </p>
-        <p style="margin-bottom: 1rem;">
-          En alternance chez <strong>SPIE ICS</strong> au poste de Technicienne Data Protection & Automatisation, je gère des environnements complexes combinant la virtualisation (VMware, Nutanix), les sauvegardes d'entreprise (Veeam) et la sécurité réseau.
-        </p>
-        <p>
-          Mon objectif est de concevoir des architectures résilientes, automatisées et hautement sécurisées pour répondre aux défis IT de demain.
-        </p>
+      <div class="apropos-layout">
+        
+        <!-- Photo de profil Glassmorphism avec fallback CA -->
+        <div class="profile-card">
+          <img src="photo.jpg" alt="Celina Ait Bouali" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="profile-card__fallback" style="display:none;">CA</div>
+        </div>
+
+        <!-- Bio & Détails -->
+        <div>
+          <p style="color: var(--rose-pale); font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase; margin-bottom: 0.4rem;">Présentation</p>
+          <h2 style="font-family: var(--font-titre); font-size: 2.2rem; font-weight: 700; margin-bottom: 1rem;">À Propos de moi</h2>
+          <p style="color: var(--texte-doux); line-height: 1.7; margin-bottom: 1rem;">
+            Passionnée par l'ingénierie système et les architectures réseau, je suis actuellement en alternance chez <strong>SPIE ICS</strong> en tant que <strong>Technicienne Data Protection & Automatisation</strong>.
+          </p>
+          <p style="color: var(--texte-doux); line-height: 1.7;">
+            Spécialisée dans la gestion d'infrastructures virtualisées, les plans de sauvegarde durcis et la supervision d'entreprise, je prépare mon diplôme d'<strong>Administrateur Systèmes, Réseaux, Cloud & Cybersécurité</strong>.
+          </p>
+
+          <!-- Statistiques clés -->
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-number">2+</div>
+              <div style="font-size:0.8rem; color:var(--texte-doux);">Ans d'expérience</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">12+</div>
+              <div style="font-size:0.8rem; color:var(--texte-doux);">Projets déployés</div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
@@ -420,251 +669,221 @@ main.container {
   <!-- ═══ PAGE 3 : COMPÉTENCES ═════════════════════════════════════ -->
   <section class="page-section" id="competences">
     <div class="content-wrap">
-      <div class="section-header">
-        <p class="section-header__tag">Expertise</p>
-        <h2 class="section-header__title">Compétences Techniques</h2>
+      <div style="text-align:center; margin-bottom:2.5rem;">
+        <p style="color: var(--rose-pale); font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase;">Expertise</p>
+        <h2 style="font-family: var(--font-titre); font-size: 2.2rem; font-weight: 700;">Compétences Techniques</h2>
       </div>
-      <div class="grid-cards">
-        <div class="card">
-          <h3 style="color:var(--rose-pale); margin-bottom:1rem;">Systèmes & Virtualisation</h3>
-          <p style="color:var(--texte-doux); line-height: 1.6;">Windows Server, Linux (Debian, Ubuntu), VMware vSphere, Nutanix AHV, VirtualBox, Proxmox.</p>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:1.5rem; backdrop-filter:blur(10px);">
+          <h3 style="color:var(--rose-pale); font-family:var(--font-titre); margin-bottom:1rem;">Systèmes & Virtualisation</h3>
+          <p style="color:var(--texte-doux); font-size:0.95rem; line-height:1.6;">Windows Server, Linux (Debian, Ubuntu), VMware vSphere, Nutanix AHV, VirtualBox, Proxmox.</p>
         </div>
-        <div class="card">
-          <h3 style="color:var(--rose-pale); margin-bottom:1rem;">Réseaux & Sécurité</h3>
-          <p style="color:var(--texte-doux); line-height: 1.6;">Cisco (VLAN, Routing), VoIP / Asterisk, HAProxy, DNS/DHCP, Parfeux & VPN, Postfix.</p>
+        <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:1.5rem; backdrop-filter:blur(10px);">
+          <h3 style="color:var(--rose-pale); font-family:var(--font-titre); margin-bottom:1rem;">Réseaux & Sécurité</h3>
+          <p style="color:var(--texte-doux); font-size:0.95rem; line-height:1.6;">Cisco (VLAN, Routing), VoIP / Asterisk, HAProxy, DNS/DHCP, Parfeux & VPN, Postfix.</p>
         </div>
-        <div class="card">
-          <h3 style="color:var(--rose-pale); margin-bottom:1rem;">Stockage & Sauvegarde</h3>
-          <p style="color:var(--texte-doux); line-height: 1.6;">Veeam Backup & Replication, TrueNAS, Scality Artesca, Storage S3/NAS.</p>
+        <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:1.5rem; backdrop-filter:blur(10px);">
+          <h3 style="color:var(--rose-pale); font-family:var(--font-titre); margin-bottom:1rem;">Stockage & Sauvegarde</h3>
+          <p style="color:var(--texte-doux); font-size:0.95rem; line-height:1.6;">Veeam Backup & Replication, TrueNAS, Scality Artesca, Storage S3/NAS.</p>
         </div>
-        <div class="card">
-          <h3 style="color:var(--rose-pale); margin-bottom:1rem;">Supervision & Scripting</h3>
-          <p style="color:var(--texte-doux); line-height: 1.6;">Zabbix, GLPI, PowerShell, Bash, Notions d'automatisation (Ansible, Terraform).</p>
+        <div style="background:var(--card-bg); border:1px solid var(--card-border); border-radius:16px; padding:1.5rem; backdrop-filter:blur(10px);">
+          <h3 style="color:var(--rose-pale); font-family:var(--font-titre); margin-bottom:1rem;">Supervision & Automatisation</h3>
+          <p style="color:var(--texte-doux); font-size:0.95rem; line-height:1.6;">Zabbix, GLPI, PowerShell, Bash, Notions d'Ansible & Terraform.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ PAGE 4 : PROJETS ═════════════════════════════════════════ -->
+  <!-- ═══ PAGE 4 : PROJETS HIÉRARCHISÉS AVEC BOUTON DOC ════════════ -->
   <section class="page-section" id="projets">
     <div class="content-wrap">
-      <div class="section-header">
-        <p class="section-header__tag">Réalisations</p>
-        <h2 class="section-header__title">Mes Projets Techniques</h2>
+      <div style="text-align:center; margin-bottom:1.5rem;">
+        <p style="color: var(--rose-pale); font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase;">Réalisations</p>
+        <h2 style="font-family: var(--font-titre); font-size: 2.2rem; font-weight: 700;">Mes Projets Techniques</h2>
       </div>
 
-      <div class="projects-grid">
+      <!-- 1. PROJETS MAJEURS (TAPANTS À L'OEIL) -->
+      <div class="project-section-title">
+        <span>⭐ Projets Majeurs & Infras</span>
+      </div>
+
+      <div class="featured-projects">
         
-        <!-- 1. GLPI -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">GLPI</div>
-            <div class="project-card__desc">Gestion de parc informatique et ticketing.</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="glpi.png" alt="GLPI" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">GLPI</div>
-          </div>
+        <!-- Virtualisation -->
+        <div class="featured-card">
+          <span class="featured-badge">Majeur</span>
+          <h3 class="featured-card__title">Virtualisation (VMware & ESXi)</h3>
+          <p class="featured-card__desc">Mise en place d'un cluster d'hyperviseurs VMware vSphere avec gestion de ressources, haute disponibilité et HA.</p>
+          <a href="docs/virtualisation.pdf" target="_blank" class="doc-btn">📄 Documentation PDF</a>
         </div>
 
-        <!-- 2. Asterisk -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">ASTERISK</div>
-            <div class="project-card__desc">Serveur IP-PBX, Trunk SIP & Téléphonie IP.</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="asterisk.jpg" alt="Asterisk" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">Asterisk</div>
-          </div>
+        <!-- Zabbix -->
+        <div class="featured-card">
+          <span class="featured-badge">Majeur</span>
+          <h3 class="featured-card__title">Supervision Zabbix</h3>
+          <p class="featured-card__desc">Déploiement d'une infrastructure Zabbix complète avec agents Linux/Windows, cartes d'interconnexion réseau et alertes.</p>
+          <a href="docs/zabbix.pdf" target="_blank" class="doc-btn">📄 Documentation PDF</a>
         </div>
 
-        <!-- 3. Portfolio -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">PORTFOLIO</div>
-            <div class="project-card__desc">Conception et hébergement de mon site web.</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="portfolio.png" alt="Portfolio" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">Portfolio</div>
-          </div>
+        <!-- TrueNAS -->
+        <div class="featured-card">
+          <span class="featured-badge">Majeur</span>
+          <h3 class="featured-card__title">Stockage TrueNAS</h3>
+          <p class="featured-card__desc">Conception d'un NAS d'entreprise sous TrueNAS CORE, configuration des pools ZFS, quotas, partages SMB/NFS et snapshots.</p>
+          <a href="docs/truenas.pdf" target="_blank" class="doc-btn">📄 Documentation PDF</a>
         </div>
 
-        <!-- 4. Virtualisation -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">VIRTUALISATION</div>
-            <div class="project-card__desc">Déploiement d'hyperviseurs VMware & VirtualBox.</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="virtualisation.png" alt="Virtualisation" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">Virtualisation</div>
-          </div>
+        <!-- Nutanix -->
+        <div class="featured-card">
+          <span class="featured-badge">Majeur</span>
+          <h3 class="featured-card__title">Cluster Nutanix (HCI)</h3>
+          <p class="featured-card__desc">Administration d'une infrastructure hyperconvergée Nutanix, déploiement de VMs via Prism Element et gestion du stockage distribué.</p>
+          <a href="docs/nutanix.pdf" target="_blank" class="doc-btn">📄 Documentation PDF</a>
         </div>
 
-        <!-- 5. Zabbix -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">ZABBIX</div>
-            <div class="project-card__desc">Supervision réseau, alertes & dashboards en temps réel.</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="zabbix.png" alt="Zabbix" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">Zabbix</div>
-          </div>
-        </div>
-
-        <!-- 6. TrueNAS -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">TRUENAS</div>
-            <div class="project-card__desc">Stockage NAS centralisé, partages et snapshots ZFS.</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="truenas.png" alt="TrueNAS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">TrueNAS</div>
-          </div>
-        </div>
-
-        <!-- 7. VOIP -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">VOIP</div>
-            <div class="project-card__desc">Architecture de téléphonie d'entreprise.</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="voip.jpg" alt="VOIP" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">VoIP</div>
-          </div>
-        </div>
-
-        <!-- 8. Postfix -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">POSTFIX</div>
-            <div class="project-card__desc">Configuration de serveurs de messagerie Linux.</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="postfix.jpg" alt="Postfix" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">Postfix</div>
-          </div>
-        </div>
-
-        <!-- 9. HAProxy -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">HAPROXY</div>
-            <div class="project-card__desc">Répartiteur de charge (Load Balancer) et haute disponibilité.</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="haproxy.png" alt="HAProxy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">HAProxy</div>
-          </div>
-        </div>
-
-        <!-- 10. Cisco -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">CISCO</div>
-            <div class="project-card__desc">Commutation, VLAN, routage inter-VLAN.</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="cisco.png" alt="Cisco" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">Cisco</div>
-          </div>
-        </div>
-
-        <!-- 11. Nutanix -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">NUTANIX</div>
-            <div class="project-card__desc">Infrastructures hyperconvergées (HCI).</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="nutanix.jpg" alt="Nutanix" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">Nutanix</div>
-          </div>
-        </div>
-
-        <!-- 12. Artesca -->
-        <div class="project-card">
-          <div class="project-card__info">
-            <div class="project-card__title">ARTESCA</div>
-            <div class="project-card__desc">Scality Artesca - Stockage Objet S3 sécurisé.</div>
-          </div>
-          <div class="project-card__preview">
-            <img src="artesca.png" alt="Artesca" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-            <div class="project-card__placeholder" style="display:none;">Artesca</div>
-          </div>
+        <!-- Artesca -->
+        <div class="featured-card">
+          <span class="featured-badge">Majeur</span>
+          <h3 class="featured-card__title">Scality Artesca (Stockage S3)</h3>
+          <p class="featured-card__desc">Déploiement d'une solution de stockage objet S3 sécurisée pour les sauvegardes immutables d'entreprise.</p>
+          <a href="docs/artesca.pdf" target="_blank" class="doc-btn">📄 Documentation PDF</a>
         </div>
 
       </div>
+
+      <!-- 2. AUTRES PROJETS -->
+      <div class="project-section-title">
+        <span>🛠️ Autres Réalisations</span>
+      </div>
+
+      <div class="secondary-projects">
+        <div class="secondary-card">
+          <div class="secondary-card__title">GLPI</div>
+          <div class="secondary-card__desc">Ticketing et gestion du parc informatique.</div>
+          <a href="docs/glpi.pdf" target="_blank" class="doc-btn" style="font-size:0.75rem; padding:0.3rem 0.6rem;">📄 Docs</a>
+        </div>
+
+        <div class="secondary-card">
+          <div class="secondary-card__title">Asterisk & VoIP</div>
+          <div class="secondary-card__desc">Serveur IP-PBX, Trunk SIP & téléphones.</div>
+          <a href="docs/asterisk.pdf" target="_blank" class="doc-btn" style="font-size:0.75rem; padding:0.3rem 0.6rem;">📄 Docs</a>
+        </div>
+
+        <div class="secondary-card">
+          <div class="secondary-card__title">Postfix Mail</div>
+          <div class="secondary-card__desc">Serveur de messagerie sécurisé sous Linux.</div>
+          <a href="docs/postfix.pdf" target="_blank" class="doc-btn" style="font-size:0.75rem; padding:0.3rem 0.6rem;">📄 Docs</a>
+        </div>
+
+        <div class="secondary-card">
+          <div class="secondary-card__title">HAProxy</div>
+          <div class="secondary-card__desc">Load balancing et répartition de charge.</div>
+          <a href="docs/haproxy.pdf" target="_blank" class="doc-btn" style="font-size:0.75rem; padding:0.3rem 0.6rem;">📄 Docs</a>
+        </div>
+
+        <div class="secondary-card">
+          <div class="secondary-card__title">Cisco Networking</div>
+          <div class="secondary-card__desc">VLANs, routage et sécurité des switches.</div>
+          <a href="docs/cisco.pdf" target="_blank" class="doc-btn" style="font-size:0.75rem; padding:0.3rem 0.6rem;">📄 Docs</a>
+        </div>
+
+        <div class="secondary-card">
+          <div class="secondary-card__title">Portfolio Web</div>
+          <div class="secondary-card__desc">Développement du présent site interactif.</div>
+          <a href="https://github.com/Celinaaitbouali" target="_blank" class="doc-btn" style="font-size:0.75rem; padding:0.3rem 0.6rem;">💻 Code</a>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- ═══ PAGE 5 : VEILLE TECHNOLOGIQUE ════════════════════════════ -->
+  <!-- ═══ PAGE 5 : VEILLE TECH AVEC RECHERCHE ET FORMAT LIGNE ══════ -->
   <section class="page-section" id="veille">
     <div class="content-wrap">
-      <div class="section-header">
-        <p class="section-header__tag">Information & Innovation</p>
-        <h2 class="section-header__title">Veille Technologique</h2>
+      <div style="text-align:center; margin-bottom:2rem;">
+        <p style="color: var(--rose-pale); font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase;">Flux d'actualités IT</p>
+        <h2 style="font-family: var(--font-titre); font-size: 2.2rem; font-weight: 700;">Veille Technologique</h2>
       </div>
 
-      <div class="grid-cards">
-        <!-- Sujet 1 -->
-        <div class="card">
-          <span style="font-size:0.75rem; color:var(--rose-pale); font-weight:700;">AXE 1</span>
-          <h3 style="font-family:var(--font-titre); font-size:1.2rem; margin:0.5rem 0;">Sauvegarde & Immutabilité des Données</h3>
-          <p style="color:var(--texte-doux); font-size:0.95rem; line-height:1.6;">
-            Suivi des solutions contre les Ransomwares (Veeam Hardened Repository, Scality S3 Object Lock, architecture Zero Trust appliqué au stockage).
-          </p>
-        </div>
-
-        <!-- Sujet 2 -->
-        <div class="card">
-          <span style="font-size:0.75rem; color:var(--rose-pale); font-weight:700;">AXE 2</span>
-          <h3 style="font-family:var(--font-titre); font-size:1.2rem; margin:0.5rem 0;">Hyperconvergence & Cloud Hybride</h3>
-          <p style="color:var(--texte-doux); font-size:0.95rem; line-height:1.6;">
-            Évolution des infrastructures hyperconvergées (Nutanix AHV, VMware VMware Tanzu) et intégration avec les Clouds publics (AWS / Azure).
-          </p>
-        </div>
-
-        <!-- Sujet 3 -->
-        <div class="card">
-          <span style="font-size:0.75rem; color:var(--rose-pale); font-weight:700;">AXE 3</span>
-          <h3 style="font-family:var(--font-titre); font-size:1.2rem; margin:0.5rem 0;">Automatisation & AIOps</h3>
-          <p style="color:var(--texte-doux); font-size:0.95rem; line-height:1.6;">
-            Utilisation d'Ansible, Terraform et des modèles IA pour automatiser la détection d'incidents et la gestion des réseaux.
-          </p>
-        </div>
+      <!-- Barre de recherche -->
+      <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Rechercher un sujet (ex: Veeam, Cloud, Ransomware, Nutanix...)..." onkeyup="filterVeille()">
       </div>
 
-      <!-- Outils de veille -->
-      <div class="card" style="margin-top: 2rem;">
-        <h3 style="font-family:var(--font-titre); font-size:1.2rem; margin-bottom:1rem; color:var(--rose-pale);">Mes Outils de Veille</h3>
-        <p style="color:var(--texte-doux); line-height:1.6;">
-          • <strong>Flux RSS & Agrégateurs :</strong> Feedly (Magazines IT, LeInformaticien, ZDNet).<br>
-          • <strong>Communautés & Forums :</strong> Reddit (r/sysadmin, r/networking), GitHub Trends.<br>
-          • <strong>Cybersécurité :</strong> Bulletins d'alerte CERT-FR / ANSSI.
-        </p>
-      </div>
+      <!-- Actualités par Ligne (Timeline) -->
+      <div class="news-list" id="newsList">
+        
+        <div class="news-item">
+          <div class="news-date">Juillet 2026</div>
+          <div class="news-content">
+            <div class="news-title">Immutabilité du Stockage Object S3 & Veeam v12</div>
+            <div class="news-desc">Protection renforcée contre les ransomwares grâce au verrouillage des objets S3 (Object Lock) et aux dépôts Linux durcis.</div>
+          </div>
+          <span class="news-tag">Sauvegarde</span>
+        </div>
 
+        <div class="news-item">
+          <div class="news-date">Juin 2026</div>
+          <div class="news-content">
+            <div class="news-title">Adoption accélérée des architectures Hyperconvergées (HCI)</div>
+            <div class="news-desc">Analyse des migrations de VMware vSphere vers Nutanix AHV face aux évolutions de licences sur le marché.</div>
+          </div>
+          <span class="news-tag">Nutanix / Cloud</span>
+        </div>
+
+        <div class="news-item">
+          <div class="news-date">Mai 2026</div>
+          <div class="news-content">
+            <div class="news-title">AIOps et automatisation de la supervision avec Zabbix</div>
+            <div class="news-desc">Utilisation d'algorithmes de détection d'anomalies pour anticiper les pannes réseaux et réduire les fausses alertes.</div>
+          </div>
+          <span class="news-tag">Supervision</span>
+        </div>
+
+        <div class="news-item">
+          <div class="news-date">Avril 2026</div>
+          <div class="news-content">
+            <div class="news-title">Sécurisation des architectures Zero Trust en réseau d'entreprise</div>
+            <div class="news-desc">Recommandations de l'ANSSI sur la segmentation réseau stricte et le contrôle dynamique des accès utilisateur.</div>
+          </div>
+          <span class="news-tag">Cybersécurité</span>
+        </div>
+
+      </div>
     </div>
   </section>
 
-  <!-- ═══ PAGE 6 : CONTACT ═════════════════════════════════════════ -->
+  <!-- ═══ PAGE 6 : CONTACT AVEC BOITE DE MESSAGE DIRECT ═════════════ -->
   <section class="page-section" id="contact">
     <div class="content-wrap" style="text-align: center;">
-      <div class="card" style="max-width: 650px; margin: 0 auto; padding: 3rem 2rem;">
-        <p class="section-header__tag">Me Contacter</p>
-        <h2 class="section-header__title" style="margin-bottom: 1rem;">Restons en contact</h2>
-        <p style="color: var(--texte-doux); margin-bottom: 2rem; line-height: 1.6;">
-          N'hésitez pas à me contacter pour toute opportunité professionnelle ou échange technique.
-        </p>
-        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-          <a href="mailto:celinaaitbouali03@gmail.com" class="quick-menu-btn" style="text-decoration:none; padding:0.8rem 1.5rem; font-size:0.95rem;">celinaaitbouali03@gmail.com</a>
-          <a href="https://www.linkedin.com/in/celina-ait-bouali/" target="_blank" class="quick-menu-btn" style="text-decoration:none; padding:0.8rem 1.5rem; font-size:0.95rem;">LinkedIn</a>
+      <div style="max-width: 650px; margin: 0 auto; background:var(--card-bg); border:1px solid var(--card-border); padding: 2.5rem; border-radius:24px; backdrop-filter:blur(16px);">
+        <p style="color: var(--rose-pale); font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase; margin-bottom:0.4rem;">Restons en contact</p>
+        <h2 style="font-family: var(--font-titre); font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem;">Envoyez-moi un message</h2>
+
+        <!-- Formulaire de Contact direct -->
+        <form class="contact-form" action="https://formspree.io/f/xbjnqkyz" method="POST">
+          <div class="form-group">
+            <label for="name">Votre Nom / Entreprise</label>
+            <input type="text" id="name" name="name" class="form-input" placeholder="Ex: Jean Dupont" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Votre Adresse Email</label>
+            <input type="email" id="email" name="email" class="form-input" placeholder="Ex: jean.dupont@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" class="form-textarea" placeholder="Votre message ou proposition d'alternance..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Envoyer le message 🚀</button>
+        </form>
+
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--card-border); display:flex; justify-content:center; gap:1.5rem; font-size:0.9rem;">
+          <a href="mailto:celinaaitbouali03@gmail.com" style="color:var(--rose-pale); text-decoration:none;">📧 Mail Direct</a>
+          <a href="https://www.linkedin.com/in/celina-ait-bouali/" target="_blank" style="color:var(--rose-pale); text-decoration:none;">💼 LinkedIn</a>
         </div>
       </div>
     </div>
@@ -672,9 +891,9 @@ main.container {
 
 </main>
 
-<!-- ═══ JAVASCRIPT : ANIMATIONS & NAVIGATION ═════════════════════ -->
+<!-- ═══ JAVASCRIPT : SWITCH PAGE, RECHERCHE VEILLE & CANVAS ═══════ -->
 <script>
-// Switch de pages
+// 1. Navigation entre les pages
 function switchPage(pageId) {
   document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
   document.querySelectorAll('.hud__nav button').forEach(btn => btn.classList.remove('active'));
@@ -688,7 +907,22 @@ function switchPage(pageId) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// Canvas Particules Animées
+// 2. Filtre de Recherche Veille Technologique
+function filterVeille() {
+  const input = document.getElementById('searchInput').value.toLowerCase();
+  const items = document.querySelectorAll('.news-item');
+
+  items.forEach(item => {
+    const text = item.textContent.toLowerCase();
+    if (text.includes(input)) {
+      item.style.display = 'flex';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+}
+
+// 3. Canvas Fond Particules
 const canvas = document.getElementById('particles-canvas');
 const ctx = canvas.getContext('2d');
 
