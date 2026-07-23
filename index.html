@@ -11,10 +11,9 @@
 <meta property="og:description" content="Virtualisation, sauvegarde, supervision. Deux ans d'alternance. Je cherche mon alternance de Bachelor.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://celinaaitbouali.github.io/">
-<!-- 👉 Plus tard : déposez une image apercu.png (1200×630) dans le dépôt et décommentez -->
 <meta property="og:image" content="https://celinaaitbouali.github.io/apercu.png"> 
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23C41F5F'/><text x='50' y='73' font-family='Verdana,sans-serif' font-size='58' font-weight='bold' fill='%23FFF3E9' text-anchor='middle'>C</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23D48B9B'/><text x='50' y='73' font-family='Verdana,sans-serif' font-size='58' font-weight='bold' fill='%23FFFDFB' text-anchor='middle'>C</text></svg>">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,19 +21,19 @@
 
 <style>
 /* ══════════════════════════════════════════════════════════════════
-   1. LES RÉGLAGES — changez ces valeurs pour tout re-colorier
+   1. LES RÉGLAGES — NOUVELLE PALETTE PÂLE ET DOUCE
    ══════════════════════════════════════════════════════════════════ */
 :root{
-  --creme:        #FFF6EE;   /* fond de page */
-  --beige:        #F7E8DA;   /* fond des panneaux */
-  --beige-2:      #EFD9C6;   /* jauges vides, séparateurs */
-  --contour:      #E2C3AC;   /* bordures et ombres portées */
-  --peche:        #FFB185;   /* accent chaud */
-  --peche-fonce:  #F08A55;   /* jauges « en progression » */
-  --framboise:    #C41F5F;   /* accent principal */
-  --framboise-2:  #FFD9E5;   /* fond doux framboise */
-  --prune:        #3B1B2A;   /* texte principal */
-  --prune-doux:   #7C5666;   /* texte secondaire */
+  --creme:        #FAF6F0;   /* Fond de page ultra doux */
+  --beige:        #F2EAE1;   /* Fond des panneaux */
+  --beige-2:      #E5D7C8;   /* Jauges vides, séparateurs */
+  --contour:      #D8C2B0;   /* Bordures douces */
+  --peche:        #E8B49B;   /* Accent chaud poudré */
+  --peche-fonce:  #D99B7D;   /* Jauges en progression */
+  --framboise:    #C87A8B;   /* Accent principal : Rose poudré / vieux rose */
+  --framboise-2:  #F3E2E6;   /* Fond doux rose pâle */
+  --prune:        #4A373D;   /* Texte principal très lisible */
+  --prune-doux:   #7A626A;   /* Texte secondaire */
 
   --display: 'Fredoka', system-ui, sans-serif;
   --texte:   'Nunito Sans', system-ui, sans-serif;
@@ -48,11 +47,6 @@
    2. BASE
    ══════════════════════════════════════════════════════════════════ */
 *, *::before, *::after{ box-sizing: border-box; }
-html{ scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce){
-  html{ scroll-behavior: auto; }
-  *, *::before, *::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
-}
 
 body{
   margin: 0;
@@ -62,7 +56,6 @@ body{
   font-size: clamp(1rem, .3vw + .95rem, 1.0625rem);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  /* Damier très discret, comme un fond de plateau de jeu */
   background-image:
     radial-gradient(var(--beige) 1.2px, transparent 1.3px),
     radial-gradient(var(--beige) 1.2px, transparent 1.3px);
@@ -90,32 +83,43 @@ img{ max-width: 100%; display: block; }
 }
 .evitement:focus{ top: 1rem; }
 
-/* Micro-étiquette pixel, le seul rappel « jeu » dans la typo */
 .pix{
   font-family: var(--pixel); font-size: .68rem; letter-spacing: .06em;
   text-transform: uppercase; color: var(--framboise);
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   3. LE PANNEAU — brique de base, réutilisée partout
+   3. LE PANNEAU & GESTION DES PAGES (TABS)
    ══════════════════════════════════════════════════════════════════ */
 .panneau{
   background: var(--beige);
   border: 2px solid var(--contour);
   border-radius: var(--arrondi);
-  box-shadow: 5px 5px 0 var(--contour);
+  box-shadow: 4px 4px 0 var(--contour);
   padding: clamp(1.1rem, 2.5vw, 1.75rem);
 }
 
 .page{ max-width: 1080px; margin-inline: auto; padding: var(--marge); }
 
-.section{ margin-top: clamp(3rem, 7vw, 5rem); scroll-margin-top: 6rem; }
+/* --- Système de vue par onglets (Masqué par défaut, affiché si actif) --- */
+.section-page {
+  display: none;
+  animation: fondu .3s ease-in-out;
+}
+.section-page.active {
+  display: block;
+}
+
+@keyframes fondu {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .section__tete{ margin-bottom: 1.5rem; }
 .section__titre{
   font-size: clamp(1.55rem, 3.5vw, 2.1rem); margin-top: .15rem;
   display: flex; align-items: center; gap: .7rem;
 }
-/* Le petit motif pixel devant chaque titre (3 carrés dans une case 2×2) */
 .section__titre::before{
   content: ''; inline-size: 1.5rem; block-size: 1.5rem; flex: none;
   background:
@@ -126,11 +130,11 @@ img{ max-width: 100%; display: block; }
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   4. BARRE DE NAVIGATION — style menu de jeu
+   4. BARRE DE NAVIGATION
    ══════════════════════════════════════════════════════════════════ */
 .hud{
   position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--creme) 88%, transparent);
+  background: color-mix(in srgb, var(--creme) 90%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 2px solid var(--contour);
 }
@@ -140,36 +144,38 @@ img{ max-width: 100%; display: block; }
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   flex-wrap: wrap;
 }
-.hud__nom{ font-family: var(--display); font-weight: 600; font-size: 1rem; }
-.hud nav{ display: flex; gap: .3rem; flex-wrap: wrap; }
-.hud nav a{
-  font-family: var(--pixel); font-size: .66rem; letter-spacing: .04em;
-  color: var(--prune-doux); text-decoration: none;
-  padding: .45rem .6rem; border-radius: 8px;
+.hud__nom{ 
+  font-family: var(--display); font-weight: 600; font-size: 1rem; 
+  cursor: pointer; text-decoration: none; color: var(--prune);
 }
-.hud nav a:hover{ background: var(--framboise-2); color: var(--framboise); }
-.hud nav a[aria-current="true"]{ background: var(--framboise); color: var(--creme); }
+.hud nav{ display: flex; gap: .3rem; flex-wrap: wrap; }
+.hud nav button{
+  background: none; border: none; cursor: pointer;
+  font-family: var(--pixel); font-size: .66rem; letter-spacing: .04em;
+  color: var(--prune-doux); padding: .45rem .6rem; border-radius: 8px;
+  transition: all .15s ease;
+}
+.hud nav button:hover{ background: var(--framboise-2); color: var(--framboise); }
+.hud nav button.active{ background: var(--framboise); color: #fff; }
 
 /* ══════════════════════════════════════════════════════════════════
-   5. CARTE DE PERSONNAGE — l'en-tête, avec la photo
+   5. CARTE DE PERSONNAGE
    ══════════════════════════════════════════════════════════════════ */
-.heros{ margin-top: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: 1.5rem; }
+.heros{ margin-top: clamp(1.5rem, 4vw, 2rem); display: grid; gap: 1.5rem; }
 @media (min-width: 46rem){
   .heros{ grid-template-columns: 15rem minmax(0, 1fr); align-items: start; gap: 2rem; }
 }
 
-/* — La photo, encadrée comme un portrait de personnage — */
 .portrait{ position: relative; }
 .portrait__cadre{
   aspect-ratio: 1; border-radius: var(--arrondi);
   border: 3px solid var(--prune);
   background: var(--framboise-2);
-  box-shadow: 6px 6px 0 var(--framboise);
+  box-shadow: 5px 5px 0 var(--framboise);
   overflow: hidden;
 }
 .portrait__cadre img{ inline-size: 100%; block-size: 100%; object-fit: cover; }
 
-/* Affiché tant que photo.jpg n'existe pas — la page n'a jamais l'air cassée */
 .portrait__vide{
   display: none;
   block-size: 100%; place-items: center; align-content: center;
@@ -180,10 +186,9 @@ img{ max-width: 100%; display: block; }
 .portrait__initiales{ font-family: var(--display); font-weight: 700; font-size: 3.5rem; color: var(--framboise); line-height: 1; }
 .portrait__aide{ font-family: var(--pixel); font-size: .6rem; color: var(--prune-doux); line-height: 1.5; }
 
-/* Badge de disponibilité, posé sur le coin de la photo */
 .badge-dispo{
   position: absolute; inset-block-end: -.7rem; inset-inline-start: -.4rem;
-  background: var(--framboise); color: var(--creme);
+  background: var(--framboise); color: #fff;
   font-family: var(--pixel); font-size: .62rem; letter-spacing: .04em;
   padding: .5rem .7rem; border-radius: 10px;
   border: 2px solid var(--prune);
@@ -192,7 +197,6 @@ img{ max-width: 100%; display: block; }
 .badge-dispo span{ animation: clignote 2.2s steps(1) infinite; }
 @keyframes clignote{ 0%,60%{opacity:1} 61%,100%{opacity:.25} }
 
-/* — Le bloc texte à droite — */
 .heros__nom{ font-size: clamp(2.1rem, 6vw, 3.2rem); font-weight: 700; letter-spacing: -.01em; }
 .heros__classe{
   font-family: var(--display); font-weight: 500;
@@ -202,7 +206,6 @@ img{ max-width: 100%; display: block; }
 .heros__bio{ max-width: 54ch; color: var(--prune-doux); }
 .heros__bio strong{ color: var(--prune); font-weight: 700; }
 
-/* Petites infos : ville, permis, école */
 .infos{ list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .infos li{
   font-family: var(--pixel); font-size: .62rem; letter-spacing: .03em;
@@ -210,7 +213,6 @@ img{ max-width: 100%; display: block; }
   border-radius: 999px; padding: .4rem .75rem; color: var(--prune-doux);
 }
 
-/* Boutons de liens */
 .liens{ display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
 .bouton{
   font-family: var(--display); font-weight: 600; font-size: .95rem;
@@ -218,12 +220,13 @@ img{ max-width: 100%; display: block; }
   padding: .6rem 1rem; background: var(--creme); color: var(--prune);
   box-shadow: 3px 3px 0 var(--prune);
   transition: transform .12s ease, box-shadow .12s ease;
+  cursor: pointer;
 }
 .bouton:hover{ transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--prune); }
-.bouton--plein{ background: var(--framboise); color: var(--creme); }
+.bouton--plein{ background: var(--framboise); color: #fff; }
 
 /* ══════════════════════════════════════════════════════════════════
-   6. COMPÉTENCES — la feuille de stats
+   6. COMPÉTENCES
    ══════════════════════════════════════════════════════════════════ */
 .stats{ display: grid; gap: 1rem; }
 @media (min-width: 40rem){ .stats{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
@@ -233,25 +236,18 @@ img{ max-width: 100%; display: block; }
 .groupe ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .groupe li{ display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .92rem; }
 
-/* La jauge en blocs — le motif signature de la page */
 .jauge{ display: flex; gap: 3px; flex: none; }
 .jauge i{
   inline-size: 11px; block-size: 15px;
   background: var(--beige-2);
   border-radius: 2px;
-  transition: background .35s ease;
 }
-.jauge.vu[data-niveau="1"] i:nth-child(-n+1),
-.jauge.vu[data-niveau="2"] i:nth-child(-n+2),
-.jauge.vu[data-niveau="3"] i:nth-child(-n+3),
-.jauge.vu[data-niveau="4"] i:nth-child(-n+4),
-.jauge.vu[data-niveau="5"] i:nth-child(-n+5){ background: var(--remplissage, var(--framboise)); }
-.jauge i:nth-child(2){ transition-delay: .06s; }
-.jauge i:nth-child(3){ transition-delay: .12s; }
-.jauge i:nth-child(4){ transition-delay: .18s; }
-.jauge i:nth-child(5){ transition-delay: .24s; }
+.jauge[data-niveau="1"] i:nth-child(-n+1),
+.jauge[data-niveau="2"] i:nth-child(-n+2),
+.jauge[data-niveau="3"] i:nth-child(-n+3),
+.jauge[data-niveau="4"] i:nth-child(-n+4),
+.jauge[data-niveau="5"] i:nth-child(-n+5){ background: var(--remplissage, var(--framboise)); }
 
-/* Le groupe « en cours d'apprentissage » se remplit en pêche : c'est honnête et lisible */
 .groupe--progression{ --remplissage: var(--peche-fonce); }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -260,7 +256,7 @@ img{ max-width: 100%; display: block; }
 .experiences{ display: grid; gap: 1rem; }
 
 .exp{ transition: transform .14s ease, box-shadow .14s ease; }
-.exp:hover{ transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--contour); }
+.exp:hover{ transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--contour); }
 
 .exp__haut{ display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .2rem; }
 .exp__poste{ font-size: 1.2rem; }
@@ -281,7 +277,7 @@ img{ max-width: 100%; display: block; }
 @media (min-width: 46rem){ .projets{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
 
 .projet{ display: flex; flex-direction: column; transition: transform .14s ease, box-shadow .14s ease; }
-.projet:hover{ transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--contour); }
+.projet:hover{ transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--contour); }
 .projet__nom{ font-size: 1.12rem; margin: .3rem 0 .5rem; }
 .projet__texte{ font-size: .93rem; color: var(--prune-doux); margin-bottom: 1rem; }
 
@@ -294,7 +290,7 @@ img{ max-width: 100%; display: block; }
 .projet__lien{ margin-top: auto; font-size: .9rem; }
 
 /* ══════════════════════════════════════════════════════════════════
-   9. FORMATION — une progression, du plus récent au plus ancien
+   9. FORMATION
    ══════════════════════════════════════════════════════════════════ */
 .formations{ list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; }
 .forme{ display: grid; gap: .6rem; }
@@ -312,7 +308,7 @@ img{ max-width: 100%; display: block; }
 .forme__detail{ font-size: .92rem; color: var(--prune-doux); margin-top: .25rem; }
 
 /* ══════════════════════════════════════════════════════════════════
-   10. CONTACT
+   10. CONTACT & PIED
    ══════════════════════════════════════════════════════════════════ */
 .contact{ text-align: center; background: var(--framboise-2); }
 .contact__titre{ font-size: clamp(1.4rem, 3.5vw, 2rem); margin-bottom: .6rem; }
@@ -331,311 +327,303 @@ img{ max-width: 100%; display: block; }
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 
-<!-- ═══ BARRE DU HAUT ═══════════════════════════════════════════ -->
+<!-- ═══ BARRE DU HAUT / MENU NAV ═════════════════════════════════ -->
 <div class="hud">
   <div class="hud__inner">
-    <span class="hud__nom">Celina Ait Bouali</span>
+    <a class="hud__nom" onclick="afficherOnglet('accueil')">Celina Ait Bouali</a>
     <nav aria-label="Sections du site">
-      <a href="#competences">Compétences</a>
-      <a href="#experiences">Expériences</a>
-      <a href="#projets">Projets</a>
-      <a href="#formation">Formation</a>
-      <a href="#contact">Contact</a>
+      <button onclick="afficherOnglet('accueil')" id="nav-accueil" class="active">Accueil</button>
+      <button onclick="afficherOnglet('competences')" id="nav-competences">Compétences</button>
+      <button onclick="afficherOnglet('experiences')" id="nav-experiences">Expériences</button>
+      <button onclick="afficherOnglet('projets')" id="nav-projets">Projets</button>
+      <button onclick="afficherOnglet('formation')" id="nav-formation">Formation</button>
+      <button onclick="afficherOnglet('contact')" id="nav-contact">Contact</button>
     </nav>
   </div>
 </div>
 
 <div class="page" id="contenu">
 
-  <!-- ═══ CARTE DE PERSONNAGE ══════════════════════════════════
-       👉 LA PHOTO : déposez un fichier nommé exactement photo.jpg
-          à la racine du dépôt, à côté de index.html.
-          Format carré de préférence (800×800 px suffit).
-       ═════════════════════════════════════════════════════════ -->
-  <header class="heros">
+  <!-- ═══ PAGE 1 : ACCUEIL / HEROS ══════════════════════════════════ -->
+  <div class="section-page active" id="accueil">
+    <header class="heros">
+      <div class="portrait">
+        <div class="portrait__cadre">
+          <img src="photo.jpg" alt="Portrait de Celina Ait Bouali"
+               onerror="this.closest('.portrait').classList.add('portrait--sans-photo')">
+          <div class="portrait__vide">
+            <span class="portrait__initiales">CA</span>
+            <span class="portrait__aide">Déposez photo.jpg<br>dans le dépôt</span>
+          </div>
+        </div>
+        <p class="badge-dispo"><span>◆</span> Dispo en alternance</p>
+      </div>
 
-    <div class="portrait">
-      <div class="portrait__cadre">
-        <img src="photo.jpg" alt="Portrait de Celina Ait Bouali"
-             onerror="this.closest('.portrait').classList.add('portrait--sans-photo')">
-        <div class="portrait__vide">
-          <span class="portrait__initiales">CA</span>
-          <span class="portrait__aide">Déposez photo.jpg<br>dans le dépôt</span>
+      <div>
+        <h1 class="heros__nom">Celina Ait Bouali</h1>
+        <p class="heros__classe">Technicienne systèmes, réseaux &amp; cloud</p>
+
+        <div class="heros__bio">
+          <p>Deux ans d'alternance, un BTS SIO option SISR, et un Bachelor Systèmes, Réseaux &amp; Cloud en cours. Je travaille au quotidien sur la <strong>virtualisation</strong>, la <strong>sauvegarde</strong> et la <strong>supervision</strong> d'infrastructures.</p>
+          <p>Aujourd'hui chez SPIE ICS, je déploie des appliances Veeam à grande échelle et j'automatise le paramétrage d'environnements VMware et Nutanix. Je cherche l'alternance qui accompagnera mon Bachelor.</p>
+        </div>
+
+        <ul class="infos">
+          <li>Ivry-sur-Seine</li>
+          <li>Permis B</li>
+          <li>Sup de Vinci</li>
+          <li>Français · Anglais</li>
+        </ul>
+
+        <div class="liens">
+          <a class="bouton bouton--plein" href="mailto:celinaaitbouali03@gmail.com">Me contacter</a>
+          <a class="bouton" href="cv.pdf">Mon CV (PDF)</a>
+          <a class="bouton" href="https://github.com/Celinaaitbouali">GitHub</a>
+          <a class="bouton" href="https://www.linkedin.com/in/celina-ait-bouali/">LinkedIn</a>
         </div>
       </div>
-      <p class="badge-dispo"><span>◆</span> Dispo en alternance</p>
-    </div>
+    </header>
+  </div>
 
-    <div>
-      <h1 class="heros__nom">Celina Ait Bouali</h1>
-      <p class="heros__classe">Technicienne systèmes, réseaux &amp; cloud</p>
-
-      <div class="heros__bio">
-        <p>Deux ans d'alternance, un BTS SIO option SISR, et un Bachelor Systèmes, Réseaux &amp; Cloud en cours. Je travaille au quotidien sur la <strong>virtualisation</strong>, la <strong>sauvegarde</strong> et la <strong>supervision</strong> d'infrastructures.</p>
-        <p>Aujourd'hui chez SPIE ICS, je déploie des appliances Veeam à grande échelle et j'automatise le paramétrage d'environnements VMware et Nutanix. Je cherche l'alternance qui accompagnera mon Bachelor.</p>
+  <!-- ═══ PAGE 2 : COMPÉTENCES ═════════════════════════════════════ -->
+  <div class="section-page" id="competences">
+    <section class="section">
+      <div class="section__tete">
+        <span class="pix">Feuille de stats</span>
+        <h2 class="section__titre">Compétences</h2>
       </div>
 
-      <ul class="infos">
-        <li>Ivry-sur-Seine</li>
-        <li>Permis B</li>
-        <li>Sup de Vinci</li>
-        <li>Français · Anglais</li>
-      </ul>
-
-      <div class="liens">
-        <a class="bouton bouton--plein" href="mailto:celinaaitbouali03@gmail.com">Me contacter</a>
-        <a class="bouton" href="cv.pdf">Mon CV (PDF)</a>
-        <a class="bouton" href="https://github.com/Celinaaitbouali">GitHub</a>
-        <a class="bouton" href="https://www.linkedin.com/in/celina-ait-bouali/">LinkedIn</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- ═══ COMPÉTENCES ══════════════════════════════════════════
-       👉 Pour changer un niveau, modifiez data-niveau="4"
-          (valeurs possibles : 1, 2, 3, 4 ou 5). Rien d'autre à toucher.
-       ═════════════════════════════════════════════════════════ -->
-  <section class="section" id="competences">
-    <div class="section__tete">
-      <span class="pix">Feuille de stats</span>
-      <h2 class="section__titre">Compétences</h2>
-    </div>
-
-    <div class="stats">
-
-      <div class="groupe panneau">
-        <h3>Systèmes &amp; réseaux</h3>
-        <ul>
-          <li>Windows Server <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>Linux <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>Cisco <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>DHCP <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>DNS <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-        </ul>
-      </div>
-
-      <div class="groupe panneau">
-        <h3>Virtualisation</h3>
-        <ul>
-          <li>VMware / vSphere <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>Nutanix <span class="jauge" data-niveau="3" role="img" aria-label="3 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>VirtualBox <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-        </ul>
-      </div>
-
-      <div class="groupe panneau">
-        <h3>Supervision &amp; stockage</h3>
-        <ul>
-          <li>Zabbix <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>TrueNAS <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>Veeam Backup <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-        </ul>
-      </div>
-
-      <div class="groupe panneau">
-        <h3>Sécurité &amp; ITSM</h3>
-        <ul>
-          <li>Gestion des accès <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>Cybersécurité <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>GLPI <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>Jira <span class="jauge" data-niveau="4" role="img" aria-label="4 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>Notion <span class="jauge" data-niveau="3" role="img" aria-label="3 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-        </ul>
-      </div>
-
-      <div class="groupe panneau">
-        <h3>Développement &amp; bases de données</h3>
-        <ul>
-          <li>Python <span class="jauge" data-niveau="3" role="img" aria-label="3 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>SQL <span class="jauge" data-niveau="3" role="img" aria-label="3 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>JavaScript <span class="jauge" data-niveau="2" role="img" aria-label="2 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-        </ul>
-      </div>
-
-      <div class="groupe groupe--progression panneau">
-        <h3>Automatisation <span class="pix">· en cours</span></h3>
-        <ul>
-          <li>PowerShell <span class="jauge" data-niveau="3" role="img" aria-label="3 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>Terraform <span class="jauge" data-niveau="2" role="img" aria-label="2 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-          <li>Ansible <span class="jauge" data-niveau="2" role="img" aria-label="2 sur 5"><i></i><i></i><i></i><i></i><i></i></span></li>
-        </ul>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═══ EXPÉRIENCES ═════════════════════════════════════════ -->
-  <section class="section" id="experiences">
-    <div class="section__tete">
-      <span class="pix">Deux ans sur le terrain</span>
-      <h2 class="section__titre">Expériences</h2>
-    </div>
-
-    <div class="experiences">
-
-      <article class="exp panneau">
-        <div class="exp__haut">
-          <h3 class="exp__poste">Technicienne data protection &amp; automatisation</h3>
-          <span class="exp__dates">Sept. 2025 → Août 2026</span>
+      <div class="stats">
+        <div class="groupe panneau">
+          <h3>Systèmes &amp; réseaux</h3>
+          <ul>
+            <li>Windows Server <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>Linux <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>Cisco <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>DHCP <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>DNS <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+          </ul>
         </div>
-        <p class="exp__lieu">SPIE ICS · Alternance</p>
-        <ul class="missions">
-          <li>Déploiement de scripts d'automatisation et paramétrage d'environnements virtualisés VMware, vSphere et Nutanix.</li>
-          <li>Standardisation et déploiement d'appliances de sauvegarde Veeam Backup à grande échelle.</li>
-          <li>Participation aux activités techniques d'avant-vente.</li>
-        </ul>
-      </article>
 
-      <article class="exp panneau">
-        <div class="exp__haut">
-          <h3 class="exp__poste">Technicienne support informatique</h3>
-          <span class="exp__dates">Déc. 2024 → Août 2025</span>
+        <div class="groupe panneau">
+          <h3>Virtualisation</h3>
+          <ul>
+            <li>VMware / vSphere <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>Nutanix <span class="jauge" data-niveau="3"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>VirtualBox <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+          </ul>
         </div>
-        <p class="exp__lieu">Carrefour · Alternance</p>
-        <ul class="missions">
-          <li>Configuration, dépannage et redémarrage de terminaux de paiement et de logiciels de caisse.</li>
-          <li>Mise à jour des logiciels de sécurité, contrôle des accès et prévention des risques cyber.</li>
-          <li>Maintenance corrective et préventive de systèmes Windows en production.</li>
-        </ul>
-      </article>
 
-      <article class="exp panneau">
-        <div class="exp__haut">
-          <h3 class="exp__poste">Technicienne informatique — réparation &amp; maintenance</h3>
-          <span class="exp__dates">Fév. 2020 → Juil. 2021</span>
+        <div class="groupe panneau">
+          <h3>Supervision &amp; stockage</h3>
+          <ul>
+            <li>Zabbix <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>TrueNAS <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>Veeam Backup <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+          </ul>
         </div>
-        <p class="exp__lieu">En indépendante</p>
-        <ul class="missions">
-          <li>Diagnostic, réparation matérielle, installation et configuration de systèmes d'exploitation.</li>
-          <li>Maintenance préventive pour garantir la disponibilité et la fiabilité des équipements.</li>
-        </ul>
-      </article>
 
-    </div>
-  </section>
-
-  <!-- ═══ PROJETS ═════════════════════════════════════════════
-       👉 Remplacez les href="#" par les liens vers vos dépôts GitHub.
-          Dupliquez un bloc <article class="projet"> pour en ajouter un.
-       ════════════════════════════════════════════════════════ -->
-  <section class="section" id="projets">
-    <div class="section__tete">
-      <span class="pix">Travaux menés de bout en bout</span>
-      <h2 class="section__titre">Projets</h2>
-    </div>
-
-    <div class="projets">
-
-      <article class="projet panneau">
-        <span class="pix">IMIE Paris · 2025 – 2026</span>
-        <h3 class="projet__nom">Supervision réseau et stockage centralisé</h3>
-        <p class="projet__texte">Mise en place d'une supervision Zabbix sur un parc de serveurs et d'équipements réseau, avec remontée d'alertes, puis déploiement d'un NAS centralisé sous TrueNAS pour mutualiser le stockage.</p>
-        <ul class="etiquettes"><li>Zabbix</li><li>TrueNAS</li><li>Linux</li></ul>
-        <p class="projet__lien"><a href="#">Voir le dépôt →</a></p>
-      </article>
-
-      <article class="projet panneau">
-        <span class="pix">IMIE Paris · 2024</span>
-        <h3 class="projet__nom">Déploiement et administration d'un réseau Cisco</h3>
-        <p class="projet__texte">Configuration de routeurs et de switches Cisco, mise en place des services DHCP et DNS, et virtualisation des postes de test sous VMware et VirtualBox.</p>
-        <ul class="etiquettes"><li>Cisco</li><li>DHCP</li><li>DNS</li><li>VMware</li></ul>
-        <p class="projet__lien"><a href="#">Voir le dépôt →</a></p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ═══ FORMATION ═══════════════════════════════════════════ -->
-  <section class="section" id="formation">
-    <div class="section__tete">
-      <span class="pix">Du plus récent au plus ancien</span>
-      <h2 class="section__titre">Formation</h2>
-    </div>
-
-    <ol class="formations">
-      <li class="forme panneau">
-        <span class="forme__an forme__an--actif">En cours</span>
-        <div>
-          <h3 class="forme__titre">Bachelor Systèmes, Réseaux, Cloud et Cybersécurité</h3>
-          <p class="forme__ecole">Sup de Vinci</p>
-          <p class="forme__detail">Administration des systèmes et des réseaux, cloud et cybersécurité.</p>
+        <div class="groupe panneau">
+          <h3>Sécurité &amp; ITSM</h3>
+          <ul>
+            <li>Gestion des accès <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>Cybersécurité <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>GLPI <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>Jira <span class="jauge" data-niveau="4"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>Notion <span class="jauge" data-niveau="3"><i></i><i></i><i></i><i></i><i></i></span></li>
+          </ul>
         </div>
-      </li>
-      <li class="forme panneau">
-        <span class="forme__an">2026</span>
-        <div>
-          <h3 class="forme__titre">BTS SIO option SISR</h3>
-          <p class="forme__ecole">IMIE Paris</p>
-          <p class="forme__detail">Services informatiques aux organisations, option solutions d'infrastructure, systèmes et réseaux.</p>
-        </div>
-      </li>
-      <li class="forme panneau">
-        <span class="forme__an">2024</span>
-        <div>
-          <h3 class="forme__titre">Licence d'électronique — première année</h3>
-          <p class="forme__ecole">Sorbonne Université</p>
-        </div>
-      </li>
-      <li class="forme panneau">
-        <span class="forme__an">2021</span>
-        <div>
-          <h3 class="forme__titre">Baccalauréat technique, spécialité mathématiques</h3>
-          <p class="forme__ecole">Lycée Ben Boulaid, Algérie</p>
-        </div>
-      </li>
-    </ol>
-  </section>
 
-  <!-- ═══ CONTACT ═════════════════════════════════════════════ -->
-  <section class="section" id="contact">
-    <div class="panneau contact">
-      <span class="pix">Prochaine étape</span>
-      <h2 class="contact__titre">Je cherche mon alternance de Bachelor</h2>
-      <p class="contact__texte">Systèmes, réseaux, cloud, sauvegarde ou supervision : si votre équipe recrute, écrivez-moi. Je réponds vite.</p>
-      <div class="liens">
-        <a class="bouton bouton--plein" href="mailto:celinaaitbouali03@gmail.com">celinaaitbouali03@gmail.com</a>
-        <a class="bouton" href="https://www.linkedin.com/in/celina-ait-bouali/">LinkedIn</a>
+        <div class="groupe panneau">
+          <h3>Développement &amp; bases de données</h3>
+          <ul>
+            <li>Python <span class="jauge" data-niveau="3"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>SQL <span class="jauge" data-niveau="3"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>JavaScript <span class="jauge" data-niveau="2"><i></i><i></i><i></i><i></i><i></i></span></li>
+          </ul>
+        </div>
+
+        <div class="groupe groupe--progression panneau">
+          <h3>Automatisation <span class="pix">· en cours</span></h3>
+          <ul>
+            <li>PowerShell <span class="jauge" data-niveau="3"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>Terraform <span class="jauge" data-niveau="2"><i></i><i></i><i></i><i></i><i></i></span></li>
+            <li>Ansible <span class="jauge" data-niveau="2"><i></i><i></i><i></i><i></i><i></i></span></li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </section>
+  </div>
 
-    <footer class="pied">
-      <span>Celina Ait Bouali · 2026</span>
-      <span><a href="https://github.com/Celinaaitbouali/Celinaaitbouali.github.io">Code de ce site</a></span>
-    </footer>
-  </section>
+  <!-- ═══ PAGE 3 : EXPÉRIENCES ═════════════════════════════════════ -->
+  <div class="section-page" id="experiences">
+    <section class="section">
+      <div class="section__tete">
+        <span class="pix">Deux ans sur le terrain</span>
+        <h2 class="section__titre">Expériences</h2>
+      </div>
+
+      <div class="experiences">
+        <article class="exp panneau">
+          <div class="exp__haut">
+            <h3 class="exp__poste">Technicienne data protection &amp; automatisation</h3>
+            <span class="exp__dates">Sept. 2025 → Août 2026</span>
+          </div>
+          <p class="exp__lieu">SPIE ICS · Alternance</p>
+          <ul class="missions">
+            <li>Déploiement de scripts d'automatisation et paramétrage d'environnements virtualisés VMware, vSphere et Nutanix.</li>
+            <li>Standardisation et déploiement d'appliances de sauvegarde Veeam Backup à grande échelle.</li>
+            <li>Participation aux activités techniques d'avant-vente.</li>
+          </ul>
+        </article>
+
+        <article class="exp panneau">
+          <div class="exp__haut">
+            <h3 class="exp__poste">Technicienne support informatique</h3>
+            <span class="exp__dates">Déc. 2024 → Août 2025</span>
+          </div>
+          <p class="exp__lieu">Carrefour · Alternance</p>
+          <ul class="missions">
+            <li>Configuration, dépannage et redémarrage de terminaux de paiement et de logiciels de caisse.</li>
+            <li>Mise à jour des logiciels de sécurité, contrôle des accès et prévention des risques cyber.</li>
+            <li>Maintenance corrective et préventive de systèmes Windows en production.</li>
+          </ul>
+        </article>
+
+        <article class="exp panneau">
+          <div class="exp__haut">
+            <h3 class="exp__poste">Technicienne informatique — réparation &amp; maintenance</h3>
+            <span class="exp__dates">Fév. 2020 → Juil. 2021</span>
+          </div>
+          <p class="exp__lieu">En indépendante</p>
+          <ul class="missions">
+            <li>Diagnostic, réparation matérielle, installation et configuration de systèmes d'exploitation.</li>
+            <li>Maintenance préventive pour garantir la disponibilité et la fiabilité des équipements.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══ PAGE 4 : PROJETS ═════════════════════════════════════════ -->
+  <div class="section-page" id="projets">
+    <section class="section">
+      <div class="section__tete">
+        <span class="pix">Travaux menés de bout en bout</span>
+        <h2 class="section__titre">Projets</h2>
+      </div>
+
+      <div class="projets">
+        <article class="projet panneau">
+          <span class="pix">IMIE Paris · 2025 – 2026</span>
+          <h3 class="projet__nom">Supervision réseau et stockage centralisé</h3>
+          <p class="projet__texte">Mise en place d'une supervision Zabbix sur un parc de serveurs et d'équipements réseau, avec remontée d'alertes, puis déploiement d'un NAS centralisé sous TrueNAS pour mutualiser le stockage.</p>
+          <ul class="etiquettes"><li>Zabbix</li><li>TrueNAS</li><li>Linux</li></ul>
+          <p class="projet__lien"><a href="#">Voir le dépôt →</a></p>
+        </article>
+
+        <article class="projet panneau">
+          <span class="pix">IMIE Paris · 2024</span>
+          <h3 class="projet__nom">Déploiement et administration d'un réseau Cisco</h3>
+          <p class="projet__texte">Configuration de routeurs et de switches Cisco, mise en place des services DHCP et DNS, et virtualisation des postes de test sous VMware et VirtualBox.</p>
+          <ul class="etiquettes"><li>Cisco</li><li>DHCP</li><li>DNS</li><li>VMware</li></ul>
+          <p class="projet__lien"><a href="#">Voir le dépôt →</a></p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══ PAGE 5 : FORMATION ═══════════════════════════════════════ -->
+  <div class="section-page" id="formation">
+    <section class="section">
+      <div class="section__tete">
+        <span class="pix">Du plus récent au plus ancien</span>
+        <h2 class="section__titre">Formation</h2>
+      </div>
+
+      <ol class="formations">
+        <li class="forme panneau">
+          <span class="forme__an forme__an--actif">En cours</span>
+          <div>
+            <h3 class="forme__titre">Bachelor Systèmes, Réseaux, Cloud et Cybersécurité</h3>
+            <p class="forme__ecole">Sup de Vinci</p>
+            <p class="forme__detail">Administration des systèmes et des réseaux, cloud et cybersécurité.</p>
+          </div>
+        </li>
+        <li class="forme panneau">
+          <span class="forme__an">2026</span>
+          <div>
+            <h3 class="forme__titre">BTS SIO option SISR</h3>
+            <p class="forme__ecole">IMIE Paris</p>
+            <p class="forme__detail">Services informatiques aux organisations, option solutions d'infrastructure, systèmes et réseaux.</p>
+          </div>
+        </li>
+        <li class="forme panneau">
+          <span class="forme__an">2024</span>
+          <div>
+            <h3 class="forme__titre">Licence d'électronique — première année</h3>
+            <p class="forme__ecole">Sorbonne Université</p>
+          </div>
+        </li>
+        <li class="forme panneau">
+          <span class="forme__an">2021</span>
+          <div>
+            <h3 class="forme__titre">Baccalauréat technique, spécialité mathématiques</h3>
+            <p class="forme__ecole">Lycée Ben Boulaid, Algérie</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </div>
+
+  <!-- ═══ PAGE 6 : CONTACT ═════════════════════════════════════════ -->
+  <div class="section-page" id="contact">
+    <section class="section">
+      <div class="panneau contact">
+        <span class="pix">Prochaine étape</span>
+        <h2 class="contact__titre">Je cherche mon alternance de Bachelor</h2>
+        <p class="contact__texte">Systèmes, réseaux, cloud, sauvegarde ou supervision : si votre équipe recrute, écrivez-moi. Je réponds vite.</p>
+        <div class="liens">
+          <a class="bouton bouton--plein" href="mailto:celinaaitbouali03@gmail.com">celinaaitbouali03@gmail.com</a>
+          <a class="bouton" href="https://www.linkedin.com/in/celina-ait-bouali/">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══ PIED DE PAGE COMMUN ══════════════════════════════════════ -->
+  <footer class="pied">
+    <span>Celina Ait Bouali · 2026</span>
+    <span><a href="https://github.com/Celinaaitbouali/Celinaaitbouali.github.io">Code de ce site</a></span>
+  </footer>
 
 </div>
 
+<!-- ═══ JAVASCRIPT : NAVIGATION PAR ONGLETS ══════════════════════ -->
 <script>
-// ── La navigation suit la lecture ────────────────────────────────
-const liens = [...document.querySelectorAll('.hud nav a')];
-const sections = liens.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function afficherOnglet(nomOnglet) {
+  // Masquer toutes les pages
+  const pages = document.querySelectorAll('.section-page');
+  pages.forEach(p => p.classList.remove('active'));
 
-if ('IntersectionObserver' in window && sections.length){
-  const suivi = new IntersectionObserver(entrees => {
-    entrees.forEach(e => {
-      if (!e.isIntersecting) return;
-      liens.forEach(a => a.removeAttribute('aria-current'));
-      const actif = liens.find(a => a.getAttribute('href') === '#' + e.target.id);
-      if (actif) actif.setAttribute('aria-current', 'true');
-    });
-  }, { rootMargin: '-20% 0px -70% 0px' });
-  sections.forEach(s => suivi.observe(s));
-}
+  // Décocher tous les boutons du menu
+  const boutons = document.querySelectorAll('.hud nav button');
+  boutons.forEach(b => b.classList.remove('active'));
 
-// ── Les jauges se remplissent quand elles arrivent à l'écran ─────
-const jauges = document.querySelectorAll('.jauge');
-if ('IntersectionObserver' in window){
-  const remplir = new IntersectionObserver((entrees, obs) => {
-    entrees.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('vu');
-      obs.unobserve(e.target);
-    });
-  }, { threshold: .4 });
-  jauges.forEach(j => remplir.observe(j));
-} else {
-  jauges.forEach(j => j.classList.add('vu'));
+  // Afficher la page demandée
+  const pageCible = document.getElementById(nomOnglet);
+  if (pageCible) {
+    pageCible.classList.add('active');
+  }
+
+  // Activer le bouton correspondant dans le menu
+  const boutonCible = document.getElementById('nav-' + nomOnglet);
+  if (boutonCible) {
+    boutonCible.classList.add('active');
+  }
+
+  // Remonter en haut de page avec un effet doux
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 </script>
 </body>
