@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Celina Ait Bouali — Technicienne Systèmes, Réseaux & Cloud</title>
-<meta name="description" content="Portfolio de Celina Ait Bouali - Technicienne Systèmes, Réseaux et Cloud.">
+<title>Celina Ait Bouali — Administrateur Systèmes & Réseaux</title>
+<meta name="description" content="Portfolio de Celina Ait Bouali - Administrateur Systèmes, Réseaux et Cloud.">
 
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23C87A8B'/><text x='50' y='73' font-family='sans-serif' font-size='58' font-weight='bold' fill='%23FFF' text-anchor='middle'>C</text></svg>">
 
@@ -15,17 +15,17 @@
 
 <style>
 /* ══════════════════════════════════════════════════════════════════
-   1. VARIABLES & PALETTE PASTEL IMMERSIVE
+   1. VARIABLES & DESIGN SYSTEM
    ══════════════════════════════════════════════════════════════════ */
 :root {
-  --bg:          #161214;   /* Fond sombre ultra doux et élégant */
+  --bg:          #141113;
   --card-bg:     rgba(255, 245, 247, 0.04);
   --card-border: rgba(225, 175, 185, 0.15);
-  --rose-pale:   #E8B4BC;   /* Rose pastel principal */
-  --rose-doux:   #D48B97;   /* Accent rose */
-  --peche-pale:  #F5C5B8;   /* Accent secondaire */
-  --texte:       #F3E9EB;   /* Texte principal */
-  --texte-doux:  #B5A4A8;   /* Texte secondaire */
+  --rose-pale:   #E8B4BC;
+  --rose-doux:   #D48B97;
+  --peche-pale:  #F5C5B8;
+  --texte:       #F3E9EB;
+  --texte-doux:  #B5A4A8;
   
   --font-titre: 'Space Grotesk', sans-serif;
   --font-corps: 'Plus Jakarta Sans', sans-serif;
@@ -44,27 +44,22 @@ html, body {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   2. FOND ANIMÉ EN CANVAS (PARTICULES / NODES)
+   2. FOND PARTICULES & GLOW IMMERSIONAL
    ══════════════════════════════════════════════════════════════════ */
 #particles-canvas {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
   z-index: 0;
   pointer-events: none;
 }
 
-/* Lumière d'ambiance pastel en arrière-plan */
 .glow-bg {
   position: fixed;
-  width: 600px;
-  height: 600px;
+  width: 600px; height: 600px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(212, 139, 151, 0.15) 0%, rgba(22, 18, 20, 0) 70%);
-  top: 50%;
-  left: 50%;
+  background: radial-gradient(circle, rgba(212, 139, 151, 0.12) 0%, rgba(20, 17, 19, 0) 70%);
+  top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   z-index: 0;
   pointer-events: none;
@@ -72,20 +67,18 @@ html, body {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   3. NAVIGATION FIXE IMMERSIVE (HUD)
+   3. NAVIGATION HUD
    ══════════════════════════════════════════════════════════════════ */
 header.hud {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+  top: 0; left: 0; width: 100%;
   z-index: 100;
-  padding: 1.5rem 3rem;
+  padding: 1.2rem 2rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   backdrop-filter: blur(12px);
-  background: rgba(22, 18, 20, 0.6);
+  background: rgba(20, 17, 19, 0.7);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -95,7 +88,6 @@ header.hud {
   font-size: 1.2rem;
   color: var(--texte);
   text-decoration: none;
-  letter-spacing: -0.02em;
   cursor: pointer;
 }
 
@@ -103,11 +95,12 @@ header.hud {
 
 nav.hud__nav {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.3rem;
   background: rgba(255, 255, 255, 0.03);
   padding: 0.3rem;
   border-radius: 99px;
   border: 1px solid var(--card-border);
+  flex-wrap: wrap;
 }
 
 nav.hud__nav button {
@@ -117,15 +110,13 @@ nav.hud__nav button {
   font-family: var(--font-corps);
   font-size: 0.85rem;
   font-weight: 500;
-  padding: 0.6rem 1.2rem;
+  padding: 0.5rem 1.1rem;
   border-radius: 99px;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: all 0.3s ease;
 }
 
-nav.hud__nav button:hover {
-  color: var(--texte);
-}
+nav.hud__nav button:hover { color: var(--texte); }
 
 nav.hud__nav button.active {
   background: var(--rose-pale);
@@ -135,7 +126,7 @@ nav.hud__nav button.active {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   4. CONTENEUR FULLSCREEN & TRANSITIONS DE PAGES
+   4. SECTIONS FULLSCREEN ET TRANSITIONS
    ══════════════════════════════════════════════════════════════════ */
 main.container {
   position: relative;
@@ -146,11 +137,9 @@ main.container {
 
 .page-section {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  min-height: 100vh;
-  padding: 8rem 2rem 4rem 2rem;
+  top: 0; left: 0;
+  width: 100%; min-height: 100vh;
+  padding: 7rem 2rem 4rem 2rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -177,172 +166,144 @@ main.container {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   5. SECTION HERO (ACCUEIL FULLSCREEN)
+   5. ACCUEIL ET BOUTONS SPECIFIQUES DU SCRIPT
    ══════════════════════════════════════════════════════════════════ */
-.hero {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem;
-  align-items: center;
+.hero-center {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
-@media (min-width: 850px) {
-  .hero { grid-template-columns: 1.2fr 0.8fr; }
-}
-
-.hero__badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(232, 180, 188, 0.1);
-  border: 1px solid rgba(232, 180, 188, 0.3);
-  color: var(--rose-pale);
-  padding: 0.4rem 1rem;
-  border-radius: 99px;
-  font-size: 0.85rem;
-  margin-bottom: 1.5rem;
-}
-
-.hero__badge .dot {
-  width: 8px;
-  height: 8px;
-  background: var(--rose-pale);
-  border-radius: 50%;
-  box-shadow: 0 0 10px var(--rose-pale);
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% { transform: scale(0.95); opacity: 0.8; }
-  50% { transform: scale(1.3); opacity: 1; }
-  100% { transform: scale(0.95); opacity: 0.8; }
-}
-
-.hero__title {
+.hero__subtitle-main {
   font-family: var(--font-titre);
-  font-size: clamp(2.5rem, 5vw, 4.2rem);
-  line-height: 1.1;
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-.hero__title .highlight {
-  background: linear-gradient(135deg, var(--rose-pale), var(--peche-pale));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero__subtitle {
-  font-size: 1.25rem;
-  color: var(--rose-doux);
-  font-weight: 500;
-  margin-bottom: 1.5rem;
-}
-
-.hero__bio {
-  color: var(--texte-doux);
-  font-size: 1.05rem;
-  line-height: 1.7;
-  margin-bottom: 2rem;
-  max-width: 600px;
-}
-
-.hero__actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.8rem 1.8rem;
-  border-radius: 12px;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.btn--primary {
-  background: linear-gradient(135deg, var(--rose-pale), var(--rose-doux));
-  color: var(--bg);
-  box-shadow: 0 10px 25px rgba(212, 139, 151, 0.25);
-}
-
-.btn--primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 30px rgba(212, 139, 151, 0.4);
-}
-
-.btn--secondary {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
   color: var(--texte);
-  backdrop-filter: blur(10px);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
 }
 
-.btn--secondary:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--rose-pale);
-  transform: translateY(-3px);
+.hero__desc {
+  font-size: 1.2rem;
+  color: var(--rose-doux);
+  font-style: italic;
+  margin-bottom: 2.5rem;
 }
 
-/* Portrait avec effet Floating Glass Card */
-.hero__visual {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.glass-card {
-  position: relative;
-  width: 100%;
-  max-width: 320px;
-  aspect-ratio: 4/5;
-  border-radius: 24px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  backdrop-filter: blur(16px);
-  padding: 12px;
-  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
-  transform-style: preserve-3d;
-  transition: transform 0.5s ease;
-}
-
-.glass-card:hover {
-  transform: translateY(-10px) rotateX(4deg) rotateY(-4deg);
-}
-
-.glass-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 16px;
-}
-
-.glass-card__fallback {
-  width: 100%;
-  height: 100%;
+.quick-menu {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, rgba(232, 180, 188, 0.1), rgba(212, 139, 151, 0.05));
-  border-radius: 16px;
-  color: var(--rose-pale);
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.quick-menu-btn {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  padding: 1.1rem 2rem;
+  border-radius: 12px;
+  color: var(--texte);
   font-family: var(--font-titre);
-  font-size: 4rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.quick-menu-btn:hover {
+  background: rgba(232, 180, 188, 0.15);
+  border-color: var(--rose-pale);
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 8px 25px rgba(232, 180, 188, 0.2);
+  color: #fff;
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   6. TITRES DE SECTION ET CARTES GLASSMORPHISME
+   6. GRILLES DES PROJETS (STYLE SCREENSHOT MODERNISE)
+   ══════════════════════════════════════════════════════════════════ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  height: 180px;
+  transition: all 0.3s ease;
+}
+
+.project-card:hover {
+  border-color: var(--rose-pale);
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.project-card__info {
+  flex: 1;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.project-card__title {
+  font-family: var(--font-titre);
+  font-size: 1.1rem;
+  color: var(--rose-pale);
+  font-weight: 700;
+}
+
+.project-card__desc {
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+  line-height: 1.4;
+}
+
+.project-card__preview {
+  width: 45%;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-left: 1px solid var(--card-border);
+}
+
+.project-card__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-card__preview img {
+  transform: scale(1.08);
+}
+
+/* Placeholder si pas d'image */
+.project-card__placeholder {
+  font-family: var(--font-titre);
+  font-size: 1rem;
+  color: var(--rose-doux);
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   7. TITRES DE SECTION & COMPOSANTS
    ══════════════════════════════════════════════════════════════════ */
 .section-header {
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
   text-align: center;
 }
 
@@ -352,12 +313,12 @@ main.container {
   text-transform: uppercase;
   letter-spacing: 0.15em;
   font-weight: 600;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
 .section-header__title {
   font-family: var(--font-titre);
-  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
   font-weight: 700;
 }
 
@@ -373,295 +334,112 @@ main.container {
   backdrop-filter: blur(12px);
   border-radius: 20px;
   padding: 2rem;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: all 0.3s ease;
 }
 
 .card:hover {
   border-color: rgba(232, 180, 188, 0.4);
-  transform: translateY(-5px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  transform: translateY(-4px);
 }
 
-/* --- Style Compétences --- */
-.skill-group h3 {
-  font-family: var(--font-titre);
-  font-size: 1.2rem;
-  margin-bottom: 1.2rem;
-  color: var(--rose-pale);
-}
-
-.skill-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.skill-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.95rem;
-}
-
-.skill-bar {
-  display: flex;
-  gap: 4px;
-}
-
-.skill-bar span {
-  width: 12px;
-  height: 6px;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.skill-bar[data-lvl="1"] span:nth-child(-n+1),
-.skill-bar[data-lvl="2"] span:nth-child(-n+2),
-.skill-bar[data-lvl="3"] span:nth-child(-n+3),
-.skill-bar[data-lvl="4"] span:nth-child(-n+4),
-.skill-bar[data-lvl="5"] span:nth-child(-n+5) {
-  background: var(--rose-pale);
-  box-shadow: 0 0 8px rgba(232, 180, 188, 0.5);
-}
-
-/* --- Style Expériences Timeline --- */
-.timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.timeline-item {
-  position: relative;
-  padding-left: 1.5rem;
-  border-left: 2px solid var(--card-border);
-}
-
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -6px;
-  top: 0;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--rose-pale);
-  box-shadow: 0 0 10px var(--rose-pale);
-}
-
-.timeline-date {
-  font-size: 0.8rem;
-  color: var(--rose-pale);
-  font-weight: 600;
-  margin-bottom: 0.3rem;
-}
-
-.timeline-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 0.2rem;
-}
-
-.timeline-company {
-  color: var(--texte-doux);
-  font-size: 0.9rem;
-  margin-bottom: 1rem;
-}
-
-.timeline-bullets {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  color: var(--texte-doux);
-  font-size: 0.95rem;
-}
-
-.timeline-bullets li::before {
-  content: '▹ ';
-  color: var(--rose-pale);
-}
-
-/* --- Tags Projets --- */
-.tags {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  margin-top: 1rem;
-}
-
-.tag {
-  background: rgba(232, 180, 188, 0.1);
-  color: var(--rose-pale);
-  padding: 0.3rem 0.8rem;
-  border-radius: 99px;
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-/* ══════════════════════════════════════════════════════════════════
-   7. ADAPTATION MOBILE
-   ══════════════════════════════════════════════════════════════════ */
+/* Responsive */
 @media (max-width: 768px) {
   header.hud {
-    padding: 1rem;
+    padding: 0.8rem;
     flex-direction: column;
-    gap: 0.8rem;
+    gap: 0.6rem;
   }
-  
-  nav.hud__nav button {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.75rem;
-  }
-
-  .page-section {
-    padding-top: 9rem;
-  }
+  nav.hud__nav button { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
+  .page-section { padding-top: 10rem; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- Fond Interactif Canvas & Lumière -->
+<!-- Fond Canvas & Lumière -->
 <canvas id="particles-canvas"></canvas>
 <div class="glow-bg"></div>
 
-<!-- Barre de Navigation HUD -->
+<!-- Menu HUD Fige -->
 <header class="hud">
   <a class="hud__logo" onclick="switchPage('accueil')">Celina<span>.ab</span></a>
   <nav class="hud__nav">
-    <button onclick="switchPage('accueil')" id="nav-accueil" class="active">Accueil</button>
-    <button onclick="switchPage('competences')" id="nav-competences">Compétences</button>
-    <button onclick="switchPage('experiences')" id="nav-experiences">Expériences</button>
-    <button onclick="switchPage('projets')" id="nav-projets">Projets</button>
-    <button onclick="switchPage('formation')" id="nav-formation">Formation</button>
-    <button onclick="switchPage('contact')" id="nav-contact">Contact</button>
+    <button onclick="switchPage('accueil')" id="nav-accueil" class="active">ACCUEIL</button>
+    <button onclick="switchPage('apropos')" id="nav-apropos">À PROPOS</button>
+    <button onclick="switchPage('competences')" id="nav-competences">COMPÉTENCES</button>
+    <button onclick="switchPage('projets')" id="nav-projets">PROJETS</button>
+    <button onclick="switchPage('veille')" id="nav-veille">VEILLE TECH</button>
+    <button onclick="switchPage('contact')" id="nav-contact">CONTACT</button>
   </nav>
 </header>
 
 <main class="container">
 
-  <!-- ═══ PAGE 1 : ACCUEIL (HEROS FULLSCREEN) ══════════════════════ -->
+  <!-- ═══ PAGE 1 : ACCUEIL ═════════════════════════════════════════ -->
   <section class="page-section active" id="accueil">
     <div class="content-wrap">
-      <div class="hero">
-        <div>
-          <div class="hero__badge">
-            <span class="dot"></span> Disponible en alternance
-          </div>
-          <h1 class="hero__title">
-            Bonjour, je suis <br><span class="highlight">Celina Ait Bouali</span>
-          </h1>
-          <p class="hero__subtitle">Technicienne Systèmes, Réseaux & Cloud</p>
-          <p class="hero__bio">
-            Spécialisée dans la <strong>virtualisation</strong>, la <strong>sauvegarde</strong> et la <strong>supervision</strong>. Deux ans d'expérience sur le terrain (actuellement chez <strong>SPIE ICS</strong>), je prépare mon Bachelor Systèmes, Réseaux & Cloud.
-          </p>
-          <div class="hero__actions">
-            <a href="mailto:celinaaitbouali03@gmail.com" class="btn btn--primary">Me contacter</a>
-            <a href="cv.pdf" class="btn btn--secondary">Mon CV (PDF)</a>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" class="btn btn--secondary">GitHub</a>
-          </div>
-        </div>
-
-        <div class="hero__visual">
-          <div class="glass-card">
-            <img src="photo.jpg" alt="Celina Ait Bouali" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="glass-card__fallback" style="display:none;">CA</div>
-          </div>
+      <div class="hero-center">
+        <p class="section-header__tag">Bienvenue sur mon portfolio</p>
+        <h1 class="hero__subtitle-main">Administrateur systèmes & réseaux en formation</h1>
+        <p class="hero__desc">Je conçois, administre et sécurise des infrastructures systèmes et réseaux</p>
+        
+        <!-- Menu boutons centraux -->
+        <div class="quick-menu">
+          <div class="quick-menu-btn" onclick="switchPage('apropos')">À PROPOS</div>
+          <div class="quick-menu-btn" onclick="switchPage('competences')">COMPÉTENCES</div>
+          <div class="quick-menu-btn" onclick="switchPage('projets')">PROJETS</div>
+          <div class="quick-menu-btn" onclick="switchPage('veille')">VEILLE TECHNOLOGIQUE</div>
+          <div class="quick-menu-btn" onclick="switchPage('contact')">CONTACT</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ PAGE 2 : COMPÉTENCES ═════════════════════════════════════ -->
+  <!-- ═══ PAGE 2 : À PROPOS ════════════════════════════════════════ -->
+  <section class="page-section" id="apropos">
+    <div class="content-wrap">
+      <div class="section-header">
+        <p class="section-header__tag">Présentation</p>
+        <h2 class="section-header__title">À Propos de moi</h2>
+      </div>
+      <div class="card" style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
+        <p style="margin-bottom: 1rem;">
+          Passionnée par les technologies d'infrastructures informatiques, je prépare actuellement mon diplôme en <strong>Systèmes, Réseaux, Cloud & Cybersécurité</strong>.
+        </p>
+        <p style="margin-bottom: 1rem;">
+          En alternance chez <strong>SPIE ICS</strong> au poste de Technicienne Data Protection & Automatisation, je gère des environnements complexes combinant la virtualisation (VMware, Nutanix), les sauvegardes d'entreprise (Veeam) et la sécurité réseau.
+        </p>
+        <p>
+          Mon objectif est de concevoir des architectures résilientes, automatisées et hautement sécurisées pour répondre aux défis IT de demain.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PAGE 3 : COMPÉTENCES ═════════════════════════════════════ -->
   <section class="page-section" id="competences">
     <div class="content-wrap">
       <div class="section-header">
-        <p class="section-header__tag">Expertise Technique</p>
-        <h2 class="section-header__title">Mes Compétences</h2>
+        <p class="section-header__tag">Expertise</p>
+        <h2 class="section-header__title">Compétences Techniques</h2>
       </div>
-
       <div class="grid-cards">
-        <div class="card skill-group">
-          <h3>Systèmes & Réseaux</h3>
-          <ul class="skill-list">
-            <li class="skill-item">Windows Server <div class="skill-bar" data-lvl="4"><span></span><span></span><span></span><span></span><span></span></div></li>
-            <li class="skill-item">Linux <div class="skill-bar" data-lvl="4"><span></span><span></span><span></span><span></span><span></span></div></li>
-            <li class="skill-item">Cisco <div class="skill-bar" data-lvl="4"><span></span><span></span><span></span><span></span><span></span></div></li>
-            <li class="skill-item">DHCP / DNS <div class="skill-bar" data-lvl="4"><span></span><span></span><span></span><span></span><span></span></div></li>
-          </ul>
+        <div class="card">
+          <h3 style="color:var(--rose-pale); margin-bottom:1rem;">Systèmes & Virtualisation</h3>
+          <p style="color:var(--texte-doux); line-height: 1.6;">Windows Server, Linux (Debian, Ubuntu), VMware vSphere, Nutanix AHV, VirtualBox, Proxmox.</p>
         </div>
-
-        <div class="card skill-group">
-          <h3>Virtualisation & Cloud</h3>
-          <ul class="skill-list">
-            <li class="skill-item">VMware / vSphere <div class="skill-bar" data-lvl="4"><span></span><span></span><span></span><span></span><span></span></div></li>
-            <li class="skill-item">Nutanix <div class="skill-bar" data-lvl="3"><span></span><span></span><span></span><span></span><span></span></div></li>
-            <li class="skill-item">VirtualBox <div class="skill-bar" data-lvl="4"><span></span><span></span><span></span><span></span><span></span></div></li>
-          </ul>
+        <div class="card">
+          <h3 style="color:var(--rose-pale); margin-bottom:1rem;">Réseaux & Sécurité</h3>
+          <p style="color:var(--texte-doux); line-height: 1.6;">Cisco (VLAN, Routing), VoIP / Asterisk, HAProxy, DNS/DHCP, Parfeux & VPN, Postfix.</p>
         </div>
-
-        <div class="card skill-group">
-          <h3>Supervision & Sauvegarde</h3>
-          <ul class="skill-list">
-            <li class="skill-item">Veeam Backup <div class="skill-bar" data-lvl="4"><span></span><span></span><span></span><span></span><span></span></div></li>
-            <li class="skill-item">Zabbix <div class="skill-bar" data-lvl="4"><span></span><span></span><span></span><span></span><span></span></div></li>
-            <li class="skill-item">TrueNAS <div class="skill-bar" data-lvl="4"><span></span><span></span><span></span><span></span><span></span></div></li>
-          </ul>
+        <div class="card">
+          <h3 style="color:var(--rose-pale); margin-bottom:1rem;">Stockage & Sauvegarde</h3>
+          <p style="color:var(--texte-doux); line-height: 1.6;">Veeam Backup & Replication, TrueNAS, Scality Artesca, Storage S3/NAS.</p>
         </div>
-
-        <div class="card skill-group">
-          <h3>Automatisation (En apprentissage)</h3>
-          <ul class="skill-list">
-            <li class="skill-item">PowerShell <div class="skill-bar" data-lvl="3"><span></span><span></span><span></span><span></span><span></span></div></li>
-            <li class="skill-item">Ansible <div class="skill-bar" data-lvl="2"><span></span><span></span><span></span><span></span><span></span></div></li>
-            <li class="skill-item">Terraform <div class="skill-bar" data-lvl="2"><span></span><span></span><span></span><span></span><span></span></div></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ PAGE 3 : EXPÉRIENCES ═════════════════════════════════════ -->
-  <section class="page-section" id="experiences">
-    <div class="content-wrap">
-      <div class="section-header">
-        <p class="section-header__tag">Parcours Professionnel</p>
-        <h2 class="section-header__title">Expériences Terrain</h2>
-      </div>
-
-      <div class="timeline">
-        <div class="card timeline-item">
-          <div class="timeline-date">Sept. 2025 → Août 2026</div>
-          <h3 class="timeline-title">Technicienne Data Protection & Automatisation</h3>
-          <div class="timeline-company">SPIE ICS · Alternance</div>
-          <ul class="timeline-bullets">
-            <li>Déploiement de scripts d'automatisation et paramétrage d'environnements virtualisés VMware, vSphere et Nutanix.</li>
-            <li>Standardisation et déploiement d'appliances de sauvegarde Veeam Backup à grande échelle.</li>
-            <li>Participation aux activités techniques d'avant-vente.</li>
-          </ul>
-        </div>
-
-        <div class="card timeline-item">
-          <div class="timeline-date">Déc. 2024 → Août 2025</div>
-          <h3 class="timeline-title">Technicienne Support Informatique</h3>
-          <div class="timeline-company">Carrefour · Alternance</div>
-          <ul class="timeline-bullets">
-            <li>Configuration, dépannage et redémarrage de terminaux de paiement et de logiciels de caisse.</li>
-            <li>Mise à jour des logiciels de sécurité, contrôle des accès et prévention des risques cyber.</li>
-            <li>Maintenance corrective et préventive de systèmes Windows en production.</li>
-          </ul>
-        </div>
-
-        <div class="card timeline-item">
-          <div class="timeline-date">Fév. 2020 → Juil. 2021</div>
-          <h3 class="timeline-title">Technicienne Informatique</h3>
-          <div class="timeline-company">Indépendante</div>
-          <ul class="timeline-bullets">
-            <li>Diagnostic, réparation matérielle, installation et configuration de systèmes d'exploitation.</li>
-          </ul>
+        <div class="card">
+          <h3 style="color:var(--rose-pale); margin-bottom:1rem;">Supervision & Scripting</h3>
+          <p style="color:var(--texte-doux); line-height: 1.6;">Zabbix, GLPI, PowerShell, Bash, Notions d'automatisation (Ansible, Terraform).</p>
         </div>
       </div>
     </div>
@@ -672,66 +450,206 @@ main.container {
     <div class="content-wrap">
       <div class="section-header">
         <p class="section-header__tag">Réalisations</p>
-        <h2 class="section-header__title">Projets Pro & Académiques</h2>
+        <h2 class="section-header__title">Mes Projets Techniques</h2>
       </div>
 
-      <div class="grid-cards">
-        <div class="card">
-          <p class="section-header__tag">IMIE Paris · 2025 – 2026</p>
-          <h3 style="font-family: var(--font-titre); font-size: 1.3rem; margin: 0.5rem 0;">Supervision Réseau & Stockage Centralisé</h3>
-          <p style="color: var(--texte-doux); font-size: 0.95rem; line-height: 1.6;">
-            Mise en place d'une supervision Zabbix sur un parc de serveurs et d'équipements réseau avec remontée d'alertes, puis déploiement d'un NAS centralisé sous TrueNAS.
-          </p>
-          <div class="tags">
-            <span class="tag">Zabbix</span>
-            <span class="tag">TrueNAS</span>
-            <span class="tag">Linux</span>
+      <div class="projects-grid">
+        
+        <!-- 1. GLPI -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">GLPI</div>
+            <div class="project-card__desc">Gestion de parc informatique et ticketing.</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="glpi.png" alt="GLPI" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">GLPI</div>
           </div>
         </div>
 
-        <div class="card">
-          <p class="section-header__tag">IMIE Paris · 2024</p>
-          <h3 style="font-family: var(--font-titre); font-size: 1.3rem; margin: 0.5rem 0;">Administration d'un Réseau Cisco</h3>
-          <p style="color: var(--texte-doux); font-size: 0.95rem; line-height: 1.6;">
-            Configuration de routeurs et switches Cisco, mise en place des services DHCP/DNS et virtualisation des postes de test sous VMware & VirtualBox.
-          </p>
-          <div class="tags">
-            <span class="tag">Cisco</span>
-            <span class="tag">VMware</span>
-            <span class="tag">DHCP / DNS</span>
+        <!-- 2. Asterisk -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">ASTERISK</div>
+            <div class="project-card__desc">Serveur IP-PBX, Trunk SIP & Téléphonie IP.</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="asterisk.jpg" alt="Asterisk" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">Asterisk</div>
           </div>
         </div>
+
+        <!-- 3. Portfolio -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">PORTFOLIO</div>
+            <div class="project-card__desc">Conception et hébergement de mon site web.</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="portfolio.png" alt="Portfolio" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">Portfolio</div>
+          </div>
+        </div>
+
+        <!-- 4. Virtualisation -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">VIRTUALISATION</div>
+            <div class="project-card__desc">Déploiement d'hyperviseurs VMware & VirtualBox.</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="virtualisation.png" alt="Virtualisation" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">Virtualisation</div>
+          </div>
+        </div>
+
+        <!-- 5. Zabbix -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">ZABBIX</div>
+            <div class="project-card__desc">Supervision réseau, alertes & dashboards en temps réel.</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="zabbix.png" alt="Zabbix" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">Zabbix</div>
+          </div>
+        </div>
+
+        <!-- 6. TrueNAS -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">TRUENAS</div>
+            <div class="project-card__desc">Stockage NAS centralisé, partages et snapshots ZFS.</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="truenas.png" alt="TrueNAS" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">TrueNAS</div>
+          </div>
+        </div>
+
+        <!-- 7. VOIP -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">VOIP</div>
+            <div class="project-card__desc">Architecture de téléphonie d'entreprise.</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="voip.jpg" alt="VOIP" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">VoIP</div>
+          </div>
+        </div>
+
+        <!-- 8. Postfix -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">POSTFIX</div>
+            <div class="project-card__desc">Configuration de serveurs de messagerie Linux.</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="postfix.jpg" alt="Postfix" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">Postfix</div>
+          </div>
+        </div>
+
+        <!-- 9. HAProxy -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">HAPROXY</div>
+            <div class="project-card__desc">Répartiteur de charge (Load Balancer) et haute disponibilité.</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="haproxy.png" alt="HAProxy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">HAProxy</div>
+          </div>
+        </div>
+
+        <!-- 10. Cisco -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">CISCO</div>
+            <div class="project-card__desc">Commutation, VLAN, routage inter-VLAN.</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="cisco.png" alt="Cisco" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">Cisco</div>
+          </div>
+        </div>
+
+        <!-- 11. Nutanix -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">NUTANIX</div>
+            <div class="project-card__desc">Infrastructures hyperconvergées (HCI).</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="nutanix.jpg" alt="Nutanix" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">Nutanix</div>
+          </div>
+        </div>
+
+        <!-- 12. Artesca -->
+        <div class="project-card">
+          <div class="project-card__info">
+            <div class="project-card__title">ARTESCA</div>
+            <div class="project-card__desc">Scality Artesca - Stockage Objet S3 sécurisé.</div>
+          </div>
+          <div class="project-card__preview">
+            <img src="artesca.png" alt="Artesca" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="project-card__placeholder" style="display:none;">Artesca</div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
 
-  <!-- ═══ PAGE 5 : FORMATION ═══════════════════════════════════════ -->
-  <section class="page-section" id="formation">
+  <!-- ═══ PAGE 5 : VEILLE TECHNOLOGIQUE ════════════════════════════ -->
+  <section class="page-section" id="veille">
     <div class="content-wrap">
       <div class="section-header">
-        <p class="section-header__tag">Cursus</p>
-        <h2 class="section-header__title">Diplômes & Formations</h2>
+        <p class="section-header__tag">Information & Innovation</p>
+        <h2 class="section-header__title">Veille Technologique</h2>
       </div>
 
-      <div class="timeline">
-        <div class="card timeline-item">
-          <div class="timeline-date">En cours</div>
-          <h3 class="timeline-title">Bachelor Systèmes, Réseaux, Cloud & Cybersécurité</h3>
-          <div class="timeline-company">Sup de Vinci</div>
+      <div class="grid-cards">
+        <!-- Sujet 1 -->
+        <div class="card">
+          <span style="font-size:0.75rem; color:var(--rose-pale); font-weight:700;">AXE 1</span>
+          <h3 style="font-family:var(--font-titre); font-size:1.2rem; margin:0.5rem 0;">Sauvegarde & Immutabilité des Données</h3>
+          <p style="color:var(--texte-doux); font-size:0.95rem; line-height:1.6;">
+            Suivi des solutions contre les Ransomwares (Veeam Hardened Repository, Scality S3 Object Lock, architecture Zero Trust appliqué au stockage).
+          </p>
         </div>
 
-        <div class="card timeline-item">
-          <div class="timeline-date">2026</div>
-          <h3 class="timeline-title">BTS SIO option SISR</h3>
-          <div class="timeline-company">IMIE Paris</div>
+        <!-- Sujet 2 -->
+        <div class="card">
+          <span style="font-size:0.75rem; color:var(--rose-pale); font-weight:700;">AXE 2</span>
+          <h3 style="font-family:var(--font-titre); font-size:1.2rem; margin:0.5rem 0;">Hyperconvergence & Cloud Hybride</h3>
+          <p style="color:var(--texte-doux); font-size:0.95rem; line-height:1.6;">
+            Évolution des infrastructures hyperconvergées (Nutanix AHV, VMware VMware Tanzu) et intégration avec les Clouds publics (AWS / Azure).
+          </p>
         </div>
 
-        <div class="card timeline-item">
-          <div class="timeline-date">2024</div>
-          <h3 class="timeline-title">Licence d'Électronique (L1)</h3>
-          <div class="timeline-company">Sorbonne Université</div>
+        <!-- Sujet 3 -->
+        <div class="card">
+          <span style="font-size:0.75rem; color:var(--rose-pale); font-weight:700;">AXE 3</span>
+          <h3 style="font-family:var(--font-titre); font-size:1.2rem; margin:0.5rem 0;">Automatisation & AIOps</h3>
+          <p style="color:var(--texte-doux); font-size:0.95rem; line-height:1.6;">
+            Utilisation d'Ansible, Terraform et des modèles IA pour automatiser la détection d'incidents et la gestion des réseaux.
+          </p>
         </div>
       </div>
+
+      <!-- Outils de veille -->
+      <div class="card" style="margin-top: 2rem;">
+        <h3 style="font-family:var(--font-titre); font-size:1.2rem; margin-bottom:1rem; color:var(--rose-pale);">Mes Outils de Veille</h3>
+        <p style="color:var(--texte-doux); line-height:1.6;">
+          • <strong>Flux RSS & Agrégateurs :</strong> Feedly (Magazines IT, LeInformaticien, ZDNet).<br>
+          • <strong>Communautés & Forums :</strong> Reddit (r/sysadmin, r/networking), GitHub Trends.<br>
+          • <strong>Cybersécurité :</strong> Bulletins d'alerte CERT-FR / ANSSI.
+        </p>
+      </div>
+
     </div>
   </section>
 
@@ -739,14 +657,14 @@ main.container {
   <section class="page-section" id="contact">
     <div class="content-wrap" style="text-align: center;">
       <div class="card" style="max-width: 650px; margin: 0 auto; padding: 3rem 2rem;">
-        <p class="section-header__tag">Opportunités</p>
-        <h2 class="section-header__title" style="margin-bottom: 1rem;">Travaillons Ensemble</h2>
+        <p class="section-header__tag">Me Contacter</p>
+        <h2 class="section-header__title" style="margin-bottom: 1rem;">Restons en contact</h2>
         <p style="color: var(--texte-doux); margin-bottom: 2rem; line-height: 1.6;">
-          Je suis activement à la recherche d'une alternance pour mon Bachelor (Systèmes, réseaux, cloud, sauvegarde ou supervision).
+          N'hésitez pas à me contacter pour toute opportunité professionnelle ou échange technique.
         </p>
         <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-          <a href="mailto:celinaaitbouali03@gmail.com" class="btn btn--primary">celinaaitbouali03@gmail.com</a>
-          <a href="https://www.linkedin.com/in/celina-ait-bouali/" target="_blank" class="btn btn--secondary">LinkedIn</a>
+          <a href="mailto:celinaaitbouali03@gmail.com" class="quick-menu-btn" style="text-decoration:none; padding:0.8rem 1.5rem; font-size:0.95rem;">celinaaitbouali03@gmail.com</a>
+          <a href="https://www.linkedin.com/in/celina-ait-bouali/" target="_blank" class="quick-menu-btn" style="text-decoration:none; padding:0.8rem 1.5rem; font-size:0.95rem;">LinkedIn</a>
         </div>
       </div>
     </div>
@@ -754,16 +672,13 @@ main.container {
 
 </main>
 
-<!-- ═══ JAVASCRIPT : ANIMATION CANVAS & NAVIGATION ═══════════════ -->
+<!-- ═══ JAVASCRIPT : ANIMATIONS & NAVIGATION ═════════════════════ -->
 <script>
-// --- 1. Gestion de la Navigation par Onglets ---
+// Switch de pages
 function switchPage(pageId) {
-  // Masquer toutes les sections
   document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
-  // Réinitialiser les boutons nav
   document.querySelectorAll('.hud__nav button').forEach(btn => btn.classList.remove('active'));
 
-  // Activer la section et le bouton ciblés
   const targetPage = document.getElementById(pageId);
   const targetBtn = document.getElementById('nav-' + pageId);
 
@@ -773,7 +688,7 @@ function switchPage(pageId) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// --- 2. Canvas Fond Interactif (Node Grid Animé à la Soumyajit) ---
+// Canvas Particules Animées
 const canvas = document.getElementById('particles-canvas');
 const ctx = canvas.getContext('2d');
 
@@ -785,16 +700,8 @@ window.addEventListener('resize', () => {
   height = canvas.height = window.innerHeight;
 });
 
-// Génération des particules
 const particles = [];
 const particleCount = Math.floor((width * height) / 18000);
-
-let mouse = { x: null, y: null, radius: 120 };
-
-window.addEventListener('mousemove', (e) => {
-  mouse.x = e.x;
-  mouse.y = e.y;
-});
 
 class Particle {
   constructor() {
@@ -832,7 +739,6 @@ function animate() {
     particles[i].update();
     particles[i].draw();
 
-    // Connexions entre particules
     for (let j = i + 1; j < particles.length; j++) {
       const dx = particles[i].x - particles[j].x;
       const dy = particles[i].y - particles[j].y;
