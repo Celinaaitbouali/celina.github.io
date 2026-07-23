@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ════════════════════════════════════════════════════════════════
+     👉 À MODIFIER : titre de l'onglet et description Google
+     ════════════════════════════════════════════════════════════════ -->
+<title>Camille Roux — Développeuse web</title>
+<meta name="description" content="Développeuse web à Paris. Je conçois des applications rapides et accessibles, du schéma de base de données à l'interface.">
+
+<!-- Aperçu quand on partage le lien (LinkedIn, Slack, Discord…) -->
+<meta property="og:title" content="Camille Roux — Développeuse web">
+<meta property="og:description" content="Développeuse web à Paris. Je conçois des applications rapides et accessibles.">
+<meta property="og:type" content="website">
+<!-- <meta property="og:image" content="https://votrepseudo.github.io/apercu.png"> -->
+
+<!-- Favicon intégré : pas de fichier à téléverser. Changez la lettre et la couleur. -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%232438E8'/><text x='50' y='72' font-family='sans-serif' font-size='62' font-weight='800' fill='%23EDEDE7' text-anchor='middle'>C</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+/* ════════════════════════════════════════════════════════════════
+   1. LES RÉGLAGES — changez ces valeurs pour tout reskinner
+   ════════════════════════════════════════════════════════════════ */
+:root{
+  --papier:      #EDEDE7;   /* fond de page */
+  --papier-2:    #E4E4DC;   /* fond secondaire */
+  --encre:       #15191F;   /* texte principal */
+  --encre-doux:  #565C64;   /* texte secondaire */
+  --trait:       #C9C9BF;   /* filets et bordures */
+  --signal:      #2438E8;   /* couleur d'accent (liens, ticks) */
+  --signal-doux: #DEE2FF;   /* accent très clair (survol) */
+  --vif:         #FF4A17;   /* réservé au point "disponible" */
+
+  --display: 'Archivo', system-ui, sans-serif;
+  --texte:   'Newsreader', Georgia, serif;
+  --mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  --marge: clamp(1.25rem, 4vw, 4rem);
+  --rythme: clamp(4rem, 9vw, 8rem);   /* espace entre les sections */
+}
+
+/* ════════════════════════════════════════════════════════════════
+   2. BASE
+   ════════════════════════════════════════════════════════════════ */
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+
+body{
+  margin:0;
+  background: var(--papier);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: clamp(1.0625rem, .4vw + 1rem, 1.1875rem);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3{ font-family: var(--display); font-weight: 800; line-height: 1.02; letter-spacing: -.03em; margin: 0; }
+p{ margin: 0 0 1em; }
+p:last-child{ margin-bottom: 0; }
+
+a{ color: var(--signal); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover{ text-decoration-thickness: 2px; }
+
+:focus-visible{ outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+
+/* Lien d'évitement pour la navigation au clavier */
+.evitement{
+  position: absolute; left: var(--marge); top: -4rem; z-index: 20;
+  background: var(--encre); color: var(--papier);
+  padding: .6rem 1rem; font-family: var(--mono); font-size: .8rem;
+  text-decoration: none; transition: top .18s ease;
+}
+.evitement:focus{ top: .75rem; }
+
+/* Petit label en majuscules, utilisé partout comme repère */
+.etiquette{
+  font-family: var(--mono); font-size: .7rem; font-weight: 500;
+  letter-spacing: .13em; text-transform: uppercase; color: var(--encre-doux);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   3. GABARIT — colonne d'identité fixe + colonne de contenu
+   ════════════════════════════════════════════════════════════════ */
+.page{
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: var(--marge);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem;
+}
+@media (min-width: 62rem){
+  .page{
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    padding-block: 5rem;
+  }
+}
+
+/* ─── Colonne de gauche ─────────────────────────────────────── */
+.identite{ align-self: start; }
+@media (min-width: 62rem){
+  .identite{ position: sticky; top: 5rem; }
+}
+
+.identite__nom{
+  font-size: clamp(2.1rem, 5vw, 2.6rem);
+  margin-bottom: .5rem;
+}
+.identite__role{
+  font-family: var(--texte); font-style: italic;
+  color: var(--encre-doux); margin-bottom: 1.5rem;
+}
+
+.dispo{ display: flex; align-items: center; gap: .55rem; margin-bottom: 2rem; }
+.dispo__point{
+  inline-size: .5rem; block-size: .5rem; border-radius: 50%;
+  background: var(--vif); flex: none;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--vif) 60%, transparent);
+  animation: pouls 2.6s ease-out infinite;
+}
+@keyframes pouls{
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--vif) 55%, transparent); }
+  70%  { box-shadow: 0 0 0 .5rem color-mix(in srgb, var(--vif) 0%, transparent); }
+  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--vif) 0%, transparent); }
+}
+
+/* Menu */
+.menu{ border-top: 1px solid var(--trait); margin-bottom: 2rem; }
+.menu a{
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .7rem 0; border-bottom: 1px solid var(--trait);
+  font-family: var(--mono); font-size: .78rem; letter-spacing: .06em;
+  color: var(--encre); text-decoration: none;
+}
+.menu a::after{ content: '→'; opacity: 0; transform: translateX(-.4rem); transition: .18s ease; }
+.menu a:hover{ color: var(--signal); }
+.menu a:hover::after{ opacity: 1; transform: none; }
+.menu a[aria-current="true"]{ color: var(--signal); }
+.menu a[aria-current="true"]::after{ opacity: 1; transform: none; }
+
+/* Liens externes */
+.contacts{ display: grid; gap: .55rem; font-family: var(--mono); font-size: .82rem; }
+.contacts a{ text-decoration: none; border-bottom: 1px solid var(--trait); padding-bottom: .3rem; }
+.contacts a:hover{ border-color: var(--signal); }
+
+/* ─── Colonne de droite : la réglette ────────────────────────── */
+.contenu{ min-width: 0; }
+@media (min-width: 48rem){
+  .contenu{ border-left: 1px solid var(--trait); padding-left: clamp(1.5rem, 3vw, 3rem); }
+}
+
+.bloc{ position: relative; padding-top: var(--rythme); }
+.bloc:first-child{ padding-top: 0; }
+
+/* Le tick sur la réglette, en face de chaque titre de section */
+@media (min-width: 48rem){
+  .bloc__entete::before{
+    content: ''; position: absolute;
+    left: calc(-1 * clamp(1.5rem, 3vw, 3rem) - 1px);
+    inline-size: clamp(1rem, 2vw, 1.75rem); block-size: 1px;
+    background: var(--signal); top: .55rem;
+  }
+}
+.bloc__entete{ margin-bottom: 2rem; }
+.bloc__titre{ font-size: clamp(1.5rem, 2.5vw, 1.9rem); margin-top: .35rem; }
+
+/* ════════════════════════════════════════════════════════════════
+   4. ACCROCHE
+   ════════════════════════════════════════════════════════════════ */
+.accroche{ font-family: var(--display); font-weight: 700;
+  font-size: clamp(1.85rem, 4.4vw, 3.15rem); line-height: 1.08;
+  letter-spacing: -.032em; margin: 0 0 1.75rem; max-width: 20ch;
+}
+.accroche em{ font-style: normal; color: var(--signal); }
+.intro{ max-width: 56ch; color: var(--encre-doux); }
+.intro strong{ color: var(--encre); font-weight: 500; }
+
+/* ════════════════════════════════════════════════════════════════
+   5. PROJETS — présentés en fiches techniques
+   ════════════════════════════════════════════════════════════════ */
+.projets{ display: grid; gap: 1rem; }
+
+.projet{
+  padding: 1.6rem clamp(1rem, 2vw, 1.6rem);
+  background: var(--papier-2);
+  border: 1px solid transparent;
+  transition: background .2s ease, border-color .2s ease;
+}
+.projet:hover{ background: var(--signal-doux); border-color: color-mix(in srgb, var(--signal) 25%, transparent); }
+.projet:focus-within{ background: var(--signal-doux); }
+
+.projet__nom{ font-size: 1.3rem; margin-bottom: .4rem; }
+.projet__resume{ font-style: italic; color: var(--encre-doux); margin-bottom: 1.25rem; }
+
+/* La fiche : Rôle / Stack / Année, en filets fins */
+.fiche{ margin: 0 0 1.25rem; border-top: 1px solid var(--trait); }
+.fiche > div{
+  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--trait);
+}
+.fiche dt{
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--encre-doux); padding-top: .18em;
+}
+.fiche dd{ margin: 0; font-size: .95rem; }
+
+.projet__texte{ max-width: 60ch; margin-bottom: 1.25rem; }
+
+.projet__liens{ display: flex; flex-wrap: wrap; gap: 1.4rem; font-family: var(--mono); font-size: .8rem; }
+.projet__liens a{ text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .15rem; }
+
+/* ════════════════════════════════════════════════════════════════
+   6. PARCOURS — écrit comme un CHANGELOG, parce que c'en est un
+   ════════════════════════════════════════════════════════════════ */
+.parcours{ list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
+.etape{ display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+@media (min-width: 40rem){
+  .etape{ grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.5rem; }
+}
+.etape__date{
+  font-family: var(--mono); font-size: .78rem; color: var(--encre-doux);
+  padding-top: .3em; white-space: nowrap;
+}
+.etape__titre{ font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; }
+.etape__lieu{ color: var(--encre-doux); font-size: .95rem; }
+.etape__detail{ font-size: .95rem; margin-top: .35rem; max-width: 58ch; }
+
+/* ════════════════════════════════════════════════════════════════
+   7. STACK
+   ════════════════════════════════════════════════════════════════ */
+.stack{ display: grid; gap: 1.5rem; }
+@media (min-width: 40rem){ .stack{ grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2rem; } }
+.stack h3{ font-size: .95rem; font-weight: 700; margin-bottom: .6rem; }
+.stack ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.stack li{
+  font-family: var(--mono); font-size: .76rem;
+  border: 1px solid var(--trait); padding: .28rem .6rem;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   8. CONTACT
+   ════════════════════════════════════════════════════════════════ */
+.contact__phrase{ font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -.025em; margin-bottom: 1.5rem; max-width: 22ch; }
+.mail{
+  display: inline-flex; align-items: center; gap: .75rem;
+  font-family: var(--mono); font-size: clamp(.85rem, 1.8vw, 1rem);
+  background: var(--encre); color: var(--papier);
+  padding: .85rem 1.2rem; border: 0; cursor: pointer; text-decoration: none;
+}
+.mail:hover{ background: var(--signal); color: #fff; }
+.mail__etat{ font-size: .72rem; opacity: .7; }
+
+.pied{
+  margin-top: var(--rythme); padding-top: 1.25rem;
+  border-top: 1px solid var(--trait);
+  font-family: var(--mono); font-size: .72rem; color: var(--encre-doux);
+  display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between;
+}
+.pied a{ color: inherit; }
+</style>
+</head>
+
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<div class="page">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       COLONNE DE GAUCHE — 👉 votre nom, votre statut, vos liens
+       ═══════════════════════════════════════════════════════════ -->
+  <header class="identite">
+    <h1 class="identite__nom">Camille<br>Roux</h1>
+    <p class="identite__role">Développeuse web — Paris</p>
+
+    <p class="dispo">
+      <span class="dispo__point" aria-hidden="true"></span>
+      <span class="etiquette">Disponible en alternance</span>
+    </p>
+
+    <nav class="menu" aria-label="Sections du site">
+      <a href="#projets">Projets</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#stack">Outils</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="contacts">
+      <a href="https://github.com/votrepseudo">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/votreprofil/">LinkedIn ↗</a>
+      <a href="cv.pdf">CV (PDF) ↗</a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       COLONNE DE DROITE
+       ═══════════════════════════════════════════════════════════ -->
+  <main class="contenu" id="contenu">
+
+    <!-- ─── Accroche : une phrase, la plus concrète possible ──── -->
+    <section class="bloc">
+      <p class="accroche">Je construis des interfaces qui <em>tiennent la charge</em> et qui restent lisibles.</p>
+      <div class="intro">
+        <p>Je suis en <strong>deuxième année de licence informatique</strong> et je cherche une alternance à partir de septembre. Je travaille surtout en TypeScript, côté navigateur comme côté serveur.</p>
+        <p>Ce que j'aime : reprendre un projet lent ou confus et le rendre simple. Les trois cas ci-dessous racontent chacun un problème précis et ce que j'ai fait pour le résoudre.</p>
+      </div>
+    </section>
+
+    <!-- ─── PROJETS ────────────────────────────────────────────
+         👉 Dupliquez un bloc <article class="projet"> pour ajouter
+            un projet. Visez 3 ou 4 projets, pas plus.
+         ──────────────────────────────────────────────────────── -->
+    <section class="bloc" id="projets">
+      <div class="bloc__entete">
+        <span class="etiquette">Sélection</span>
+        <h2 class="bloc__titre">Projets</h2>
+      </div>
+
+      <div class="projets">
+
+        <article class="projet">
+          <h3 class="projet__nom">Relevé</h3>
+          <p class="projet__resume">Lire ses dépenses bancaires sans téléverser ses données chez qui que ce soit.</p>
+          <dl class="fiche">
+            <div><dt>Rôle</dt><dd>Conception et développement, seule</dd></div>
+            <div><dt>Stack</dt><dd>TypeScript, Svelte, SQLite (WASM)</dd></div>
+            <div><dt>Année</dt><dd>2026 — 6 semaines</dd></div>
+          </dl>
+          <p class="projet__texte">Les relevés CSV des banques françaises n'ont ni le même format ni le même encodage. J'ai écrit un analyseur qui reconnaît sept formats et normalise les libellés, puis une interface qui classe les dépenses et se souvient des corrections. Tout tourne dans le navigateur : aucune donnée ne quitte la machine.</p>
+          <p class="projet__liens">
+            <a href="#">Démo en ligne</a>
+            <a href="#">Code source</a>
+          </p>
+        </article>
+
+        <article class="projet">
+          <h3 class="projet__nom">Pas à Pas</h3>
+          <p class="projet__resume">Un plan du métro parisien utilisable par une personne en fauteuil.</p>
+          <dl class="fiche">
+            <div><dt>Rôle</dt><dd>Développement front, à deux</dd></div>
+            <div><dt>Stack</dt><dd>React, MapLibre, données RATP ouvertes</dd></div>
+            <div><dt>Année</dt><dd>2025 — hackathon, 48 h</dd></div>
+          </dl>
+          <p class="projet__texte">Le calculateur d'itinéraire officiel ignore l'état réel des ascenseurs. On a croisé le flux temps réel des équipements avec le graphe du réseau pour ne proposer que des trajets réellement praticables, et signaler les ruptures en cours de trajet. Deuxième prix sur dix-neuf équipes.</p>
+          <p class="projet__liens">
+            <a href="#">Démo en ligne</a>
+            <a href="#">Code source</a>
+          </p>
+        </article>
+
+        <article class="projet">
+          <h3 class="projet__nom">apostrophe</h3>
+          <p class="projet__resume">Une bibliothèque de 2 ko qui applique la typographie française à un texte.</p>
+          <dl class="fiche">
+            <div><dt>Rôle</dt><dd>Autrice et mainteneuse</dd></div>
+            <div><dt>Stack</dt><dd>TypeScript, zéro dépendance</dd></div>
+            <div><dt>Année</dt><dd>2025 → aujourd'hui</dd></div>
+          </dl>
+          <p class="projet__texte">Espaces insécables avant les deux-points, guillemets français, apostrophes courbes : des règles simples, mais que presque aucun site n'applique. Le module fait une seule chose, il est testé sur un corpus de 400 phrases, et il est utilisé par une soixantaine de projets.</p>
+          <p class="projet__liens">
+            <a href="#">Voir sur npm</a>
+            <a href="#">Code source</a>
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ─── PARCOURS ──────────────────────────────────────────── -->
+    <section class="bloc" id="parcours">
+      <div class="bloc__entete">
+        <span class="etiquette">Du plus récent au plus ancien</span>
+        <h2 class="bloc__titre">Parcours</h2>
+      </div>
+
+      <ol class="parcours">
+        <li class="etape">
+          <span class="etape__date">2025 → 2027</span>
+          <div>
+            <p class="etape__titre">Licence informatique</p>
+            <p class="etape__lieu">Université Paris Cité</p>
+            <p class="etape__detail">Algorithmique, bases de données, réseaux. Projet de fin d'année : un moteur de recherche plein texte écrit en C.</p>
+          </div>
+        </li>
+        <li class="etape">
+          <span class="etape__date">Été 2025</span>
+          <div>
+            <p class="etape__titre">Stage — développement web</p>
+            <p class="etape__lieu">Studio Quatorze, Paris (2 mois)</p>
+            <p class="etape__detail">Refonte du site vitrine d'un client : passage de 4,1 s à 0,9 s de chargement, et mise en conformité RGAA sur les points bloquants.</p>
+          </div>
+        </li>
+        <li class="etape">
+          <span class="etape__date">2024</span>
+          <div>
+            <p class="etape__titre">Premiers projets en autodidacte</p>
+            <p class="etape__lieu">En parallèle du lycée</p>
+            <p class="etape__detail">HTML, CSS, puis JavaScript. Un bot Discord pour le club de jeux du lycée, toujours en service.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ─── OUTILS ────────────────────────────────────────────── -->
+    <section class="bloc" id="stack">
+      <div class="bloc__entete">
+        <span class="etiquette">Ce que j'utilise vraiment</span>
+        <h2 class="bloc__titre">Outils</h2>
+      </div>
+
+      <div class="stack">
+        <div>
+          <h3>Au quotidien</h3>
+          <ul>
+            <li>TypeScript</li><li>React</li><li>Svelte</li>
+            <li>Node.js</li><li>PostgreSQL</li><li>Git</li>
+          </ul>
+        </div>
+        <div>
+          <h3>En cours d'apprentissage</h3>
+          <ul>
+            <li>Rust</li><li>Docker</li><li>Playwright</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Aussi</h3>
+          <ul>
+            <li>Python</li><li>C</li><li>Figma</li><li>Linux</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Langues</h3>
+          <ul>
+            <li>Français — natif</li><li>Anglais — C1</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ───────────────────────────────────────────── -->
+    <section class="bloc" id="contact">
+      <div class="bloc__entete">
+        <span class="etiquette">Écrivez-moi</span>
+        <h2 class="bloc__titre">Contact</h2>
+      </div>
+
+      <p class="contact__phrase">Une alternance, une question, un projet : la boîte est ouverte.</p>
+
+      <!-- 👉 Remplacez l'adresse aux DEUX endroits (href et data-mail) -->
+      <a class="mail" href="mailto:camille@exemple.fr" data-mail="camille@exemple.fr">
+        camille@exemple.fr
+        <span class="mail__etat" data-etat>copier</span>
+      </a>
+
+      <footer class="pied">
+        <span>Camille Roux — 2026</span>
+        <span><a href="https://github.com/votrepseudo/votrepseudo.github.io">Code de ce site ↗</a></span>
+      </footer>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// ── Le menu suit la lecture ───────────────────────────────────
+const liens = [...document.querySelectorAll('.menu a')];
+const cibles = liens.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+if ('IntersectionObserver' in window && cibles.length) {
+  const vu = new IntersectionObserver(entrees => {
+    entrees.forEach(e => {
+      if (!e.isIntersecting) return;
+      liens.forEach(a => a.removeAttribute('aria-current'));
+      const actif = liens.find(a => a.getAttribute('href') === '#' + e.target.id);
+      if (actif) actif.setAttribute('aria-current', 'true');
+    });
+  }, { rootMargin: '-25% 0px -65% 0px' });
+  cibles.forEach(c => vu.observe(c));
+}
+
+// ── Clic sur l'adresse : copie au lieu d'ouvrir le client mail ──
+const bouton = document.querySelector('.mail');
+const etat = bouton?.querySelector('[data-etat]');
+
+bouton?.addEventListener('click', async (e) => {
+  if (!navigator.clipboard) return;          // sinon : comportement mailto normal
+  e.preventDefault();
+  try {
+    await navigator.clipboard.writeText(bouton.dataset.mail);
+    etat.textContent = 'copié ✓';
+    setTimeout(() => { etat.textContent = 'copier'; }, 2000);
+  } catch {
+    window.location.href = bouton.getAttribute('href');
+  }
+});
+</script>
+</body>
+</html>
