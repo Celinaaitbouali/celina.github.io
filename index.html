@@ -3,16 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>Celina Ait Bouali — Administratrice Systèmes &amp; Réseaux</title>
 <meta name="description" content="Portfolio de Celina Ait Bouali — Administratrice Systèmes, Réseaux et Cloud. Virtualisation, sauvegarde, supervision.">
-
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23C87A8B'/><text x='50' y='73' font-family='sans-serif' font-size='58' font-weight='bold' fill='%23FFF' text-anchor='middle'>C</text></svg>">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-
 <style>
 /* ══════════════════════════════════════════════════════════════════
    1. VARIABLES — DEUX THÈMES
@@ -31,11 +27,9 @@
   --ombre-forte: rgba(0, 0, 0, 0.5);
   --grille:      rgba(255, 255, 255, 0.06);
   --particule:   232, 180, 188;   /* couleur des points du fond (RVB) */
-
   --font-titre: 'Space Grotesk', sans-serif;
   --font-corps: 'Plus Jakarta Sans', sans-serif;
 }
-
 html[data-theme="clair"] {
   /* — Thème clair : crème, pêche, framboise — */
   --bg:          #FBF3EE;
@@ -50,9 +44,7 @@ html[data-theme="clair"] {
   --grille:      rgba(120, 70, 90, 0.07);
   --particule:   196, 100, 130;
 }
-
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 html, body {
   width: 100%; min-height: 100%;
   overflow-x: hidden;
@@ -62,11 +54,9 @@ html, body {
   -webkit-font-smoothing: antialiased;
   transition: background-color .4s ease, color .4s ease;
 }
-
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
-
 /* ══════════════════════════════════════════════════════════════════
    2. FOND ANIMÉ & HALO
    ══════════════════════════════════════════════════════════════════ */
@@ -78,7 +68,6 @@ html, body {
   z-index: 0; pointer-events: none; filter: blur(60px);
 }
 html[data-theme="clair"] .glow-bg { background: radial-gradient(circle, rgba(232, 138, 102, 0.18) 0%, rgba(251,243,238,0) 70%); }
-
 /* ══════════════════════════════════════════════════════════════════
    3. NAVIGATION HUD
    ══════════════════════════════════════════════════════════════════ */
@@ -97,9 +86,7 @@ header.hud {
   white-space: nowrap;
 }
 .hud__logo span { color: var(--rose-pale); }
-
 .hud__right { display: flex; align-items: center; gap: 1rem; }
-
 nav.hud__nav {
   display: flex; gap: 0.3rem;
   background: var(--card-bg); padding: 0.3rem; border-radius: 99px;
@@ -115,7 +102,6 @@ nav.hud__nav button.active {
   background: var(--rose-pale); color: var(--bg); font-weight: 600;
   box-shadow: 0 4px 15px rgba(232, 180, 188, 0.3);
 }
-
 /* — Les deux boutons ronds : thème + langue — */
 .hud__tools { display: flex; gap: 0.5rem; }
 .tool-btn {
@@ -128,7 +114,6 @@ nav.hud__nav button.active {
 .tool-btn:hover { border-color: var(--rose-pale); color: var(--rose-pale); transform: translateY(-2px); }
 .tool-btn svg { width: 18px; height: 18px; fill: currentColor; }
 .tool-btn .lang-code { letter-spacing: .03em; }
-
 /* ══════════════════════════════════════════════════════════════════
    4. STRUCTURE DE PAGE & TRANSITIONS
    ══════════════════════════════════════════════════════════════════ */
@@ -139,13 +124,10 @@ main.container { position: relative; z-index: 1; width: 100%; }
 }
 .page-section.active { display: flex; animation: apparait 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes apparait { from { opacity: 0; transform: translateY(24px) scale(0.99); } to { opacity: 1; transform: none; } }
-
 .content-wrap { width: 100%; max-width: 1100px; margin: 0 auto; }
-
 .eyebrow { color: var(--rose-pale); font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
 .section-h2 { font-family: var(--font-titre); font-size: clamp(1.8rem, 4vw, 2.2rem); font-weight: 700; }
 .section-head { text-align: center; margin-bottom: 2.5rem; }
-
 /* ══════════════════════════════════════════════════════════════════
    5. ACCUEIL
    ══════════════════════════════════════════════════════════════════ */
@@ -161,13 +143,11 @@ main.container { position: relative; z-index: 1; width: 100%; }
   box-shadow: 0 4px 20px var(--ombre-forte);
 }
 .quick-menu-btn:hover { background: color-mix(in srgb, var(--rose-pale) 15%, transparent); border-color: var(--rose-pale); transform: translateY(-3px) scale(1.01); }
-
 /* ══════════════════════════════════════════════════════════════════
    6. À PROPOS + PORTRAIT
    ══════════════════════════════════════════════════════════════════ */
 .apropos-layout { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
 @media (min-width: 850px) { .apropos-layout { grid-template-columns: 0.8fr 1.2fr; } }
-
 .profile-card {
   position: relative; width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 4/5;
   border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border);
@@ -183,11 +163,9 @@ main.container { position: relative; z-index: 1; width: 100%; }
   border-radius: 16px; font-family: var(--font-titre); font-size: 4rem; color: var(--rose-pale); font-weight: 700;
 }
 .profile-card__hint { font-family: var(--font-corps); font-size: .7rem; font-weight: 500; color: var(--texte-doux); }
-
 .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem; }
 .stat-item { background: var(--card-bg); border: 1px solid var(--card-border); padding: 1rem; border-radius: 12px; text-align: center; }
 .stat-number { font-family: var(--font-titre); font-size: 1.8rem; font-weight: 700; color: var(--rose-pale); }
-
 .link-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
 .pill-link {
   display: inline-flex; align-items: center; gap: .4rem;
@@ -195,7 +173,6 @@ main.container { position: relative; z-index: 1; width: 100%; }
   text-decoration: none; font-weight: 600; font-size: .9rem; padding: .6rem 1.1rem; border-radius: 99px; transition: all .3s ease;
 }
 .pill-link:hover { background: var(--rose-pale); color: var(--bg); border-color: var(--rose-pale); }
-
 /* ══════════════════════════════════════════════════════════════════
    7. PARCOURS — timeline
    ══════════════════════════════════════════════════════════════════ */
@@ -214,25 +191,20 @@ main.container { position: relative; z-index: 1; width: 100%; }
 .tl-titre { font-family: var(--font-titre); font-size: 1.05rem; font-weight: 700; margin: .2rem 0; }
 .tl-lieu { color: var(--rose-pale); font-size: .88rem; font-weight: 600; }
 .tl-detail { color: var(--texte-doux); font-size: .88rem; margin-top: .35rem; line-height: 1.55; }
-
 /* ══════════════════════════════════════════════════════════════════
    8. COMPÉTENCES
    ══════════════════════════════════════════════════════════════════ */
 .skills-intro { color: var(--texte-doux); max-width: 60ch; margin: .75rem auto 0; font-size: .95rem; line-height: 1.6; }
-
 /* Légende plein / pointillé */
 .skills-legend { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin-bottom: 2rem; font-size: .8rem; color: var(--texte-doux); }
 .legend-item { display: inline-flex; align-items: center; gap: .5rem; }
 .legend-chip { width: 26px; height: 16px; padding: 0; cursor: default; }
 .legend-chip:hover { transform: none; }
-
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; align-items: start; }
-
 .skill-domain { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.4rem 1.5rem; backdrop-filter: blur(10px); }
 .skill-domain--soft { grid-column: 1 / -1; }
 .skill-domain__title { font-family: var(--font-titre); font-size: 1.05rem; color: var(--rose-pale); margin-bottom: 1.1rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .skill-domain__tag { font-family: var(--font-corps); font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--peche-pale); border: 1px solid var(--card-border); border-radius: 99px; padding: .18rem .55rem; }
-
 .badge-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .badge {
   font-size: .82rem; font-weight: 600; padding: .42rem .85rem; border-radius: 99px;
@@ -247,13 +219,11 @@ main.container { position: relative; z-index: 1; width: 100%; }
 /* Transverses : accent pêche discret */
 .badge--soft { border-color: color-mix(in srgb, var(--peche-pale) 45%, var(--card-border)); }
 .badge--soft:hover { border-color: var(--peche-pale); }
-
 /* ══════════════════════════════════════════════════════════════════
    9. PROJETS
    ══════════════════════════════════════════════════════════════════ */
 .project-section-title { font-family: var(--font-titre); font-size: 1.3rem; color: var(--rose-pale); margin: 2rem 0 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
 .project-section-title::after { content: ''; flex: 1; height: 1px; background: var(--card-border); }
-
 .featured-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
 .featured-card {
   background: linear-gradient(135deg, rgba(232, 180, 188, 0.08) 0%, rgba(20, 17, 19, 0.6) 100%);
@@ -263,7 +233,6 @@ main.container { position: relative; z-index: 1; width: 100%; }
 }
 html[data-theme="clair"] .featured-card { background: linear-gradient(135deg, rgba(255,255,255,.85) 0%, rgba(255,240,235,.6) 100%); }
 .featured-card:hover { transform: translateY(-8px); border-color: var(--rose-pale); box-shadow: 0 15px 40px rgba(232, 180, 188, 0.25); }
-
 .projet-banner { position: relative; aspect-ratio: 16/7; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; overflow: hidden; }
 .projet-banner::after {
   content: ''; position: absolute; inset: 0;
@@ -282,7 +251,6 @@ html[data-theme="clair"] .featured-card { background: linear-gradient(135deg, rg
 .bn-proxy { background: linear-gradient(135deg, #D9B8D7, #A87C9C); }
 .bn-cisco { background: linear-gradient(135deg, #F0BCB0, #C07484); }
 .bn-web { background: linear-gradient(135deg, #E8B4BC, #8C5C7C); }
-
 .featured-badge {
   position: absolute; top: 0.8rem; right: 0.8rem; z-index: 2;
   background: var(--bg); color: var(--rose-pale); font-size: 0.65rem; font-weight: 700;
@@ -298,7 +266,6 @@ html[data-theme="clair"] .featured-card { background: linear-gradient(135deg, rg
   text-decoration: none; font-size: 0.85rem; padding: 0.55rem 1.1rem; border-radius: 8px; transition: all 0.3s ease; font-weight: 600;
 }
 .doc-btn:hover { background: var(--rose-pale); color: var(--bg); border-color: var(--rose-pale); gap: 0.7rem; }
-
 .secondary-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
 .secondary-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; }
 .secondary-card:hover { border-color: var(--rose-doux); transform: translateY(-3px); }
@@ -306,7 +273,6 @@ html[data-theme="clair"] .featured-card { background: linear-gradient(135deg, rg
 .secondary-body { padding: 1.1rem; display: flex; flex-direction: column; flex: 1; }
 .secondary-card__title { font-family: var(--font-titre); font-size: 1rem; color: var(--rose-pale); margin-bottom: 0.3rem; }
 .secondary-card__desc { font-size: 0.8rem; color: var(--texte-doux); margin-bottom: 0.9rem; flex: 1; }
-
 /* ══════════════════════════════════════════════════════════════════
    10. VEILLE TECH
    ══════════════════════════════════════════════════════════════════ */
@@ -329,7 +295,6 @@ html[data-theme="clair"] .featured-card { background: linear-gradient(135deg, rg
 .news-desc { font-size: 0.85rem; color: var(--texte-doux); }
 .news-tag { background: color-mix(in srgb, var(--rose-pale) 12%, transparent); color: var(--rose-pale); padding: 0.3rem 0.8rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
 .news-empty { text-align: center; color: var(--texte-doux); padding: 2rem; display: none; }
-
 /* ══════════════════════════════════════════════════════════════════
    11. CONTACT + QUIZ
    ══════════════════════════════════════════════════════════════════ */
@@ -352,7 +317,6 @@ html[data-theme="clair"] .featured-card { background: linear-gradient(135deg, rg
 .submit-btn:disabled { opacity: .6; cursor: default; transform: none; }
 .contact-foot { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--card-border); display: flex; justify-content: center; gap: 1.5rem; font-size: 0.9rem; flex-wrap: wrap; }
 .contact-foot a { color: var(--rose-pale); text-decoration: none; }
-
 .quiz-wrap { display: none; text-align: center; }
 .quiz-wrap.show { display: block; animation: apparait .5s ease both; }
 .quiz-ok-banner { background: color-mix(in srgb, var(--rose-pale) 12%, transparent); border: 1px solid rgba(232,180,188,.4); border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.75rem; color: var(--rose-pale); font-weight: 600; }
@@ -373,7 +337,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
 .quiz-score { font-family: var(--font-titre); font-size: 3rem; font-weight: 700; color: var(--rose-pale); margin: .5rem 0; }
 .quiz-restart { margin-top: 1rem; background: transparent; border: 1px solid var(--card-border); color: var(--texte-doux); font-family: var(--font-corps); font-weight: 600; font-size: .85rem; padding: .6rem 1.3rem; border-radius: 99px; cursor: pointer; transition: all .3s ease; }
 .quiz-restart:hover { border-color: var(--rose-pale); color: var(--rose-pale); }
-
 /* ══════════════════════════════════════════════════════════════════
    12. RESPONSIVE
    ══════════════════════════════════════════════════════════════════ */
@@ -389,16 +352,13 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
 }
 </style>
 </head>
-
 <body>
-
 <canvas id="particles-canvas"></canvas>
 <div class="glow-bg"></div>
 
 <!-- ═══ BARRE DU HAUT ═══════════════════════════════════════════ -->
 <header class="hud">
   <button class="hud__logo" onclick="switchPage('accueil')">Celina<span>.ab</span></button>
-
   <div class="hud__right">
     <nav class="hud__nav">
       <button onclick="switchPage('accueil')"     id="nav-accueil" class="active" data-fr="ACCUEIL"      data-en="HOME">ACCUEIL</button>
@@ -409,12 +369,8 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
       <button onclick="switchPage('veille')"      id="nav-veille"                 data-fr="VEILLE TECH"  data-en="TECH WATCH">VEILLE TECH</button>
       <button onclick="switchPage('contact')"     id="nav-contact"                data-fr="CONTACT"      data-en="CONTACT">CONTACT</button>
     </nav>
-
-    <!-- 👉 Les deux boutons demandés : thème clair/sombre + langue FR/EN -->
     <div class="hud__tools">
-      <button class="tool-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Changer de thème" title="Thème clair / sombre">
-        <!-- l'icône (lune ou soleil) est injectée par le script -->
-      </button>
+      <button class="tool-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Changer de thème" title="Thème clair / sombre"></button>
       <button class="tool-btn" id="langBtn" onclick="toggleLang()" aria-label="Change language" title="Français / English">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-3a15.7 15.7 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 010-4h3.4a16.6 16.6 0 000 4H4.3zm.8 2h3a15.7 15.7 0 001.4 3.6A8 8 0 015.1 16zM8.1 8h-3a8 8 0 014.4-3.6A15.7 15.7 0 008.1 8zm3.9 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.6 5.6a15.7 15.7 0 001.4-3.6h3a8 8 0 01-4.4 3.6zm1.8-5.6a16.6 16.6 0 000-4h3.4a8 8 0 010 4h-3.4z"/></svg>
         <span class="lang-code" id="langCode">EN</span>
@@ -424,7 +380,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
 </header>
 
 <main class="container">
-
   <!-- ═══ ACCUEIL ═══ -->
   <section class="page-section active" id="accueil">
     <div class="content-wrap">
@@ -432,7 +387,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
         <p class="eyebrow" data-fr="Bienvenue sur mon portfolio" data-en="Welcome to my portfolio">Bienvenue sur mon portfolio</p>
         <h1 class="hero__subtitle-main" data-fr="Administratrice systèmes &amp; réseaux en formation" data-en="Systems &amp; network administrator in training">Administratrice systèmes &amp; réseaux en formation</h1>
         <p class="hero__desc" data-fr="Je conçois, administre et sécurise des infrastructures systèmes et réseaux" data-en="I design, administer and secure systems and network infrastructures">Je conçois, administre et sécurise des infrastructures systèmes et réseaux</p>
-
         <div class="quick-menu">
           <div class="quick-menu-btn" onclick="switchPage('apropos')"     data-fr="À PROPOS"    data-en="ABOUT">À PROPOS</div>
           <div class="quick-menu-btn" onclick="switchPage('parcours')"    data-fr="PARCOURS"    data-en="JOURNEY">PARCOURS</div>
@@ -448,8 +402,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
   <section class="page-section" id="apropos">
     <div class="content-wrap">
       <div class="apropos-layout">
-
-        <!-- 👉 PHOTO : déposez photo.jpg à la racine du dépôt -->
         <div class="profile-card">
           <img src="photo.jpg" alt="Celina Ait Bouali" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="profile-card__fallback" style="display:none;">
@@ -457,7 +409,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <span class="profile-card__hint" data-fr="Déposez photo.jpg" data-en="Add photo.jpg">Déposez photo.jpg</span>
           </div>
         </div>
-
         <div>
           <p class="eyebrow" data-fr="Présentation" data-en="Introduction">Présentation</p>
           <h2 class="section-h2" style="margin-bottom:1rem;" data-fr="À propos de moi" data-en="About me">À propos de moi</h2>
@@ -471,7 +422,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
              data-en="Specialized in virtualized infrastructure management, hardened backup plans and enterprise monitoring, I'm preparing my degree as a &lt;strong&gt;Systems, Networks, Cloud &amp; Cybersecurity Administrator&lt;/strong&gt;.">
             Spécialisée dans la gestion d'infrastructures virtualisées, les plans de sauvegarde durcis et la supervision d'entreprise, je prépare mon diplôme d'<strong>Administratrice Systèmes, Réseaux, Cloud &amp; Cybersécurité</strong>.
           </p>
-
           <div class="stats-grid">
             <div class="stat-item">
               <div class="stat-number">2+</div>
@@ -482,29 +432,24 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
               <div style="font-size:0.8rem; color:var(--texte-doux);" data-fr="Projets déployés" data-en="Projects deployed">Projets déployés</div>
             </div>
           </div>
-
           <div class="link-row">
             <a class="pill-link" href="cv.pdf" data-fr="📄 Mon CV" data-en="📄 My résumé">📄 Mon CV</a>
             <a class="pill-link" href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener">💻 GitHub</a>
             <a class="pill-link" href="https://www.linkedin.com/in/celina-ait-bouali/" target="_blank" rel="noopener">💼 LinkedIn</a>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ═══ PARCOURS (chronologie corrigée) ═══ -->
+  <!-- ═══ PARCOURS ═══ -->
   <section class="page-section" id="parcours">
     <div class="content-wrap">
       <div class="section-head">
         <p class="eyebrow" data-fr="Mon chemin" data-en="My path">Mon chemin</p>
         <h2 class="section-h2" data-fr="Parcours" data-en="Journey">Parcours</h2>
       </div>
-
       <div class="parcours-cols">
-
-        <!-- Expériences -->
         <div>
           <h3 class="timeline-title" data-fr="💼 Expériences" data-en="💼 Experience">💼 Expériences</h3>
           <ul class="timeline">
@@ -528,8 +473,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             </li>
           </ul>
         </div>
-
-        <!-- Formation (corrigée : Le Mans → Sorbonne SI → Sorbonne électronique) -->
         <div>
           <h3 class="timeline-title" data-fr="🎓 Formation" data-en="🎓 Education">🎓 Formation</h3>
           <ul class="timeline">
@@ -567,7 +510,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             </li>
           </ul>
         </div>
-
       </div>
     </div>
   </section>
@@ -580,15 +522,11 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
         <h2 class="section-h2" data-fr="Compétences techniques" data-en="Technical skills">Compétences techniques</h2>
         <p class="skills-intro" data-fr="Un aperçu des outils et technologies que je maîtrise, du système à la sauvegarde. Les plus mis en avant sont ceux que j'utilise au quotidien." data-en="An overview of the tools and technologies I work with, from systems to backup. The highlighted ones are those I use daily.">Un aperçu des outils et technologies que je maîtrise, du système à la sauvegarde. Les plus mis en avant sont ceux que j'utilise au quotidien.</p>
       </div>
-
-      <!-- Légende : plein = quotidien · pointillé = en cours d'apprentissage -->
       <div class="skills-legend">
         <span class="legend-item"><i class="badge badge--fort legend-chip"></i> <span data-fr="Utilisé au quotidien" data-en="Used daily">Utilisé au quotidien</span></span>
         <span class="legend-item"><i class="badge badge--prog legend-chip"></i> <span data-fr="En cours d'apprentissage" data-en="Currently learning">En cours d'apprentissage</span></span>
       </div>
-
       <div class="skills-grid">
-
         <div class="skill-domain">
           <h3 class="skill-domain__title">🖥️ <span data-fr="Systèmes &amp; Virtualisation" data-en="Systems &amp; Virtualization">Systèmes &amp; Virtualisation</span></h3>
           <ul class="badge-list">
@@ -601,7 +539,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <li class="badge">Active Directory</li>
           </ul>
         </div>
-
         <div class="skill-domain">
           <h3 class="skill-domain__title">🌐 <span data-fr="Réseaux" data-en="Networks">Réseaux</span></h3>
           <ul class="badge-list">
@@ -613,7 +550,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <li class="badge">Postfix</li>
           </ul>
         </div>
-
         <div class="skill-domain">
           <h3 class="skill-domain__title">🔐 <span data-fr="Sécurité &amp; Sauvegarde" data-en="Security &amp; Backup">Sécurité &amp; Sauvegarde</span></h3>
           <ul class="badge-list">
@@ -625,7 +561,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <li class="badge">Zero Trust</li>
           </ul>
         </div>
-
         <div class="skill-domain">
           <h3 class="skill-domain__title">📊 <span data-fr="Supervision &amp; ITSM" data-en="Monitoring &amp; ITSM">Supervision &amp; ITSM</span></h3>
           <ul class="badge-list">
@@ -636,7 +571,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <li class="badge" data-fr="Gestion des accès" data-en="Access management">Gestion des accès</li>
           </ul>
         </div>
-
         <div class="skill-domain">
           <h3 class="skill-domain__title">💻 <span data-fr="Développement &amp; BDD" data-en="Development &amp; Databases">Développement &amp; BDD</span></h3>
           <ul class="badge-list">
@@ -647,7 +581,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <li class="badge">HTML / CSS</li>
           </ul>
         </div>
-
         <div class="skill-domain">
           <h3 class="skill-domain__title">
             ⚙️ <span data-fr="Automatisation" data-en="Automation">Automatisation</span>
@@ -659,8 +592,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <li class="badge badge--prog">Terraform</li>
           </ul>
         </div>
-
-        <!-- Compétences transverses, pleine largeur -->
         <div class="skill-domain skill-domain--soft">
           <h3 class="skill-domain__title">🤝 <span data-fr="Compétences transverses" data-en="Soft skills">Compétences transverses</span></h3>
           <ul class="badge-list">
@@ -672,24 +603,19 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <li class="badge badge--soft" data-fr="Curiosité &amp; veille" data-en="Curiosity &amp; tech watch">Curiosité &amp; veille</li>
           </ul>
         </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ═══ PROJETS ═══
-       👉 Remplacez chaque href par le lien du dépôt GitHub correspondant. -->
+  <!-- ═══ PROJETS ═══ -->
   <section class="page-section" id="projets">
     <div class="content-wrap">
       <div class="section-head" style="margin-bottom:1.5rem;">
         <p class="eyebrow" data-fr="Réalisations" data-en="Work">Réalisations</p>
         <h2 class="section-h2" data-fr="Mes projets techniques" data-en="My technical projects">Mes projets techniques</h2>
       </div>
-
       <div class="project-section-title"><span data-fr="⭐ Projets majeurs &amp; infrastructures" data-en="⭐ Major projects &amp; infrastructure">⭐ Projets majeurs &amp; infrastructures</span></div>
-
       <div class="featured-projects">
-
         <article class="featured-card">
           <div class="projet-banner bn-virtu"><span>🖥️</span><em class="featured-badge" data-fr="Majeur" data-en="Major">Majeur</em></div>
           <div class="featured-body">
@@ -698,7 +624,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
-
         <article class="featured-card">
           <div class="projet-banner bn-superv"><span>📊</span><em class="featured-badge" data-fr="Majeur" data-en="Major">Majeur</em></div>
           <div class="featured-body">
@@ -707,7 +632,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
-
         <article class="featured-card">
           <div class="projet-banner bn-stockage"><span>🗄️</span><em class="featured-badge" data-fr="Majeur" data-en="Major">Majeur</em></div>
           <div class="featured-body">
@@ -716,7 +640,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
-
         <article class="featured-card">
           <div class="projet-banner bn-hci"><span>🧩</span><em class="featured-badge" data-fr="Majeur" data-en="Major">Majeur</em></div>
           <div class="featured-body">
@@ -725,7 +648,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
-
         <article class="featured-card">
           <div class="projet-banner bn-objet"><span>🔐</span><em class="featured-badge" data-fr="Majeur" data-en="Major">Majeur</em></div>
           <div class="featured-body">
@@ -734,11 +656,8 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
-
       </div>
-
       <div class="project-section-title"><span data-fr="🛠️ Autres réalisations" data-en="🛠️ Other work">🛠️ Autres réalisations</span></div>
-
       <div class="secondary-projects">
         <article class="secondary-card">
           <div class="projet-banner bn-ticket"><span>🎫</span></div>
@@ -799,14 +718,12 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
         <p class="eyebrow" data-fr="Flux d'actualités IT" data-en="IT news feed">Flux d'actualités IT</p>
         <h2 class="section-h2" data-fr="Veille technologique" data-en="Tech watch">Veille technologique</h2>
       </div>
-
       <div class="search-container">
         <input type="text" id="searchInput" class="search-input" onkeyup="filterVeille()"
                data-fr-ph="🔍 Rechercher un sujet (Veeam, Cloud, Ransomware, Nutanix…)"
                data-en-ph="🔍 Search a topic (Veeam, Cloud, Ransomware, Nutanix…)"
                placeholder="🔍 Rechercher un sujet (Veeam, Cloud, Ransomware, Nutanix…)">
       </div>
-
       <div class="news-list" id="newsList">
         <div class="news-item">
           <div class="news-date" data-fr="Juillet 2026" data-en="July 2026">Juillet 2026</div>
@@ -849,17 +766,10 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
   <section class="page-section" id="contact">
     <div class="content-wrap" style="text-align:center;">
       <div class="contact-card">
-
         <div id="contactView">
           <p class="eyebrow" data-fr="Restons en contact" data-en="Let's get in touch">Restons en contact</p>
           <h2 class="section-h2" style="margin-bottom:1.5rem;" data-fr="Envoyez-moi un message" data-en="Send me a message">Envoyez-moi un message</h2>
-
-          <!-- 👉 MESSAGERIE (FormSubmit) : votre adresse est déjà en place ci-dessous.
-               Au tout premier message, vous recevrez un mail « Activate Form » :
-               cliquez le lien une seule fois, ensuite tout arrive dans votre boîte.
-               Pour changer d'adresse plus tard, modifiez-la dans action="…". -->
-            <form class="contact-form" id="contactForm" action="https://formspree.io/f/xojgrlgw" method="POST">
-            <!-- Réglages FormSubmit (ne pas afficher, ne pas supprimer) -->
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/xojgrlgw" method="POST">
             <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio 🎯">
             <div class="form-group">
               <label for="name" data-fr="Votre nom / entreprise" data-en="Your name / company">Votre nom / entreprise</label>
@@ -879,16 +789,13 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             </div>
             <button type="submit" class="submit-btn" id="submitBtn" data-fr="Envoyer le message 🚀" data-en="Send message 🚀">Envoyer le message 🚀</button>
           </form>
-
           <div class="contact-foot">
             <a href="mailto:celinaaitbouali03@gmail.com" data-fr="📧 Mail direct" data-en="📧 Direct email">📧 Mail direct</a>
             <a href="https://www.linkedin.com/in/celina-ait-bouali/" target="_blank" rel="noopener">💼 LinkedIn</a>
           </div>
         </div>
-
         <div class="quiz-wrap" id="quizWrap">
           <div class="quiz-ok-banner" id="okBanner" data-fr="✅ Message envoyé ! Je vous réponds au plus vite." data-en="✅ Message sent! I'll get back to you soon.">✅ Message envoyé ! Je vous réponds au plus vite.</div>
-
           <div id="quizGame">
             <p class="eyebrow" style="margin-bottom:1.25rem;" data-fr="En attendant… un mini-quiz 🎮" data-en="In the meantime… a mini quiz 🎮">En attendant… un mini-quiz 🎮</p>
             <div class="quiz-progress" id="quizProgress">Question 1 / 3</div>
@@ -897,7 +804,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <div class="quiz-feedback" id="quizFeedback"></div>
             <button class="quiz-next" id="quizNext" onclick="nextQuestion()" data-fr="Suivant →" data-en="Next →">Suivant →</button>
           </div>
-
           <div id="quizResult" style="display:none;">
             <p class="eyebrow" data-fr="Résultat" data-en="Result">Résultat</p>
             <div class="quiz-score" id="quizScore">0 / 3</div>
@@ -905,20 +811,17 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <button class="quiz-restart" onclick="startQuiz()" data-fr="↺ Rejouer" data-en="↺ Play again">↺ Rejouer</button>
           </div>
         </div>
-
       </div>
     </div>
   </section>
-
 </main>
 
 <script>
 /* ══════════════════════════════════════════════════════════════════
-   ÉTAT GLOBAL : langue courante
+   ÉTAT GLOBAL & DÉCLARATIONS
    ══════════════════════════════════════════════════════════════════ */
-let lang = 'fr';   // 'fr' ou 'en'
+let lang = 'fr';
 
-/* ── Navigation entre les pages ─────────────────────────────────── */
 function switchPage(pageId){
   document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.hud__nav button').forEach(b => b.classList.remove('active'));
@@ -937,9 +840,9 @@ const iconSun  = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 7a5 5
 
 function applyThemeIcon(){
   const clair = document.documentElement.getAttribute('data-theme') === 'clair';
-  // En thème sombre, on propose de passer au clair (icône soleil), et inversement.
   document.getElementById('themeBtn').innerHTML = clair ? iconMoon : iconSun;
 }
+
 function toggleTheme(){
   const html = document.documentElement;
   if (html.getAttribute('data-theme') === 'clair') html.removeAttribute('data-theme');
@@ -949,13 +852,11 @@ function toggleTheme(){
 
 /* ══════════════════════════════════════════════════════════════════
    BASCULE DE LANGUE FR / EN
-   Chaque élément traduit porte data-fr et data-en. Les champs de
-   formulaire portent data-fr-ph / data-en-ph pour leur placeholder.
    ══════════════════════════════════════════════════════════════════ */
 function applyLang(){
   document.querySelectorAll('[data-fr]').forEach(el => {
     const val = el.getAttribute('data-' + lang);
-    if (val !== null) el.innerHTML = val;   // innerHTML : gère le gras dans la bio
+    if (val !== null) el.innerHTML = val;
   });
   document.querySelectorAll('[data-fr-ph]').forEach(el => {
     const val = el.getAttribute('data-' + lang + '-ph');
@@ -963,8 +864,9 @@ function applyLang(){
   });
   document.documentElement.setAttribute('lang', lang);
   document.getElementById('langCode').textContent = (lang === 'fr') ? 'EN' : 'FR';
-  renderQuestion();   // le quiz suit la langue
+  if (typeof renderQuestion === 'function') renderQuestion();
 }
+
 function toggleLang(){
   lang = (lang === 'fr') ? 'en' : 'fr';
   applyLang();
@@ -991,9 +893,7 @@ form.addEventListener('submit', async (e) => {
   btn.disabled = true;
   btn.textContent = (lang === 'fr') ? 'Envoi en cours…' : 'Sending…';
   const banner = document.getElementById('okBanner');
-
   try {
-    // FormSubmit expose un endpoint AJAX : .../ajax/<email>
     const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
     if (!res.ok){
       banner.innerHTML = (lang === 'fr')
@@ -1007,7 +907,6 @@ form.addEventListener('submit', async (e) => {
       ? '⚠️ Connexion impossible pour l\'envoi. Écrivez-moi à celinaaitbouali03@gmail.com — en attendant, jouez !'
       : '⚠️ Couldn\'t connect to send. Email me at celinaaitbouali03@gmail.com — meanwhile, play!';
   }
-
   document.getElementById('contactView').style.display = 'none';
   document.getElementById('quizWrap').classList.add('show');
   form.reset();
@@ -1066,7 +965,7 @@ function startQuiz(){
 
 function renderQuestion(){
   const game = document.getElementById('quizGame');
-  if (!game || game.style.display === 'none') { /* on met quand même à jour si visible */ }
+  if (!game || game.style.display === 'none') return;
   locked = false;
   const item = questions[qIndex][lang];
   const progTxt = (lang === 'fr') ? `Question ${qIndex + 1} / ${questions.length}` : `Question ${qIndex + 1} of ${questions.length}`;
@@ -1074,7 +973,6 @@ function renderQuestion(){
   document.getElementById('quizQuestion').textContent = item.q;
   document.getElementById('quizFeedback').textContent = '';
   document.getElementById('quizNext').classList.remove('show');
-
   const box = document.getElementById('quizAnswers');
   box.innerHTML = '';
   item.answers.forEach((txt, i) => {
@@ -1093,7 +991,6 @@ function choose(i, btn){
   const item = data[lang];
   const all = document.querySelectorAll('#quizAnswers .quiz-answer');
   all.forEach(a => a.disabled = true);
-
   if (i === data.correct){
     btn.classList.add('correct');
     score++;
@@ -1125,22 +1022,26 @@ function showResult(){
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   FOND ANIMÉ (couleur des points liée au thème)
+   FOND ANIMÉ
    ══════════════════════════════════════════════════════════════════ */
 const canvas = document.getElementById('particles-canvas');
 const ctx = canvas.getContext('2d');
 let width  = canvas.width  = window.innerWidth;
 let height = canvas.height = window.innerHeight;
+
 window.addEventListener('resize', () => {
   width  = canvas.width  = window.innerWidth;
   height = canvas.height = window.innerHeight;
 });
+
 function particleColor(alpha){
   const rgb = getComputedStyle(document.documentElement).getPropertyValue('--particule').trim();
   return `rgba(${rgb}, ${alpha})`;
 }
+
 const particles = [];
 const particleCount = Math.floor((width * height) / 18000);
+
 class Particle {
   constructor(){
     this.x = Math.random() * width; this.y = Math.random() * height;
@@ -1157,7 +1058,9 @@ class Particle {
     ctx.fillStyle = particleColor(0.4); ctx.fill();
   }
 }
+
 for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
 function animate(){
   ctx.clearRect(0, 0, width, height);
   for (let i = 0; i < particles.length; i++){
