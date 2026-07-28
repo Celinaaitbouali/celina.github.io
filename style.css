@@ -1,0 +1,105 @@
+/* --- STYLES FLUX RSS --- */
+.rss-news-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.rss-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.rss-subtitle {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  color: #e0a3ad;
+  text-transform: uppercase;
+}
+
+.rss-title {
+  font-size: 2.2rem;
+  margin: 10px 0 20px 0;
+  font-weight: 700;
+}
+
+.rss-search-container input {
+  width: 100%;
+  max-width: 600px;
+  padding: 14px 20px;
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.rss-feed-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Cartes d'actualités cliquables */
+.rss-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px 25px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.3s ease;
+}
+
+.rss-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.rss-date {
+  font-weight: bold;
+  font-size: 0.9rem;
+  min-width: 120px;
+  color: #ffffff;
+}
+
+.rss-content {
+  flex: 1;
+  padding: 0 20px;
+}
+
+.rss-item-title {
+  margin: 0 0 6px 0;
+  font-size: 1.05rem;
+  color: #ffffff;
+}
+
+.rss-item-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #a0a0a0;
+  line-height: 1.4;
+}
+
+.rss-tag {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: #e0e0e0;
+  white-space: nowrap;
+}
+
+.rss-loading, .rss-error, .rss-empty {
+  text-align: center;
+  color: #888;
+  padding: 30px;
+}
