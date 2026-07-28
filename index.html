@@ -12,10 +12,8 @@
 <style>
 /* ══════════════════════════════════════════════════════════════════
    1. VARIABLES — DEUX THÈMES
-   Le thème clair s'active quand <html> porte l'attribut data-theme="clair".
    ══════════════════════════════════════════════════════════════════ */
 :root {
-  /* — Thème sombre (par défaut) — */
   --bg:          #141113;
   --card-bg:     rgba(255, 245, 247, 0.04);
   --card-border: rgba(225, 175, 185, 0.15);
@@ -26,16 +24,15 @@
   --texte-doux:  #B5A4A8;
   --ombre-forte: rgba(0, 0, 0, 0.5);
   --grille:      rgba(255, 255, 255, 0.06);
-  --particule:   232, 180, 188;   /* couleur des points du fond (RVB) */
+  --particule:   232, 180, 188;
   --font-titre: 'Space Grotesk', sans-serif;
   --font-corps: 'Plus Jakarta Sans', sans-serif;
 }
 html[data-theme="clair"] {
-  /* — Thème clair : crème, pêche, framboise — */
   --bg:          #FBF3EE;
   --card-bg:     rgba(255, 255, 255, 0.7);
   --card-border: rgba(196, 122, 139, 0.28);
-  --rose-pale:   #C4406A;   /* framboise soutenue, lisible sur clair */
+  --rose-pale:   #C4406A;
   --rose-doux:   #A85C6C;
   --peche-pale:  #E88A66;
   --texte:       #3B1B2A;
@@ -57,6 +54,7 @@ html, body {
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
 /* ══════════════════════════════════════════════════════════════════
    2. FOND ANIMÉ & HALO
    ══════════════════════════════════════════════════════════════════ */
@@ -68,6 +66,7 @@ html, body {
   z-index: 0; pointer-events: none; filter: blur(60px);
 }
 html[data-theme="clair"] .glow-bg { background: radial-gradient(circle, rgba(232, 138, 102, 0.18) 0%, rgba(251,243,238,0) 70%); }
+
 /* ══════════════════════════════════════════════════════════════════
    3. NAVIGATION HUD
    ══════════════════════════════════════════════════════════════════ */
@@ -102,7 +101,6 @@ nav.hud__nav button.active {
   background: var(--rose-pale); color: var(--bg); font-weight: 600;
   box-shadow: 0 4px 15px rgba(232, 180, 188, 0.3);
 }
-/* — Les deux boutons ronds : thème + langue — */
 .hud__tools { display: flex; gap: 0.5rem; }
 .tool-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
@@ -114,8 +112,9 @@ nav.hud__nav button.active {
 .tool-btn:hover { border-color: var(--rose-pale); color: var(--rose-pale); transform: translateY(-2px); }
 .tool-btn svg { width: 18px; height: 18px; fill: currentColor; }
 .tool-btn .lang-code { letter-spacing: .03em; }
+
 /* ══════════════════════════════════════════════════════════════════
-   4. STRUCTURE DE PAGE & TRANSITIONS
+   4. STRUCTURE DE PAGE
    ══════════════════════════════════════════════════════════════════ */
 main.container { position: relative; z-index: 1; width: 100%; }
 .page-section {
@@ -128,6 +127,7 @@ main.container { position: relative; z-index: 1; width: 100%; }
 .eyebrow { color: var(--rose-pale); font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
 .section-h2 { font-family: var(--font-titre); font-size: clamp(1.8rem, 4vw, 2.2rem); font-weight: 700; }
 .section-head { text-align: center; margin-bottom: 2.5rem; }
+
 /* ══════════════════════════════════════════════════════════════════
    5. ACCUEIL
    ══════════════════════════════════════════════════════════════════ */
@@ -143,8 +143,9 @@ main.container { position: relative; z-index: 1; width: 100%; }
   box-shadow: 0 4px 20px var(--ombre-forte);
 }
 .quick-menu-btn:hover { background: color-mix(in srgb, var(--rose-pale) 15%, transparent); border-color: var(--rose-pale); transform: translateY(-3px) scale(1.01); }
+
 /* ══════════════════════════════════════════════════════════════════
-   6. À PROPOS + PORTRAIT
+   6. À PROPOS
    ══════════════════════════════════════════════════════════════════ */
 .apropos-layout { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: center; }
 @media (min-width: 850px) { .apropos-layout { grid-template-columns: 0.8fr 1.2fr; } }
@@ -173,8 +174,9 @@ main.container { position: relative; z-index: 1; width: 100%; }
   text-decoration: none; font-weight: 600; font-size: .9rem; padding: .6rem 1.1rem; border-radius: 99px; transition: all .3s ease;
 }
 .pill-link:hover { background: var(--rose-pale); color: var(--bg); border-color: var(--rose-pale); }
+
 /* ══════════════════════════════════════════════════════════════════
-   7. PARCOURS — timeline
+   7. PARCOURS
    ══════════════════════════════════════════════════════════════════ */
 .parcours-cols { display: grid; grid-template-columns: 1fr; gap: 3rem; }
 @media (min-width: 800px){ .parcours-cols { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
@@ -191,15 +193,14 @@ main.container { position: relative; z-index: 1; width: 100%; }
 .tl-titre { font-family: var(--font-titre); font-size: 1.05rem; font-weight: 700; margin: .2rem 0; }
 .tl-lieu { color: var(--rose-pale); font-size: .88rem; font-weight: 600; }
 .tl-detail { color: var(--texte-doux); font-size: .88rem; margin-top: .35rem; line-height: 1.55; }
+
 /* ══════════════════════════════════════════════════════════════════
    8. COMPÉTENCES
    ══════════════════════════════════════════════════════════════════ */
 .skills-intro { color: var(--texte-doux); max-width: 60ch; margin: .75rem auto 0; font-size: .95rem; line-height: 1.6; }
-/* Légende plein / pointillé */
 .skills-legend { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin-bottom: 2rem; font-size: .8rem; color: var(--texte-doux); }
 .legend-item { display: inline-flex; align-items: center; gap: .5rem; }
 .legend-chip { width: 26px; height: 16px; padding: 0; cursor: default; }
-.legend-chip:hover { transform: none; }
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; align-items: start; }
 .skill-domain { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.4rem 1.5rem; backdrop-filter: blur(10px); }
 .skill-domain--soft { grid-column: 1 / -1; }
@@ -212,13 +213,10 @@ main.container { position: relative; z-index: 1; width: 100%; }
   transition: transform .2s ease, border-color .2s ease, color .2s ease, background .2s ease; cursor: default;
 }
 .badge:hover { border-color: var(--rose-pale); color: var(--texte); transform: translateY(-2px); }
-/* Plein : outils du quotidien */
 .badge--fort { background: color-mix(in srgb, var(--rose-pale) 16%, transparent); border-color: var(--rose-pale); color: var(--texte); }
-/* Pointillé : en cours d'apprentissage */
 .badge--prog { border-style: dashed; color: var(--peche-pale); }
-/* Transverses : accent pêche discret */
 .badge--soft { border-color: color-mix(in srgb, var(--peche-pale) 45%, var(--card-border)); }
-.badge--soft:hover { border-color: var(--peche-pale); }
+
 /* ══════════════════════════════════════════════════════════════════
    9. PROJETS
    ══════════════════════════════════════════════════════════════════ */
@@ -273,9 +271,37 @@ html[data-theme="clair"] .featured-card { background: linear-gradient(135deg, rg
 .secondary-body { padding: 1.1rem; display: flex; flex-direction: column; flex: 1; }
 .secondary-card__title { font-family: var(--font-titre); font-size: 1rem; color: var(--rose-pale); margin-bottom: 0.3rem; }
 .secondary-card__desc { font-size: 0.8rem; color: var(--texte-doux); margin-bottom: 0.9rem; flex: 1; }
+
 /* ══════════════════════════════════════════════════════════════════
-   10. VEILLE TECH
+   10. VEILLE TECH AVEC IA ET THÈMES
    ══════════════════════════════════════════════════════════════════ */
+.theme-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem;
+}
+.theme-card {
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
+  padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease;
+  display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
+}
+.theme-card:hover, .theme-card.active {
+  border-color: var(--rose-pale); transform: translateY(-4px);
+  background: color-mix(in srgb, var(--rose-pale) 12%, transparent);
+}
+.theme-icon { font-size: 2.8rem; }
+.theme-title { font-family: var(--font-titre); font-weight: 700; font-size: 1.1rem; color: var(--texte); }
+
+.ai-summary-box {
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
+  padding: 1.8rem; margin-bottom: 2rem; position: relative; backdrop-filter: blur(12px);
+}
+.ai-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem; background: var(--rose-pale);
+  color: var(--bg); font-family: var(--font-titre); font-weight: 700; font-size: 0.75rem;
+  padding: 0.25rem 0.75rem; border-radius: 99px; margin-bottom: 1rem; text-transform: uppercase;
+}
+.ai-summary-content { font-size: 1rem; line-height: 1.6; color: var(--texte); }
+.ai-loading { display: flex; align-items: center; gap: 0.6rem; color: var(--texte-doux); font-style: italic; }
+
 .search-container { margin: 0 auto 2rem; position: relative; max-width: 600px; }
 .search-input {
   width: 100%; padding: 1rem 1.5rem; background: var(--card-bg); border: 1px solid var(--card-border);
@@ -294,7 +320,7 @@ html[data-theme="clair"] .featured-card { background: linear-gradient(135deg, rg
 .news-title { font-family: var(--font-titre); font-size: 1.05rem; font-weight: 600; margin-bottom: 0.2rem; }
 .news-desc { font-size: 0.85rem; color: var(--texte-doux); }
 .news-tag { background: color-mix(in srgb, var(--rose-pale) 12%, transparent); color: var(--rose-pale); padding: 0.3rem 0.8rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
-.news-empty { text-align: center; color: var(--texte-doux); padding: 2rem; display: none; }
+
 /* ══════════════════════════════════════════════════════════════════
    11. CONTACT + QUIZ
    ══════════════════════════════════════════════════════════════════ */
@@ -337,6 +363,7 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
 .quiz-score { font-family: var(--font-titre); font-size: 3rem; font-weight: 700; color: var(--rose-pale); margin: .5rem 0; }
 .quiz-restart { margin-top: 1rem; background: transparent; border: 1px solid var(--card-border); color: var(--texte-doux); font-family: var(--font-corps); font-weight: 600; font-size: .85rem; padding: .6rem 1.3rem; border-radius: 99px; cursor: pointer; transition: all .3s ease; }
 .quiz-restart:hover { border-color: var(--rose-pale); color: var(--rose-pale); }
+
 /* ══════════════════════════════════════════════════════════════════
    12. RESPONSIVE
    ══════════════════════════════════════════════════════════════════ */
@@ -599,7 +626,7 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             <li class="badge badge--soft" data-fr="Résolution de problèmes" data-en="Problem-solving">Résolution de problèmes</li>
             <li class="badge badge--soft" data-fr="Gestion de projet" data-en="Project management">Gestion de projet</li>
             <li class="badge badge--soft" data-fr="Travail en équipe" data-en="Teamwork">Travail en équipe</li>
-            <li class="badge badge--soft" data-fr="Autonomie &amp; Proactivité" data-en="Autonomy &amp; Proactivity">Autonomie &amp; Proactivité</li>
+            <li class="badge badge--soft" data-fr="Autonomie &amp; Proactivité" data-en="Autonomy &amp; Proactivity">Autonomie &amp; Proactivity</li>
             <li class="badge badge--soft" data-fr="Curiosité &amp; veille" data-en="Curiosity &amp; tech watch">Curiosité &amp; veille</li>
           </ul>
         </div>
@@ -629,7 +656,7 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
           <div class="featured-body">
             <h3 class="featured-card__title" data-fr="Supervision Zabbix" data-en="Zabbix Monitoring">Supervision Zabbix</h3>
             <p class="featured-card__desc" data-fr="Déploiement d'une infrastructure Zabbix complète : agents Linux/Windows, cartes d'interconnexion réseau et système d'alertes." data-en="Deployment of a full Zabbix infrastructure: Linux/Windows agents, network interconnection maps and alerting system.">Déploiement d'une infrastructure Zabbix complète : agents Linux/Windows, cartes d'interconnexion réseau et système d'alertes.</p>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</https://github.com/Celinaaitbouali/ZABBIX/blob/PROJET/Zabbix.md>
+            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
         <article class="featured-card">
@@ -711,53 +738,51 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
     </div>
   </section>
 
-  <!-- ═══ VEILLE TECH ═══ -->
+  <!-- ═══ VEILLE TECH AVEC IA & THÈMES ═══ -->
   <section class="page-section" id="veille">
     <div class="content-wrap">
       <div class="section-head" style="margin-bottom:2rem;">
-        <p class="eyebrow" data-fr="Flux d'actualités IT" data-en="IT news feed">Flux d'actualités IT</p>
+        <p class="eyebrow" data-fr="Analyse IA &amp; Flux IT" data-en="AI Analysis &amp; IT Feed">Analyse IA &amp; Flux IT</p>
         <h2 class="section-h2" data-fr="Veille technologique" data-en="Tech watch">Veille technologique</h2>
       </div>
+
+      <!-- Thèmes sous forme d'icônes -->
+      <div class="theme-grid">
+        <div class="theme-card active" onclick="selectTheme('sauvegarde')">
+          <span class="theme-icon">💾</span>
+          <span class="theme-title" data-fr="Sauvegarde &amp; S3" data-en="Backup &amp; S3">Sauvegarde &amp; S3</span>
+        </div>
+        <div class="theme-card" onclick="selectTheme('cloud')">
+          <span class="theme-icon">☁️</span>
+          <span class="theme-title" data-fr="Cloud &amp; Nutanix" data-en="Cloud &amp; Nutanix">Cloud &amp; Nutanix</span>
+        </div>
+        <div class="theme-card" onclick="selectTheme('securite')">
+          <span class="theme-icon">🛡️</span>
+          <span class="theme-title" data-fr="Cybersécurité" data-en="Cybersecurity">Cybersécurité</span>
+        </div>
+        <div class="theme-card" onclick="selectTheme('supervision')">
+          <span class="theme-icon">📊</span>
+          <span class="theme-title" data-fr="Supervision AIOps" data-en="AIOps Monitoring">Supervision AIOps</span>
+        </div>
+      </div>
+
+      <!-- Boîte de Résumé IA -->
+      <div class="ai-summary-box">
+        <div class="ai-badge">✨ Résumé IA (Hugging Face)</div>
+        <div class="ai-summary-content" id="aiSummaryContent">
+          Génération du résumé par l'IA en cours...
+        </div>
+      </div>
+
       <div class="search-container">
         <input type="text" id="searchInput" class="search-input" onkeyup="filterVeille()"
-               data-fr-ph="🔍 Rechercher un sujet (Veeam, Cloud, Ransomware, Nutanix…)"
-               data-en-ph="🔍 Search a topic (Veeam, Cloud, Ransomware, Nutanix…)"
-               placeholder="🔍 Rechercher un sujet (Veeam, Cloud, Ransomware, Nutanix…)">
+               data-fr-ph="🔍 Filtrer les actualités du thème..."
+               data-en-ph="🔍 Filter news for this topic..."
+               placeholder="🔍 Filtrer les actualités du thème...">
       </div>
+
       <div class="news-list" id="newsList">
-        <div class="news-item">
-          <div class="news-date" data-fr="Juillet 2026" data-en="July 2026">Juillet 2026</div>
-          <div class="news-content">
-            <div class="news-title" data-fr="Immutabilité du stockage objet S3 &amp; Veeam v12" data-en="S3 object storage immutability &amp; Veeam v12">Immutabilité du stockage objet S3 &amp; Veeam v12</div>
-            <div class="news-desc" data-fr="Protection renforcée contre les ransomwares via le verrouillage des objets S3 (Object Lock) et les dépôts Linux durcis." data-en="Stronger ransomware protection via S3 Object Lock and hardened Linux repositories.">Protection renforcée contre les ransomwares via le verrouillage des objets S3 (Object Lock) et les dépôts Linux durcis.</div>
-          </div>
-          <span class="news-tag" data-fr="Sauvegarde" data-en="Backup">Sauvegarde</span>
-        </div>
-        <div class="news-item">
-          <div class="news-date" data-fr="Juin 2026" data-en="June 2026">Juin 2026</div>
-          <div class="news-content">
-            <div class="news-title" data-fr="Adoption accélérée des architectures hyperconvergées (HCI)" data-en="Accelerating adoption of hyperconverged infrastructure (HCI)">Adoption accélérée des architectures hyperconvergées (HCI)</div>
-            <div class="news-desc" data-fr="Migrations de VMware vSphere vers Nutanix AHV face aux évolutions de licences du marché." data-en="Migrations from VMware vSphere to Nutanix AHV amid shifting market licensing.">Migrations de VMware vSphere vers Nutanix AHV face aux évolutions de licences du marché.</div>
-          </div>
-          <span class="news-tag">Nutanix / Cloud</span>
-        </div>
-        <div class="news-item">
-          <div class="news-date" data-fr="Mai 2026" data-en="May 2026">Mai 2026</div>
-          <div class="news-content">
-            <div class="news-title" data-fr="AIOps et automatisation de la supervision avec Zabbix" data-en="AIOps and monitoring automation with Zabbix">AIOps et automatisation de la supervision avec Zabbix</div>
-            <div class="news-desc" data-fr="Détection d'anomalies pour anticiper les pannes réseau et réduire les fausses alertes." data-en="Anomaly detection to anticipate network failures and reduce false alerts.">Détection d'anomalies pour anticiper les pannes réseau et réduire les fausses alertes.</div>
-          </div>
-          <span class="news-tag" data-fr="Supervision" data-en="Monitoring">Supervision</span>
-        </div>
-        <div class="news-item">
-          <div class="news-date" data-fr="Avril 2026" data-en="April 2026">Avril 2026</div>
-          <div class="news-content">
-            <div class="news-title" data-fr="Sécurisation des architectures Zero Trust en entreprise" data-en="Securing Zero Trust architectures in the enterprise">Sécurisation des architectures Zero Trust en entreprise</div>
-            <div class="news-desc" data-fr="Recommandations de l'ANSSI sur la segmentation réseau stricte et le contrôle dynamique des accès." data-en="ANSSI recommendations on strict network segmentation and dynamic access control.">Recommandations de l'ANSSI sur la segmentation réseau stricte et le contrôle dynamique des accès.</div>
-          </div>
-          <span class="news-tag" data-fr="Cybersécurité" data-en="Cybersecurity">Cybersécurité</span>
-        </div>
-        <p class="news-empty" id="newsEmpty" data-fr="Aucun résultat pour cette recherche." data-en="No results for this search.">Aucun résultat pour cette recherche.</p>
+        <!-- Rempli dynamiquement en fonction du thème -->
       </div>
     </div>
   </section>
@@ -865,6 +890,7 @@ function applyLang(){
   document.documentElement.setAttribute('lang', lang);
   document.getElementById('langCode').textContent = (lang === 'fr') ? 'EN' : 'FR';
   if (typeof renderQuestion === 'function') renderQuestion();
+  if (typeof updateVeilleUI === 'function') updateVeilleUI();
 }
 
 function toggleLang(){
@@ -872,53 +898,117 @@ function toggleLang(){
   applyLang();
 }
 
-/* ── Filtre de la veille ────────────────────────────────────────── */
-function filterVeille(){
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  const items = document.querySelectorAll('#newsList .news-item');
-  let visibles = 0;
-  items.forEach(it => {
-    const match = it.textContent.toLowerCase().includes(q);
-    it.style.display = match ? 'flex' : 'none';
-    if (match) visibles++;
-  });
-  document.getElementById('newsEmpty').style.display = visibles ? 'none' : 'block';
+/* ══════════════════════════════════════════════════════════════════
+   VEILLE TECH - DONNÉES PAR THÈMES & IA
+   ══════════════════════════════════════════════════════════════════ */
+let currentThemeKey = 'sauvegarde';
+
+const veilleData = {
+  sauvegarde: {
+    title: "Sauvegarde & S3",
+    news: [
+      { date: "Juillet 2026", title_fr: "Immutabilité S3 & Veeam v12", title_en: "S3 Immutability & Veeam v12", desc_fr: "Verrouillage S3 Object Lock et dépôts Linux durcis contre les ransomwares.", desc_en: "S3 Object Lock and Linux hardened repositories against ransomware.", tag: "Veeam / S3" },
+      { date: "Juin 2026", title_fr: "Protection des sauvegardes Saas", title_en: "SaaS Backup Protection", desc_fr: "Stratégies d'isolation des backups pour Microsoft 365 et Google Workspace.", desc_en: "Backup isolation strategies for Microsoft 365 and Google Workspace.", tag: "Cloud Backup" }
+    ],
+    fallback_fr: "💡 **Résumé de la veille Sauvegarde :** La tendance actuelle repose sur l'implémentation du stockage objet S3 immutable (Object Lock) couplé à des dépôts Linux durcis. L'objectif est de rendre les sauvegardes techniquement inaltérables et d'assurer une résilience maximale face aux attaques par ransomware.",
+    fallback_en: "💡 **Backup Summary:** The current focus is on implementing S3 immutable object storage (Object Lock) combined with hardened Linux repositories to guarantee ransomware-proof backups."
+  },
+  cloud: {
+    title: "Cloud & Nutanix",
+    news: [
+      { date: "Juin 2026", title_fr: "Migration vSphere vers Nutanix AHV", title_en: "vSphere to Nutanix AHV Migration", desc_fr: "Transition des entreprises vers les hyperviseurs Nutanix suite aux révisions tarifaires.", desc_en: "Enterprise transition to Nutanix hypervisors following licensing changes.", tag: "HCI / Cloud" },
+      { date: "Mai 2026", title_fr: "Infrastructures Hybrides et Souveraineté", title_en: "Hybrid Infrastructure & Sovereignty", desc_fr: "Déploiement d'architectures hybrides conformes à la réglementation européenne.", desc_en: "Deployment of hybrid architectures compliant with EU privacy regulations.", tag: "Souveraineté" }
+    ],
+    fallback_fr: "💡 **Résumé Cloud & HCI :** On observe une accélération marquée vers la virtualisation hyperconvergée (HCI), notamment avec Nutanix AHV. Les entreprises cherchent à hybrider leur infrastructure pour garder la maîtrise de leurs données critiques tout en gagnant en flexibilité.",
+    fallback_en: "💡 **Cloud & HCI Summary:** There is a strong acceleration towards hyperconverged infrastructure (HCI) such as Nutanix AHV as businesses optimize licensing and build flexible hybrid clouds."
+  },
+  securite: {
+    title: "Cybersécurité",
+    news: [
+      { date: "Avril 2026", title_fr: "Segmentation Réseau & Zero Trust", title_en: "Network Segmentation & Zero Trust", desc_fr: "Mise en place de micro-segmentations strictes recommandées par l'ANSSI.", desc_en: "Strict micro-segmentation deployment as recommended by ANSSI.", tag: "Zero Trust" },
+      { date: "Mars 2026", title_fr: "Sécurisation des identités Active Directory", title_en: "Active Directory Identity Security", desc_fr: "Renforcement des politiques d'accès et détection d'anomalies de privilèges.", desc_en: "Strengthening access policies and detecting privilege anomalies.", tag: "Identity" }
+    ],
+    fallback_fr: "💡 **Résumé Cybersécurité :** Le paradigme 'Zero Trust' s'impose partout : vérification explicite, accès à moindre privilège et micro-segmentation réseau. La protection des annuaires Active Directory reste une priorité absolue.",
+    fallback_en: "💡 **Cybersecurity Summary:** The Zero Trust model leads industry practices: explicit verification, least-privilege access, and micro-segmentation."
+  },
+  supervision: {
+    title: "Supervision AIOps",
+    news: [
+      { date: "Mai 2026", title_fr: "AIOps et détection d'anomalies sur Zabbix", title_en: "AIOps & Anomaly Detection in Zabbix", desc_fr: "Intégration d'algorithmes de détection anticipée de pannes dans la supervision.", desc_en: "Integration of early failure detection algorithms into monitoring systems.", tag: "Zabbix / AI" },
+      { date: "Avril 2026", title_fr: "Automatisation de la remédiation ITSM", title_en: "ITSM Automated Remediation", desc_fr: "Couplage de la supervision avec GLPI pour la génération et résolution automatique de tickets.", desc_en: "Monitoring coupling with GLPI for automatic ticket creation and resolution.", tag: "ITSM" }
+    ],
+    fallback_fr: "💡 **Résumé Supervision :** L'AIOps révolutionne la supervision en analysant les métriques en temps réel pour anticiper les pannes avant qu'elles n'affectent la production. L'automatisation des alertes via les outils ITSM réduit considérablement le temps moyen de résolution (MTTR).",
+    fallback_en: "💡 **Monitoring Summary:** AIOps enhances real-time metric analysis to anticipate system failures and automate ITSM incident resolution."
+  }
+};
+
+function selectTheme(key){
+  currentThemeKey = key;
+  document.querySelectorAll('.theme-card').forEach(c => c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  updateVeilleUI();
 }
 
-/* ── Envoi du formulaire → quiz ─────────────────────────────────── */
-const form = document.getElementById('contactForm');
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const btn = document.getElementById('submitBtn');
-  btn.disabled = true;
-  btn.textContent = (lang === 'fr') ? 'Envoi en cours…' : 'Sending…';
-  const banner = document.getElementById('okBanner');
+async function updateVeilleUI(){
+  const theme = veilleData[currentThemeKey];
+  const newsBox = document.getElementById('newsList');
+  newsBox.innerHTML = '';
+
+  theme.news.forEach(n => {
+    const title = (lang === 'fr') ? n.title_fr : n.title_en;
+    const desc = (lang === 'fr') ? n.desc_fr : n.desc_en;
+    const item = document.createElement('div');
+    item.className = 'news-item';
+    item.innerHTML = `
+      <div class="news-date">${n.date}</div>
+      <div class="news-content">
+        <div class="news-title">${title}</div>
+        <div class="news-desc">${desc}</div>
+      </div>
+      <span class="news-tag">${n.tag}</span>
+    `;
+    newsBox.appendChild(item);
+  });
+
+  const summaryBox = document.getElementById('aiSummaryContent');
+  summaryBox.innerHTML = `<div class="ai-loading">⚡ L'IA génère le résumé du thème...</div>`;
+
   try {
-    const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
-    if (!res.ok){
-      banner.innerHTML = (lang === 'fr')
-        ? '⚠️ Le formulaire n\'est pas encore relié. Écrivez-moi à celinaaitbouali03@gmail.com — en attendant, jouez !'
-        : '⚠️ The form isn\'t connected yet. Email me at celinaaitbouali03@gmail.com — meanwhile, play!';
-    } else {
-      banner.innerHTML = document.getElementById('okBanner').getAttribute('data-' + lang);
+    const prompt = (lang === 'fr') 
+      ? `Fais un résumé synthétique de 2 phrases sur les enjeux actuels de : ${theme.title}.`
+      : `Provide a 2-sentence summary about key trends in: ${theme.title}.`;
+    
+    // Appel API Hugging Face Inference (Modèle Gratuit Mistral-7B)
+    const response = await fetch("https://api-inference.huggingface.co/models/Mistralai/Mistral-7B-Instruct-v0.2", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ inputs: prompt, parameters: { max_new_tokens: 120 } })
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      if (data && data[0] && data[0].generated_text) {
+        summaryBox.innerHTML = data[0].generated_text.replace(prompt, '').trim();
+        return;
+      }
     }
-  } catch (err) {
-    banner.innerHTML = (lang === 'fr')
-      ? '⚠️ Connexion impossible pour l\'envoi. Écrivez-moi à celinaaitbouali03@gmail.com — en attendant, jouez !'
-      : '⚠️ Couldn\'t connect to send. Email me at celinaaitbouali03@gmail.com — meanwhile, play!';
+    throw new Error("Fallback local");
+  } catch (e) {
+    summaryBox.innerHTML = (lang === 'fr') ? theme.fallback_fr : theme.fallback_en;
   }
-  document.getElementById('contactView').style.display = 'none';
-  document.getElementById('quizWrap').classList.add('show');
-  form.reset();
-  btn.disabled = false;
-  btn.textContent = document.getElementById('submitBtn').getAttribute('data-' + lang);
-  startQuiz();
-});
+}
+
+function filterVeille(){
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('#newsList .news-item').forEach(it => {
+    it.style.display = it.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+  });
+}
 
 /* ══════════════════════════════════════════════════════════════════
-   LE QUIZ — questions bilingues
+   LE QUIZ — BANQUE DE QUESTIONS ET SELECTION ALÉATOIRE
    ══════════════════════════════════════════════════════════════════ */
-const questions = [
+const questionBank = [
   {
     fr: { q: "Un serveur tombe en panne à 3 h du matin. Qui le remarque en premier ? 🌙",
           answers: ["Zabbix, évidemment", "Le stagiaire insomniaque", "Personne, on verra demain"],
@@ -943,7 +1033,7 @@ const questions = [
   },
   {
     fr: { q: "Quel est le vrai super-pouvoir d'une admin sys ? ⚡",
-          answers: ["Redémarrer et voir si ça remarche", "Parler couramment aux imprimantes", "Deviner les mots de passe des autres"],
+          answers: ["Redémarrer et voir si ça remarche", "Parler couramment aux imprimantes", "Deviner les mots de passe"],
           good: "Ha ! « As-tu essayé de redémarrer ? » — la magie opère à tous les coups. 🔌",
           bad:  "En vrai, le classique reste : éteindre puis rallumer. Ça marche toujours ! 🔌" },
     en: { q: "What's a sysadmin's true superpower? ⚡",
@@ -951,12 +1041,56 @@ const questions = [
           good: "Ha! \"Have you tried turning it off and on again?\" — works every time. 🔌",
           bad:  "Honestly, the classic wins: turn it off and back on. Always works! 🔌" },
     correct: 0
+  },
+  {
+    fr: { q: "À quoi sert un snapshot en virtualisation ? 📸",
+          answers: ["Prendre une photo de l'écran", "Capturer l'état d'une VM avant une modification", "Augmenter le débit réseau"],
+          good: "Exactement ! Pratique avant d'appliquer une mise à jour risquée. 🎯",
+          bad:  "Non, cela permet d'immortaliser l'état d'une machine virtuelle ! 🎯" },
+    en: { q: "What is a snapshot used for in virtualization? 📸",
+          answers: ["Taking a screenshot", "Capturing a VM's state before changes", "Increasing network speed"],
+          good: "Exactly! Handy before applying a risky update. 🎯",
+          bad:  "Nope, it captures the exact state of a virtual machine! 🎯" },
+    correct: 1
+  },
+  {
+    fr: { q: "Que protège une sauvegarde avec immutabilité (Object Lock) ? 🔒",
+          answers: ["Contre la poussière", "Contre l'effacement ou la modification par un ransomware", "Contre la saturation du CPU"],
+          good: "Tout à fait ! Même un pirate ne peut ni modifier ni supprimer ces fichiers. 🛡️",
+          bad:  "Faux — elle empêche la modification ou suppression des données (anti-ransomware). 🛡️" },
+    en: { q: "What does immutable backup (Object Lock) protect against? 🔒",
+          answers: ["Dust", "Ransomware deletion or modification", "CPU overload"],
+          good: "Spot on! Even a hacker cannot edit or delete those files. 🛡️",
+          bad:  "Wrong — it prevents data from being edited or deleted (anti-ransomware). 🛡️" },
+    correct: 1
+  },
+  {
+    fr: { q: "Quel est le port réseau par défaut du protocole HTTPS ? 🌐",
+          answers: ["80", "443", "22"],
+          good: "Bien joué ! Le port 443 est réservé au web sécurisé SSL/TLS. 🔐",
+          bad:  "Raté ! Le port 80 c'est HTTP, le port 22 c'est SSH, et 443 c'est HTTPS. 🔐" },
+    en: { q: "What is the default network port for HTTPS? 🌐",
+          answers: ["80", "443", "22"],
+          good: "Well done! Port 443 is reserved for SSL/TLS secure web traffic. 🔐",
+          bad:  "Missed! Port 80 is HTTP, port 22 is SSH, and 443 is HTTPS. 🔐" },
+    correct: 1
   }
 ];
 
+let currentQuestions = [];
 let qIndex = 0, score = 0, locked = false;
 
+function shuffleArray(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 function startQuiz(){
+  currentQuestions = shuffleArray(questionBank).slice(0, 3);
   qIndex = 0; score = 0; locked = false;
   document.getElementById('quizGame').style.display = 'block';
   document.getElementById('quizResult').style.display = 'none';
@@ -965,10 +1099,10 @@ function startQuiz(){
 
 function renderQuestion(){
   const game = document.getElementById('quizGame');
-  if (!game || game.style.display === 'none') return;
+  if (!game || game.style.display === 'none' || !currentQuestions.length) return;
   locked = false;
-  const item = questions[qIndex][lang];
-  const progTxt = (lang === 'fr') ? `Question ${qIndex + 1} / ${questions.length}` : `Question ${qIndex + 1} of ${questions.length}`;
+  const item = currentQuestions[qIndex][lang];
+  const progTxt = (lang === 'fr') ? `Question ${qIndex + 1} / ${currentQuestions.length}` : `Question ${qIndex + 1} of ${currentQuestions.length}`;
   document.getElementById('quizProgress').textContent = progTxt;
   document.getElementById('quizQuestion').textContent = item.q;
   document.getElementById('quizFeedback').textContent = '';
@@ -987,7 +1121,7 @@ function renderQuestion(){
 function choose(i, btn){
   if (locked) return;
   locked = true;
-  const data = questions[qIndex];
+  const data = currentQuestions[qIndex];
   const item = data[lang];
   const all = document.querySelectorAll('#quizAnswers .quiz-answer');
   all.forEach(a => a.disabled = true);
@@ -1005,14 +1139,14 @@ function choose(i, btn){
 
 function nextQuestion(){
   qIndex++;
-  if (qIndex < questions.length) renderQuestion();
+  if (qIndex < currentQuestions.length) renderQuestion();
   else showResult();
 }
 
 function showResult(){
   document.getElementById('quizGame').style.display = 'none';
   document.getElementById('quizResult').style.display = 'block';
-  const scoreTxt = (lang === 'fr') ? `${score} / ${questions.length}` : `${score} of ${questions.length}`;
+  const scoreTxt = (lang === 'fr') ? `${score} / ${currentQuestions.length}` : `${score} of ${currentQuestions.length}`;
   document.getElementById('quizScore').textContent = scoreTxt;
   const verdicts = {
     fr: ["Pas de panique, l'important c'est de participer ! 😄", "Pas mal du tout ! 👏", "Presque parfait, bravo ! 🌟", "Sans-faute — vous parlez déjà couramment l'infra ! 🏆"],
@@ -1021,8 +1155,38 @@ function showResult(){
   document.getElementById('quizVerdict').textContent = verdicts[lang][score];
 }
 
+/* ── Formulaire Contact ─────────────────────────────────────────── */
+const form = document.getElementById('contactForm');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = (lang === 'fr') ? 'Envoi en cours…' : 'Sending…';
+  const banner = document.getElementById('okBanner');
+  try {
+    const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+    if (!res.ok){
+      banner.innerHTML = (lang === 'fr')
+        ? '⚠️ Écrivez-moi à celinaaitbouali03@gmail.com — en attendant, jouez !'
+        : '⚠️ Email me at celinaaitbouali03@gmail.com — meanwhile, play!';
+    } else {
+      banner.innerHTML = document.getElementById('okBanner').getAttribute('data-' + lang);
+    }
+  } catch (err) {
+    banner.innerHTML = (lang === 'fr')
+      ? '⚠️ Problème de connexion. Écrivez-moi à celinaaitbouali03@gmail.com — en attendant, jouez !'
+      : '⚠️ Connection issue. Email me at celinaaitbouali03@gmail.com — meanwhile, play!';
+  }
+  document.getElementById('contactView').style.display = 'none';
+  document.getElementById('quizWrap').classList.add('show');
+  form.reset();
+  btn.disabled = false;
+  btn.textContent = document.getElementById('submitBtn').getAttribute('data-' + lang);
+  startQuiz();
+});
+
 /* ══════════════════════════════════════════════════════════════════
-   FOND ANIMÉ
+   FOND ANIMÉ PARTICULES
    ══════════════════════════════════════════════════════════════════ */
 const canvas = document.getElementById('particles-canvas');
 const ctx = canvas.getContext('2d');
@@ -1085,6 +1249,7 @@ animate();
 /* ── Initialisation ─────────────────────────────────────────────── */
 applyThemeIcon();
 applyLang();
+updateVeilleUI();
 </script>
 </body>
 </html>
