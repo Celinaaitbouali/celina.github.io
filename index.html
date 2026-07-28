@@ -54,7 +54,6 @@ html, body {
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
-
 /* ══════════════════════════════════════════════════════════════════
    2. FOND ANIMÉ & HALO
    ══════════════════════════════════════════════════════════════════ */
@@ -66,7 +65,6 @@ html, body {
   z-index: 0; pointer-events: none; filter: blur(60px);
 }
 html[data-theme="clair"] .glow-bg { background: radial-gradient(circle, rgba(232, 138, 102, 0.18) 0%, rgba(251,243,238,0) 70%); }
-
 /* ══════════════════════════════════════════════════════════════════
    3. NAVIGATION HUD
    ══════════════════════════════════════════════════════════════════ */
@@ -112,7 +110,6 @@ nav.hud__nav button.active {
 .tool-btn:hover { border-color: var(--rose-pale); color: var(--rose-pale); transform: translateY(-2px); }
 .tool-btn svg { width: 18px; height: 18px; fill: currentColor; }
 .tool-btn .lang-code { letter-spacing: .03em; }
-
 /* ══════════════════════════════════════════════════════════════════
    4. STRUCTURE DE PAGE
    ══════════════════════════════════════════════════════════════════ */
@@ -127,7 +124,6 @@ main.container { position: relative; z-index: 1; width: 100%; }
 .eyebrow { color: var(--rose-pale); font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
 .section-h2 { font-family: var(--font-titre); font-size: clamp(1.8rem, 4vw, 2.2rem); font-weight: 700; }
 .section-head { text-align: center; margin-bottom: 2.5rem; }
-
 /* ══════════════════════════════════════════════════════════════════
    5. ACCUEIL
    ══════════════════════════════════════════════════════════════════ */
@@ -143,7 +139,6 @@ main.container { position: relative; z-index: 1; width: 100%; }
   box-shadow: 0 4px 20px var(--ombre-forte);
 }
 .quick-menu-btn:hover { background: color-mix(in srgb, var(--rose-pale) 15%, transparent); border-color: var(--rose-pale); transform: translateY(-3px) scale(1.01); }
-
 /* ══════════════════════════════════════════════════════════════════
    6. À PROPOS
    ══════════════════════════════════════════════════════════════════ */
@@ -174,7 +169,6 @@ main.container { position: relative; z-index: 1; width: 100%; }
   text-decoration: none; font-weight: 600; font-size: .9rem; padding: .6rem 1.1rem; border-radius: 99px; transition: all .3s ease;
 }
 .pill-link:hover { background: var(--rose-pale); color: var(--bg); border-color: var(--rose-pale); }
-
 /* ══════════════════════════════════════════════════════════════════
    7. PARCOURS
    ══════════════════════════════════════════════════════════════════ */
@@ -193,7 +187,6 @@ main.container { position: relative; z-index: 1; width: 100%; }
 .tl-titre { font-family: var(--font-titre); font-size: 1.05rem; font-weight: 700; margin: .2rem 0; }
 .tl-lieu { color: var(--rose-pale); font-size: .88rem; font-weight: 600; }
 .tl-detail { color: var(--texte-doux); font-size: .88rem; margin-top: .35rem; line-height: 1.55; }
-
 /* ══════════════════════════════════════════════════════════════════
    8. COMPÉTENCES
    ══════════════════════════════════════════════════════════════════ */
@@ -216,7 +209,6 @@ main.container { position: relative; z-index: 1; width: 100%; }
 .badge--fort { background: color-mix(in srgb, var(--rose-pale) 16%, transparent); border-color: var(--rose-pale); color: var(--texte); }
 .badge--prog { border-style: dashed; color: var(--peche-pale); }
 .badge--soft { border-color: color-mix(in srgb, var(--peche-pale) 45%, var(--card-border)); }
-
 /* ══════════════════════════════════════════════════════════════════
    9. PROJETS
    ══════════════════════════════════════════════════════════════════ */
@@ -271,37 +263,9 @@ html[data-theme="clair"] .featured-card { background: linear-gradient(135deg, rg
 .secondary-body { padding: 1.1rem; display: flex; flex-direction: column; flex: 1; }
 .secondary-card__title { font-family: var(--font-titre); font-size: 1rem; color: var(--rose-pale); margin-bottom: 0.3rem; }
 .secondary-card__desc { font-size: 0.8rem; color: var(--texte-doux); margin-bottom: 0.9rem; flex: 1; }
-
 /* ══════════════════════════════════════════════════════════════════
-   10. VEILLE TECH AVEC IA ET THÈMES
+   10. VEILLE TECH
    ══════════════════════════════════════════════════════════════════ */
-.theme-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin-bottom: 2.5rem;
-}
-.theme-card {
-  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
-  padding: 1.5rem; text-align: center; cursor: pointer; transition: all 0.3s ease;
-  display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
-}
-.theme-card:hover, .theme-card.active {
-  border-color: var(--rose-pale); transform: translateY(-4px);
-  background: color-mix(in srgb, var(--rose-pale) 12%, transparent);
-}
-.theme-icon { font-size: 2.8rem; }
-.theme-title { font-family: var(--font-titre); font-weight: 700; font-size: 1.1rem; color: var(--texte); }
-
-.ai-summary-box {
-  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
-  padding: 1.8rem; margin-bottom: 2rem; position: relative; backdrop-filter: blur(12px);
-}
-.ai-badge {
-  display: inline-flex; align-items: center; gap: 0.4rem; background: var(--rose-pale);
-  color: var(--bg); font-family: var(--font-titre); font-weight: 700; font-size: 0.75rem;
-  padding: 0.25rem 0.75rem; border-radius: 99px; margin-bottom: 1rem; text-transform: uppercase;
-}
-.ai-summary-content { font-size: 1rem; line-height: 1.6; color: var(--texte); }
-.ai-loading { display: flex; align-items: center; gap: 0.6rem; color: var(--texte-doux); font-style: italic; }
-
 .search-container { margin: 0 auto 2rem; position: relative; max-width: 600px; }
 .search-input {
   width: 100%; padding: 1rem 1.5rem; background: var(--card-bg); border: 1px solid var(--card-border);
@@ -320,7 +284,6 @@ html[data-theme="clair"] .featured-card { background: linear-gradient(135deg, rg
 .news-title { font-family: var(--font-titre); font-size: 1.05rem; font-weight: 600; margin-bottom: 0.2rem; }
 .news-desc { font-size: 0.85rem; color: var(--texte-doux); }
 .news-tag { background: color-mix(in srgb, var(--rose-pale) 12%, transparent); color: var(--rose-pale); padding: 0.3rem 0.8rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
-
 /* ══════════════════════════════════════════════════════════════════
    11. CONTACT + QUIZ
    ══════════════════════════════════════════════════════════════════ */
@@ -363,7 +326,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
 .quiz-score { font-family: var(--font-titre); font-size: 3rem; font-weight: 700; color: var(--rose-pale); margin: .5rem 0; }
 .quiz-restart { margin-top: 1rem; background: transparent; border: 1px solid var(--card-border); color: var(--texte-doux); font-family: var(--font-corps); font-weight: 600; font-size: .85rem; padding: .6rem 1.3rem; border-radius: 99px; cursor: pointer; transition: all .3s ease; }
 .quiz-restart:hover { border-color: var(--rose-pale); color: var(--rose-pale); }
-
 /* ══════════════════════════════════════════════════════════════════
    12. RESPONSIVE
    ══════════════════════════════════════════════════════════════════ */
@@ -382,7 +344,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
 <body>
 <canvas id="particles-canvas"></canvas>
 <div class="glow-bg"></div>
-
 <!-- ═══ BARRE DU HAUT ═══════════════════════════════════════════ -->
 <header class="hud">
   <button class="hud__logo" onclick="switchPage('accueil')">Celina<span>.ab</span></button>
@@ -405,7 +366,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
     </div>
   </div>
 </header>
-
 <main class="container">
   <!-- ═══ ACCUEIL ═══ -->
   <section class="page-section active" id="accueil">
@@ -424,7 +384,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
       </div>
     </div>
   </section>
-
   <!-- ═══ À PROPOS ═══ -->
   <section class="page-section" id="apropos">
     <div class="content-wrap">
@@ -456,7 +415,7 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
             </div>
             <div class="stat-item">
               <div class="stat-number">10+</div>
-              <div style="font-size:0.8rem; color:var(--texte-doux);" data-fr="Projets déployés" data-en="Projects deployed">Projets déployés</div>
+              <div style="font-size:0.8rem; color:var(--texte-doux);" data-fr="Projets déployés" data-en="Projects deployed">Projets deployed</div>
             </div>
           </div>
           <div class="link-row">
@@ -468,7 +427,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
       </div>
     </div>
   </section>
-
   <!-- ═══ PARCOURS ═══ -->
   <section class="page-section" id="parcours">
     <div class="content-wrap">
@@ -540,7 +498,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
       </div>
     </div>
   </section>
-
   <!-- ═══ COMPÉTENCES ═══ -->
   <section class="page-section" id="competences">
     <div class="content-wrap">
@@ -633,7 +590,6 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
       </div>
     </div>
   </section>
-
   <!-- ═══ PROJETS ═══ -->
   <section class="page-section" id="projets">
     <div class="content-wrap">
@@ -737,56 +693,25 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
       </div>
     </div>
   </section>
-
-  <!-- ═══ VEILLE TECH AVEC IA & THÈMES ═══ -->
+  <!-- ═══ VEILLE TECH (SANS LES ICÔNES DU HAUT & SANS DOUBLONS) ═══ -->
   <section class="page-section" id="veille">
     <div class="content-wrap">
       <div class="section-head" style="margin-bottom:2rem;">
-        <p class="eyebrow" data-fr="Analyse IA &amp; Flux IT" data-en="AI Analysis &amp; IT Feed">Analyse IA &amp; Flux IT</p>
+        <p class="eyebrow" data-fr="Flux IT &amp; Mises à jour" data-en="IT Feed &amp; Updates">Flux IT &amp; Mises à jour</p>
         <h2 class="section-h2" data-fr="Veille technologique" data-en="Tech watch">Veille technologique</h2>
-      </div>
-
-      <!-- Thèmes sous forme d'icônes -->
-      <div class="theme-grid">
-        <div class="theme-card active" onclick="selectTheme('sauvegarde')">
-          <span class="theme-icon">💾</span>
-          <span class="theme-title" data-fr="Sauvegarde &amp; S3" data-en="Backup &amp; S3">Sauvegarde &amp; S3</span>
-        </div>
-        <div class="theme-card" onclick="selectTheme('cloud')">
-          <span class="theme-icon">☁️</span>
-          <span class="theme-title" data-fr="Cloud &amp; Nutanix" data-en="Cloud &amp; Nutanix">Cloud &amp; Nutanix</span>
-        </div>
-        <div class="theme-card" onclick="selectTheme('securite')">
-          <span class="theme-icon">🛡️</span>
-          <span class="theme-title" data-fr="Cybersécurité" data-en="Cybersecurity">Cybersécurité</span>
-        </div>
-        <div class="theme-card" onclick="selectTheme('supervision')">
-          <span class="theme-icon">📊</span>
-          <span class="theme-title" data-fr="Supervision AIOps" data-en="AIOps Monitoring">Supervision AIOps</span>
-        </div>
-      </div>
-
-      <!-- Boîte de Résumé IA -->
-      <div class="ai-summary-box">
-        <div class="ai-badge">✨ Résumé IA (Hugging Face)</div>
-        <div class="ai-summary-content" id="aiSummaryContent">
-          Génération du résumé par l'IA en cours...
-        </div>
       </div>
 
       <div class="search-container">
         <input type="text" id="searchInput" class="search-input" onkeyup="filterVeille()"
-               data-fr-ph="🔍 Filtrer les actualités du thème..."
-               data-en-ph="🔍 Filter news for this topic..."
-               placeholder="🔍 Filtrer les actualités du thème...">
+               data-fr-ph="🔍 Filtrer les actualités..."
+               data-en-ph="🔍 Filter news..."
+               placeholder="🔍 Filtrer les actualités...">
       </div>
-
       <div class="news-list" id="newsList">
-        <!-- Rempli dynamiquement en fonction du thème -->
+        <!-- Rempli dynamiquement sans doublons -->
       </div>
     </div>
   </section>
-
   <!-- ═══ CONTACT + QUIZ ═══ -->
   <section class="page-section" id="contact">
     <div class="content-wrap" style="text-align:center;">
@@ -840,13 +765,11 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
     </div>
   </section>
 </main>
-
 <script>
 /* ══════════════════════════════════════════════════════════════════
    ÉTAT GLOBAL & DÉCLARATIONS
    ══════════════════════════════════════════════════════════════════ */
 let lang = 'fr';
-
 function switchPage(pageId){
   document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.hud__nav button').forEach(b => b.classList.remove('active'));
@@ -856,25 +779,21 @@ function switchPage(pageId){
   if (btn)  btn.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
 /* ══════════════════════════════════════════════════════════════════
    THÈME CLAIR / SOMBRE
    ══════════════════════════════════════════════════════════════════ */
 const iconMoon = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12.7 2.1a1 1 0 00-1.1 1.4 7 7 0 01-9 9 1 1 0 00-1.3 1.3A9 9 0 1012.7 2.1z'/></svg>";
 const iconSun  = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 7a5 5 0 100 10 5 5 0 000-10zm0-5a1 1 0 011 1v2a1 1 0 01-2 0V3a1 1 0 011-1zm0 16a1 1 0 011 1v2a1 1 0 01-2 0v-2a1 1 0 011-1zm10-6a1 1 0 010 2h-2a1 1 0 010-2h2zM5 12a1 1 0 010 2H3a1 1 0 010-2h2zm14.1 6.5a1 1 0 01-1.4 1.4l-1.4-1.4a1 1 0 011.4-1.4l1.4 1.4zM7.7 6.3A1 1 0 016.3 7.7L4.9 6.3a1 1 0 011.4-1.4l1.4 1.4zm11.4-1.4a1 1 0 010 1.4l-1.4 1.4a1 1 0 01-1.4-1.4l1.4-1.4a1 1 0 011.4 0zM7.7 17.7a1 1 0 01-1.4 0l-1.4 1.4a1 1 0 01-1.4-1.4l1.4-1.4a1 1 0 011.4 1.4z'/></svg>";
-
 function applyThemeIcon(){
   const clair = document.documentElement.getAttribute('data-theme') === 'clair';
   document.getElementById('themeBtn').innerHTML = clair ? iconMoon : iconSun;
 }
-
 function toggleTheme(){
   const html = document.documentElement;
   if (html.getAttribute('data-theme') === 'clair') html.removeAttribute('data-theme');
   else html.setAttribute('data-theme', 'clair');
   applyThemeIcon();
 }
-
 /* ══════════════════════════════════════════════════════════════════
    BASCULE DE LANGUE FR / EN
    ══════════════════════════════════════════════════════════════════ */
@@ -892,45 +811,51 @@ function applyLang(){
   if (typeof renderQuestion === 'function') renderQuestion();
   if (typeof updateVeilleUI === 'function') updateVeilleUI();
 }
-
 function toggleLang(){
   lang = (lang === 'fr') ? 'en' : 'fr';
   applyLang();
 }
-
 /* ══════════════════════════════════════════════════════════════════
-   VEILLE TECH - FLUX RSS EN DIRECT
+   VEILLE TECH - FLUX RSS DÉDOUBLONNÉ
    ══════════════════════════════════════════════════════════════════ */
 const RSS_FEEDS = [
   'https://www.lemondeinformatique.fr/flux-rss/rss.xml',
   'https://www.zdnet.fr/feeds/rss/actualites/'
 ];
-
 let allRSSArticles = [];
+
+// Fonction pour nettoyer les chaînes de texte (titres) pour la comparaison
+function normalizeTitle(str) {
+  return str.toLowerCase().replace(/[^a-z0-9]/g, '').trim();
+}
 
 async function loadRSSFeeds() {
   const container = document.getElementById('newsList');
-  const summaryBox = document.getElementById('aiSummaryContent');
   if (!container) return;
-
   try {
     allRSSArticles = [];
+    const seenTitles = new Set();
+    const seenLinks = new Set();
+
     for (const feedUrl of RSS_FEEDS) {
       const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`;
       const response = await fetch(apiUrl);
       const data = await response.json();
       if (data.status === 'ok') {
-        allRSSArticles = allRSSArticles.concat(data.items);
+        data.items.forEach(item => {
+          const normTitle = normalizeTitle(item.title);
+          // Filtrage rigoureux des doublons (titre proche ou lien identique)
+          if (!seenTitles.has(normTitle) && !seenLinks.has(item.link)) {
+            seenTitles.add(normTitle);
+            seenLinks.add(item.link);
+            allRSSArticles.push(item);
+          }
+        });
       }
     }
-
     // Tri par date (plus récent au plus ancien)
     allRSSArticles.sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-    displayArticles(allRSSArticles.slice(0, 8));
-
-    if (summaryBox) {
-      summaryBox.innerHTML = "Flux d'actualités mis à jour en direct depuis Le Monde Informatique et ZDNet.";
-    }
+    displayArticles(allRSSArticles);
   } catch (error) {
     console.error('Erreur de chargement RSS:', error);
     container.innerHTML = '<p style="color:var(--texte-doux); text-align:center;">Impossible de charger les flux d\'actualités pour le moment.</p>';
@@ -941,12 +866,10 @@ function displayArticles(articles) {
   const container = document.getElementById('newsList');
   if (!container) return;
   container.innerHTML = '';
-
   if (articles.length === 0) {
     container.innerHTML = '<p style="color:var(--texte-doux); text-align:center;">Aucun article trouvé.</p>';
     return;
   }
-
   articles.forEach(article => {
     const pubDate = new Date(article.pubDate);
     const formattedDate = pubDate.toLocaleDateString('fr-FR', {
@@ -954,18 +877,15 @@ function displayArticles(articles) {
       month: 'short',
       year: 'numeric'
     });
-
     const tmp = document.createElement('div');
     tmp.innerHTML = article.description || '';
     const cleanDescription = tmp.textContent || tmp.innerText || article.title;
-
     const item = document.createElement('a');
     item.href = article.link;
     item.target = '_blank';
     item.rel = 'noopener noreferrer';
     item.className = 'news-item';
     item.style.textDecoration = 'none';
-
     item.innerHTML = `
       <div class="news-date">${formattedDate}</div>
       <div class="news-content">
@@ -987,25 +907,10 @@ function filterVeille() {
   });
 }
 
-function selectTheme(themeKey) {
-  // Optionnel : filtre par mot-clé selon le thème cliqué
-  const searchInput = document.getElementById('searchInput');
-  if (!searchInput) return;
-
-  const keywords = {
-    'sauvegarde': 'sauvegarde',
-    'cloud': 'cloud',
-    'securite': 'sécurité',
-    'supervision': 'supervision'
-  };
-
-  searchInput.value = keywords[themeKey] || '';
-  filterVeille();
-}
-
 function updateVeilleUI() {
   loadRSSFeeds();
 }
+
 /* ══════════════════════════════════════════════════════════════════
    LE QUIZ — BANQUE DE QUESTIONS ET SELECTION ALÉATOIRE
    ══════════════════════════════════════════════════════════════════ */
@@ -1077,10 +982,8 @@ const questionBank = [
     correct: 1
   }
 ];
-
 let currentQuestions = [];
 let qIndex = 0, score = 0, locked = false;
-
 function shuffleArray(array) {
   const arr = [...array];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -1089,7 +992,6 @@ function shuffleArray(array) {
   }
   return arr;
 }
-
 function startQuiz(){
   currentQuestions = shuffleArray(questionBank).slice(0, 3);
   qIndex = 0; score = 0; locked = false;
@@ -1097,7 +999,6 @@ function startQuiz(){
   document.getElementById('quizResult').style.display = 'none';
   renderQuestion();
 }
-
 function renderQuestion(){
   const game = document.getElementById('quizGame');
   if (!game || game.style.display === 'none' || !currentQuestions.length) return;
@@ -1118,7 +1019,6 @@ function renderQuestion(){
     box.appendChild(b);
   });
 }
-
 function choose(i, btn){
   if (locked) return;
   locked = true;
@@ -1137,13 +1037,11 @@ function choose(i, btn){
   }
   document.getElementById('quizNext').classList.add('show');
 }
-
 function nextQuestion(){
   qIndex++;
   if (qIndex < currentQuestions.length) renderQuestion();
   else showResult();
 }
-
 function showResult(){
   document.getElementById('quizGame').style.display = 'none';
   document.getElementById('quizResult').style.display = 'block';
@@ -1155,7 +1053,6 @@ function showResult(){
   };
   document.getElementById('quizVerdict').textContent = verdicts[lang][score];
 }
-
 /* ── Formulaire Contact ─────────────────────────────────────────── */
 const form = document.getElementById('contactForm');
 form.addEventListener('submit', async (e) => {
@@ -1185,7 +1082,6 @@ form.addEventListener('submit', async (e) => {
   btn.textContent = document.getElementById('submitBtn').getAttribute('data-' + lang);
   startQuiz();
 });
-
 /* ══════════════════════════════════════════════════════════════════
    FOND ANIMÉ PARTICULES
    ══════════════════════════════════════════════════════════════════ */
@@ -1193,20 +1089,16 @@ const canvas = document.getElementById('particles-canvas');
 const ctx = canvas.getContext('2d');
 let width  = canvas.width  = window.innerWidth;
 let height = canvas.height = window.innerHeight;
-
 window.addEventListener('resize', () => {
   width  = canvas.width  = window.innerWidth;
   height = canvas.height = window.innerHeight;
 });
-
 function particleColor(alpha){
   const rgb = getComputedStyle(document.documentElement).getPropertyValue('--particule').trim();
   return `rgba(${rgb}, ${alpha})`;
 }
-
 const particles = [];
 const particleCount = Math.floor((width * height) / 18000);
-
 class Particle {
   constructor(){
     this.x = Math.random() * width; this.y = Math.random() * height;
@@ -1223,9 +1115,7 @@ class Particle {
     ctx.fillStyle = particleColor(0.4); ctx.fill();
   }
 }
-
 for (let i = 0; i < particleCount; i++) particles.push(new Particle());
-
 function animate(){
   ctx.clearRect(0, 0, width, height);
   for (let i = 0; i < particles.length; i++){
@@ -1246,7 +1136,6 @@ function animate(){
   requestAnimationFrame(animate);
 }
 animate();
-
 /* ── Initialisation ─────────────────────────────────────────────── */
 applyThemeIcon();
 applyLang();
