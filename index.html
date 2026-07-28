@@ -218,10 +218,35 @@ main.container { position: relative; z-index: 1; width: 100%; }
 /* ══════════════════════════════════════════════════════════════════
    8. COMPÉTENCES
    ══════════════════════════════════════════════════════════════════ */
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-.skill-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.5rem; backdrop-filter: blur(10px); }
-.skill-card h3 { color: var(--rose-pale); font-family: var(--font-titre); margin-bottom: 1rem; }
-.skill-card p { color: var(--texte-doux); font-size: 0.95rem; line-height: 1.6; }
+.skills-intro { color: var(--texte-doux); max-width: 60ch; margin: .75rem auto 0; font-size: .95rem; line-height: 1.6; }
+
+/* Légende plein / pointillé */
+.skills-legend { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin-bottom: 2rem; font-size: .8rem; color: var(--texte-doux); }
+.legend-item { display: inline-flex; align-items: center; gap: .5rem; }
+.legend-chip { width: 26px; height: 16px; padding: 0; cursor: default; }
+.legend-chip:hover { transform: none; }
+
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; align-items: start; }
+
+.skill-domain { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.4rem 1.5rem; backdrop-filter: blur(10px); }
+.skill-domain--soft { grid-column: 1 / -1; }
+.skill-domain__title { font-family: var(--font-titre); font-size: 1.05rem; color: var(--rose-pale); margin-bottom: 1.1rem; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.skill-domain__tag { font-family: var(--font-corps); font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--peche-pale); border: 1px solid var(--card-border); border-radius: 99px; padding: .18rem .55rem; }
+
+.badge-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.badge {
+  font-size: .82rem; font-weight: 600; padding: .42rem .85rem; border-radius: 99px;
+  border: 1px solid var(--card-border); color: var(--texte-doux); background: transparent;
+  transition: transform .2s ease, border-color .2s ease, color .2s ease, background .2s ease; cursor: default;
+}
+.badge:hover { border-color: var(--rose-pale); color: var(--texte); transform: translateY(-2px); }
+/* Plein : outils du quotidien */
+.badge--fort { background: color-mix(in srgb, var(--rose-pale) 16%, transparent); border-color: var(--rose-pale); color: var(--texte); }
+/* Pointillé : en cours d'apprentissage */
+.badge--prog { border-style: dashed; color: var(--peche-pale); }
+/* Transverses : accent pêche discret */
+.badge--soft { border-color: color-mix(in srgb, var(--peche-pale) 45%, var(--card-border)); }
+.badge--soft:hover { border-color: var(--peche-pale); }
 
 /* ══════════════════════════════════════════════════════════════════
    9. PROJETS
@@ -553,24 +578,101 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
       <div class="section-head">
         <p class="eyebrow" data-fr="Expertise" data-en="Expertise">Expertise</p>
         <h2 class="section-h2" data-fr="Compétences techniques" data-en="Technical skills">Compétences techniques</h2>
+        <p class="skills-intro" data-fr="Un aperçu des outils et technologies que je maîtrise, du système à la sauvegarde. Les plus mis en avant sont ceux que j'utilise au quotidien." data-en="An overview of the tools and technologies I work with, from systems to backup. The highlighted ones are those I use daily.">Un aperçu des outils et technologies que je maîtrise, du système à la sauvegarde. Les plus mis en avant sont ceux que j'utilise au quotidien.</p>
       </div>
+
+      <!-- Légende : plein = quotidien · pointillé = en cours d'apprentissage -->
+      <div class="skills-legend">
+        <span class="legend-item"><i class="badge badge--fort legend-chip"></i> <span data-fr="Utilisé au quotidien" data-en="Used daily">Utilisé au quotidien</span></span>
+        <span class="legend-item"><i class="badge badge--prog legend-chip"></i> <span data-fr="En cours d'apprentissage" data-en="Currently learning">En cours d'apprentissage</span></span>
+      </div>
+
       <div class="skills-grid">
-        <div class="skill-card">
-          <h3 data-fr="Systèmes &amp; Virtualisation" data-en="Systems &amp; Virtualization">Systèmes &amp; Virtualisation</h3>
-          <p>Windows Server, Linux (Debian, Ubuntu), VMware vSphere, Nutanix AHV, VirtualBox, Proxmox.</p>
+
+        <div class="skill-domain">
+          <h3 class="skill-domain__title">🖥️ <span data-fr="Systèmes &amp; Virtualisation" data-en="Systems &amp; Virtualization">Systèmes &amp; Virtualisation</span></h3>
+          <ul class="badge-list">
+            <li class="badge badge--fort">Windows Server</li>
+            <li class="badge badge--fort">VMware vSphere</li>
+            <li class="badge badge--fort">Nutanix AHV</li>
+            <li class="badge">Linux (Debian/Ubuntu)</li>
+            <li class="badge">Proxmox</li>
+            <li class="badge">VirtualBox</li>
+            <li class="badge">Active Directory</li>
+          </ul>
         </div>
-        <div class="skill-card">
-          <h3 data-fr="Réseaux &amp; Sécurité" data-en="Networks &amp; Security">Réseaux &amp; Sécurité</h3>
-          <p data-fr="Cisco (VLAN, routage), VoIP / Asterisk, HAProxy, DNS/DHCP, pare-feux &amp; VPN, Postfix." data-en="Cisco (VLAN, routing), VoIP / Asterisk, HAProxy, DNS/DHCP, firewalls &amp; VPN, Postfix.">Cisco (VLAN, routage), VoIP / Asterisk, HAProxy, DNS/DHCP, pare-feux &amp; VPN, Postfix.</p>
+
+        <div class="skill-domain">
+          <h3 class="skill-domain__title">🌐 <span data-fr="Réseaux" data-en="Networks">Réseaux</span></h3>
+          <ul class="badge-list">
+            <li class="badge badge--fort">Cisco (VLAN, routage)</li>
+            <li class="badge badge--fort">DNS / DHCP</li>
+            <li class="badge">GNS3</li>
+            <li class="badge">HAProxy</li>
+            <li class="badge">VoIP / Asterisk</li>
+            <li class="badge">Postfix</li>
+          </ul>
         </div>
-        <div class="skill-card">
-          <h3 data-fr="Stockage &amp; Sauvegarde" data-en="Storage &amp; Backup">Stockage &amp; Sauvegarde</h3>
-          <p data-fr="Veeam Backup &amp; Replication, TrueNAS, Scality Artesca, stockage S3/NAS." data-en="Veeam Backup &amp; Replication, TrueNAS, Scality Artesca, S3/NAS storage.">Veeam Backup &amp; Replication, TrueNAS, Scality Artesca, stockage S3/NAS.</p>
+
+        <div class="skill-domain">
+          <h3 class="skill-domain__title">🔐 <span data-fr="Sécurité &amp; Sauvegarde" data-en="Security &amp; Backup">Sécurité &amp; Sauvegarde</span></h3>
+          <ul class="badge-list">
+            <li class="badge badge--fort">Veeam Backup</li>
+            <li class="badge badge--fort">TrueNAS</li>
+            <li class="badge">Scality Artesca</li>
+            <li class="badge" data-fr="Stockage S3 / NAS" data-en="S3 / NAS storage">Stockage S3 / NAS</li>
+            <li class="badge" data-fr="Pare-feux &amp; VPN" data-en="Firewalls &amp; VPN">Pare-feux &amp; VPN</li>
+            <li class="badge">Zero Trust</li>
+          </ul>
         </div>
-        <div class="skill-card">
-          <h3 data-fr="Supervision &amp; Automatisation" data-en="Monitoring &amp; Automation">Supervision &amp; Automatisation</h3>
-          <p data-fr="Zabbix, GLPI, PowerShell, Bash, notions d'Ansible &amp; Terraform." data-en="Zabbix, GLPI, PowerShell, Bash, basics of Ansible &amp; Terraform.">Zabbix, GLPI, PowerShell, Bash, notions d'Ansible &amp; Terraform.</p>
+
+        <div class="skill-domain">
+          <h3 class="skill-domain__title">📊 <span data-fr="Supervision &amp; ITSM" data-en="Monitoring &amp; ITSM">Supervision &amp; ITSM</span></h3>
+          <ul class="badge-list">
+            <li class="badge badge--fort">Zabbix</li>
+            <li class="badge badge--fort">GLPI</li>
+            <li class="badge">Jira</li>
+            <li class="badge">Notion</li>
+            <li class="badge" data-fr="Gestion des accès" data-en="Access management">Gestion des accès</li>
+          </ul>
         </div>
+
+        <div class="skill-domain">
+          <h3 class="skill-domain__title">💻 <span data-fr="Développement &amp; BDD" data-en="Development &amp; Databases">Développement &amp; BDD</span></h3>
+          <ul class="badge-list">
+            <li class="badge">Python</li>
+            <li class="badge">SQL</li>
+            <li class="badge">Bash</li>
+            <li class="badge">JavaScript</li>
+            <li class="badge">HTML / CSS</li>
+          </ul>
+        </div>
+
+        <div class="skill-domain">
+          <h3 class="skill-domain__title">
+            ⚙️ <span data-fr="Automatisation" data-en="Automation">Automatisation</span>
+            <span class="skill-domain__tag" data-fr="en progression" data-en="in progress">en progression</span>
+          </h3>
+          <ul class="badge-list">
+            <li class="badge">PowerShell</li>
+            <li class="badge badge--prog">Ansible</li>
+            <li class="badge badge--prog">Terraform</li>
+          </ul>
+        </div>
+
+        <!-- Compétences transverses, pleine largeur -->
+        <div class="skill-domain skill-domain--soft">
+          <h3 class="skill-domain__title">🤝 <span data-fr="Compétences transverses" data-en="Soft skills">Compétences transverses</span></h3>
+          <ul class="badge-list">
+            <li class="badge badge--soft" data-fr="Capacité d'adaptation" data-en="Adaptability">Capacité d'adaptation</li>
+            <li class="badge badge--soft" data-fr="Résolution de problèmes" data-en="Problem-solving">Résolution de problèmes</li>
+            <li class="badge badge--soft" data-fr="Gestion de projet" data-en="Project management">Gestion de projet</li>
+            <li class="badge badge--soft" data-fr="Travail en équipe" data-en="Teamwork">Travail en équipe</li>
+            <li class="badge badge--soft" data-fr="Autonomie &amp; Proactivité" data-en="Autonomy &amp; Proactivity">Autonomie &amp; Proactivité</li>
+            <li class="badge badge--soft" data-fr="Curiosité &amp; veille" data-en="Curiosity &amp; tech watch">Curiosité &amp; veille</li>
+          </ul>
+        </div>
+
       </div>
     </div>
   </section>
@@ -752,8 +854,13 @@ html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
           <p class="eyebrow" data-fr="Restons en contact" data-en="Let's get in touch">Restons en contact</p>
           <h2 class="section-h2" style="margin-bottom:1.5rem;" data-fr="Envoyez-moi un message" data-en="Send me a message">Envoyez-moi un message</h2>
 
-          <!-- 👉 FORMSPREE : remplacez xxxxxxxx par VOTRE identifiant (voir explications). -->
-          <form class="contact-form" id="contactForm" action="https://formspree.io/f/xxxxxxxx" method="POST">
+          <!-- 👉 MESSAGERIE (FormSubmit) : votre adresse est déjà en place ci-dessous.
+               Au tout premier message, vous recevrez un mail « Activate Form » :
+               cliquez le lien une seule fois, ensuite tout arrive dans votre boîte.
+               Pour changer d'adresse plus tard, modifiez-la dans action="…". -->
+            <form class="contact-form" id="contactForm" action="https://formspree.io/f/xojgrlgw" method="POST">
+            <!-- Réglages FormSubmit (ne pas afficher, ne pas supprimer) -->
+            <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio 🎯">
             <div class="form-group">
               <label for="name" data-fr="Votre nom / entreprise" data-en="Your name / company">Votre nom / entreprise</label>
               <input type="text" id="name" name="name" class="form-input" required
@@ -886,6 +993,7 @@ form.addEventListener('submit', async (e) => {
   const banner = document.getElementById('okBanner');
 
   try {
+    // FormSubmit expose un endpoint AJAX : .../ajax/<email>
     const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
     if (!res.ok){
       banner.innerHTML = (lang === 'fr')
