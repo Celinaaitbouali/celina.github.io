@@ -15,9 +15,11 @@
 
 <style>
 /* ══════════════════════════════════════════════════════════════════
-   1. VARIABLES & PALETTE IMMERSIVE
+   1. VARIABLES — DEUX THÈMES
+   Le thème clair s'active quand <html> porte l'attribut data-theme="clair".
    ══════════════════════════════════════════════════════════════════ */
 :root {
+  /* — Thème sombre (par défaut) — */
   --bg:          #141113;
   --card-bg:     rgba(255, 245, 247, 0.04);
   --card-border: rgba(225, 175, 185, 0.15);
@@ -26,9 +28,27 @@
   --peche-pale:  #F5C5B8;
   --texte:       #F3E9EB;
   --texte-doux:  #B5A4A8;
+  --ombre-forte: rgba(0, 0, 0, 0.5);
+  --grille:      rgba(255, 255, 255, 0.06);
+  --particule:   232, 180, 188;   /* couleur des points du fond (RVB) */
 
   --font-titre: 'Space Grotesk', sans-serif;
   --font-corps: 'Plus Jakarta Sans', sans-serif;
+}
+
+html[data-theme="clair"] {
+  /* — Thème clair : crème, pêche, framboise — */
+  --bg:          #FBF3EE;
+  --card-bg:     rgba(255, 255, 255, 0.7);
+  --card-border: rgba(196, 122, 139, 0.28);
+  --rose-pale:   #C4406A;   /* framboise soutenue, lisible sur clair */
+  --rose-doux:   #A85C6C;
+  --peche-pale:  #E88A66;
+  --texte:       #3B1B2A;
+  --texte-doux:  #7C5666;
+  --ombre-forte: rgba(150, 90, 110, 0.18);
+  --grille:      rgba(120, 70, 90, 0.07);
+  --particule:   196, 100, 130;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,6 +60,7 @@ html, body {
   color: var(--texte);
   font-family: var(--font-corps);
   -webkit-font-smoothing: antialiased;
+  transition: background-color .4s ease, color .4s ease;
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -47,49 +68,47 @@ html, body {
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   2. FOND ANIMÉ EN CANVAS & GLOW
+   2. FOND ANIMÉ & HALO
    ══════════════════════════════════════════════════════════════════ */
-#particles-canvas {
-  position: fixed; top: 0; left: 0;
-  width: 100vw; height: 100vh;
-  z-index: 0; pointer-events: none;
-}
+#particles-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
 .glow-bg {
   position: fixed; width: 600px; height: 600px; border-radius: 50%;
   background: radial-gradient(circle, rgba(212, 139, 151, 0.12) 0%, rgba(20, 17, 19, 0) 70%);
   top: 50%; left: 50%; transform: translate(-50%, -50%);
   z-index: 0; pointer-events: none; filter: blur(60px);
 }
+html[data-theme="clair"] .glow-bg { background: radial-gradient(circle, rgba(232, 138, 102, 0.18) 0%, rgba(251,243,238,0) 70%); }
 
 /* ══════════════════════════════════════════════════════════════════
    3. NAVIGATION HUD
    ══════════════════════════════════════════════════════════════════ */
 header.hud {
   position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
-  padding: 1.2rem 2rem;
-  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 1.5rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   backdrop-filter: blur(12px);
-  background: rgba(20, 17, 19, 0.7);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  border-bottom: 1px solid var(--card-border);
+  transition: background-color .4s ease;
 }
 .hud__logo {
   font-family: var(--font-titre); font-weight: 700; font-size: 1.2rem;
-  color: var(--texte); text-decoration: none; cursor: pointer;
-  background: none; border: none;
+  color: var(--texte); text-decoration: none; cursor: pointer; background: none; border: none;
+  white-space: nowrap;
 }
 .hud__logo span { color: var(--rose-pale); }
 
+.hud__right { display: flex; align-items: center; gap: 1rem; }
+
 nav.hud__nav {
   display: flex; gap: 0.3rem;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 0.3rem; border-radius: 99px;
+  background: var(--card-bg); padding: 0.3rem; border-radius: 99px;
   border: 1px solid var(--card-border); flex-wrap: wrap;
 }
 nav.hud__nav button {
   background: transparent; border: none; color: var(--texte-doux);
   font-family: var(--font-corps); font-size: 0.85rem; font-weight: 500;
-  padding: 0.5rem 1.1rem; border-radius: 99px; cursor: pointer;
-  transition: all 0.3s ease;
+  padding: 0.5rem 1.1rem; border-radius: 99px; cursor: pointer; transition: all 0.3s ease;
 }
 nav.hud__nav button:hover { color: var(--texte); }
 nav.hud__nav button.active {
@@ -97,68 +116,51 @@ nav.hud__nav button.active {
   box-shadow: 0 4px 15px rgba(232, 180, 188, 0.3);
 }
 
+/* — Les deux boutons ronds : thème + langue — */
+.hud__tools { display: flex; gap: 0.5rem; }
+.tool-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+  min-width: 42px; height: 42px; padding: 0 .7rem;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 99px;
+  color: var(--texte); cursor: pointer; font-family: var(--font-titre);
+  font-size: 0.8rem; font-weight: 700; transition: all 0.3s ease;
+}
+.tool-btn:hover { border-color: var(--rose-pale); color: var(--rose-pale); transform: translateY(-2px); }
+.tool-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.tool-btn .lang-code { letter-spacing: .03em; }
+
 /* ══════════════════════════════════════════════════════════════════
    4. STRUCTURE DE PAGE & TRANSITIONS
    ══════════════════════════════════════════════════════════════════ */
 main.container { position: relative; z-index: 1; width: 100%; }
-
 .page-section {
-  width: 100%; min-height: 100vh;
-  padding: 8rem 2rem 4rem;
-  display: none;
-  flex-direction: column; justify-content: center; align-items: center;
+  width: 100%; min-height: 100vh; padding: 9rem 2rem 4rem;
+  display: none; flex-direction: column; justify-content: center; align-items: center;
 }
-.page-section.active {
-  display: flex;
-  animation: apparait 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes apparait {
-  from { opacity: 0; transform: translateY(24px) scale(0.99); }
-  to   { opacity: 1; transform: none; }
-}
+.page-section.active { display: flex; animation: apparait 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes apparait { from { opacity: 0; transform: translateY(24px) scale(0.99); } to { opacity: 1; transform: none; } }
 
 .content-wrap { width: 100%; max-width: 1100px; margin: 0 auto; }
 
-/* Coiffe de section réutilisable */
-.eyebrow {
-  color: var(--rose-pale); font-size: 0.85rem; letter-spacing: 0.15em;
-  font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem;
-}
-.section-h2 {
-  font-family: var(--font-titre); font-size: clamp(1.8rem, 4vw, 2.2rem);
-  font-weight: 700;
-}
+.eyebrow { color: var(--rose-pale); font-size: 0.85rem; letter-spacing: 0.15em; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
+.section-h2 { font-family: var(--font-titre); font-size: clamp(1.8rem, 4vw, 2.2rem); font-weight: 700; }
 .section-head { text-align: center; margin-bottom: 2.5rem; }
 
 /* ══════════════════════════════════════════════════════════════════
    5. ACCUEIL
    ══════════════════════════════════════════════════════════════════ */
 .hero-center { text-align: center; max-width: 800px; margin: 0 auto; }
-.hero__subtitle-main {
-  font-family: var(--font-titre);
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  color: var(--texte); margin-bottom: 0.5rem; font-weight: 700;
-}
-.hero__desc {
-  font-size: 1.2rem; color: var(--rose-doux); font-style: italic; margin-bottom: 2.5rem;
-}
-.quick-menu {
-  display: flex; flex-direction: column; gap: 1rem;
-  max-width: 600px; margin: 0 auto;
-}
+.hero__subtitle-main { font-family: var(--font-titre); font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--texte); margin-bottom: 0.5rem; font-weight: 700; }
+.hero__desc { font-size: 1.2rem; color: var(--rose-doux); font-style: italic; margin-bottom: 2.5rem; }
+.quick-menu { display: flex; flex-direction: column; gap: 1rem; max-width: 600px; margin: 0 auto; }
 .quick-menu-btn {
-  background: var(--card-bg); border: 1px solid var(--card-border);
-  backdrop-filter: blur(12px); padding: 1.1rem 2rem; border-radius: 12px;
-  color: var(--texte); font-family: var(--font-titre); font-size: 1.1rem;
-  font-weight: 600; letter-spacing: 0.05em; text-align: center; cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  background: var(--card-bg); border: 1px solid var(--card-border); backdrop-filter: blur(12px);
+  padding: 1.1rem 2rem; border-radius: 12px; color: var(--texte);
+  font-family: var(--font-titre); font-size: 1.1rem; font-weight: 600; letter-spacing: 0.05em;
+  text-align: center; cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 20px var(--ombre-forte);
 }
-.quick-menu-btn:hover {
-  background: rgba(232, 180, 188, 0.15); border-color: var(--rose-pale);
-  transform: translateY(-3px) scale(1.01);
-  box-shadow: 0 8px 25px rgba(232, 180, 188, 0.2);
-}
+.quick-menu-btn:hover { background: color-mix(in srgb, var(--rose-pale) 15%, transparent); border-color: var(--rose-pale); transform: translateY(-3px) scale(1.01); }
 
 /* ══════════════════════════════════════════════════════════════════
    6. À PROPOS + PORTRAIT
@@ -167,11 +169,9 @@ main.container { position: relative; z-index: 1; width: 100%; }
 @media (min-width: 850px) { .apropos-layout { grid-template-columns: 0.8fr 1.2fr; } }
 
 .profile-card {
-  position: relative; width: 100%; max-width: 320px; margin: 0 auto;
-  aspect-ratio: 4/5; border-radius: 24px;
-  background: var(--card-bg); border: 1px solid var(--card-border);
-  backdrop-filter: blur(16px); padding: 12px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  position: relative; width: 100%; max-width: 320px; margin: 0 auto; aspect-ratio: 4/5;
+  border-radius: 24px; background: var(--card-bg); border: 1px solid var(--card-border);
+  backdrop-filter: blur(16px); padding: 12px; box-shadow: 0 20px 50px var(--ombre-forte);
   transition: transform 0.5s ease;
 }
 .profile-card:hover { transform: translateY(-8px) rotateX(4deg) rotateY(-4deg); }
@@ -180,48 +180,33 @@ main.container { position: relative; z-index: 1; width: 100%; }
   width: 100%; height: 100%; display: flex; flex-direction: column; gap: .5rem;
   align-items: center; justify-content: center;
   background: linear-gradient(135deg, rgba(232, 180, 188, 0.1), rgba(212, 139, 151, 0.05));
-  border-radius: 16px; font-family: var(--font-titre);
-  font-size: 4rem; color: var(--rose-pale); font-weight: 700;
+  border-radius: 16px; font-family: var(--font-titre); font-size: 4rem; color: var(--rose-pale); font-weight: 700;
 }
 .profile-card__hint { font-family: var(--font-corps); font-size: .7rem; font-weight: 500; color: var(--texte-doux); }
 
 .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.5rem; }
-.stat-item {
-  background: rgba(255,255,255,0.02); border: 1px solid var(--card-border);
-  padding: 1rem; border-radius: 12px; text-align: center;
-}
+.stat-item { background: var(--card-bg); border: 1px solid var(--card-border); padding: 1rem; border-radius: 12px; text-align: center; }
 .stat-number { font-family: var(--font-titre); font-size: 1.8rem; font-weight: 700; color: var(--rose-pale); }
 
-/* boutons liens réutilisables sur À propos */
 .link-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.5rem; }
 .pill-link {
   display: inline-flex; align-items: center; gap: .4rem;
-  background: rgba(255,255,255,0.04); border: 1px solid var(--card-border);
-  color: var(--texte); text-decoration: none; font-weight: 600; font-size: .9rem;
-  padding: .6rem 1.1rem; border-radius: 99px; transition: all .3s ease;
+  background: var(--card-bg); border: 1px solid var(--card-border); color: var(--texte);
+  text-decoration: none; font-weight: 600; font-size: .9rem; padding: .6rem 1.1rem; border-radius: 99px; transition: all .3s ease;
 }
 .pill-link:hover { background: var(--rose-pale); color: var(--bg); border-color: var(--rose-pale); }
 
 /* ══════════════════════════════════════════════════════════════════
-   7. PARCOURS (nouvelle page) — timeline verticale
+   7. PARCOURS — timeline
    ══════════════════════════════════════════════════════════════════ */
 .parcours-cols { display: grid; grid-template-columns: 1fr; gap: 3rem; }
 @media (min-width: 800px){ .parcours-cols { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
-
-.timeline-title {
-  font-family: var(--font-titre); font-size: 1.15rem; color: var(--rose-pale);
-  margin-bottom: 1.5rem; display: flex; align-items: center; gap: .5rem;
-}
-.timeline {
-  list-style: none; margin: 0; padding: 0 0 0 1.5rem;
-  border-left: 2px solid var(--card-border);
-  display: flex; flex-direction: column; gap: 1.5rem;
-}
+.timeline-title { font-family: var(--font-titre); font-size: 1.15rem; color: var(--rose-pale); margin-bottom: 1.5rem; display: flex; align-items: center; gap: .5rem; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 2px solid var(--card-border); display: flex; flex-direction: column; gap: 1.5rem; }
 .tl-item { position: relative; }
 .tl-item::before {
   content: ''; position: absolute; left: calc(-1.5rem - 6px); top: .35rem;
-  width: 11px; height: 11px; border-radius: 50%;
-  background: var(--rose-pale); border: 2px solid var(--bg);
+  width: 11px; height: 11px; border-radius: 50%; background: var(--rose-pale); border: 2px solid var(--bg);
   box-shadow: 0 0 0 2px var(--card-border);
 }
 .tl-item--actif::before { box-shadow: 0 0 0 4px rgba(232,180,188,.25); }
@@ -234,90 +219,63 @@ main.container { position: relative; z-index: 1; width: 100%; }
    8. COMPÉTENCES
    ══════════════════════════════════════════════════════════════════ */
 .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-.skill-card {
-  background: var(--card-bg); border: 1px solid var(--card-border);
-  border-radius: 16px; padding: 1.5rem; backdrop-filter: blur(10px);
-}
+.skill-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.5rem; backdrop-filter: blur(10px); }
 .skill-card h3 { color: var(--rose-pale); font-family: var(--font-titre); margin-bottom: 1rem; }
 .skill-card p { color: var(--texte-doux); font-size: 0.95rem; line-height: 1.6; }
 
 /* ══════════════════════════════════════════════════════════════════
-   9. PROJETS — bannière illustrée + bouton "À découvrir"
+   9. PROJETS
    ══════════════════════════════════════════════════════════════════ */
-.project-section-title {
-  font-family: var(--font-titre); font-size: 1.3rem; color: var(--rose-pale);
-  margin: 2rem 0 1.25rem; display: flex; align-items: center; gap: 0.5rem;
-}
+.project-section-title { font-family: var(--font-titre); font-size: 1.3rem; color: var(--rose-pale); margin: 2rem 0 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
 .project-section-title::after { content: ''; flex: 1; height: 1px; background: var(--card-border); }
 
 .featured-projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
-
 .featured-card {
   background: linear-gradient(135deg, rgba(232, 180, 188, 0.08) 0%, rgba(20, 17, 19, 0.6) 100%);
-  border: 1px solid rgba(232, 180, 188, 0.4);
-  backdrop-filter: blur(16px); border-radius: 20px;
+  border: 1px solid rgba(232, 180, 188, 0.4); backdrop-filter: blur(16px); border-radius: 20px;
   overflow: hidden; display: flex; flex-direction: column;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: 0 10px 30px rgba(232, 180, 188, 0.08);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 10px 30px rgba(232, 180, 188, 0.08);
 }
-.featured-card:hover {
-  transform: translateY(-8px); border-color: var(--rose-pale);
-  box-shadow: 0 15px 40px rgba(232, 180, 188, 0.25);
-}
+html[data-theme="clair"] .featured-card { background: linear-gradient(135deg, rgba(255,255,255,.85) 0%, rgba(255,240,235,.6) 100%); }
+.featured-card:hover { transform: translateY(-8px); border-color: var(--rose-pale); box-shadow: 0 15px 40px rgba(232, 180, 188, 0.25); }
 
-/* — La bannière générée : dégradé + grand emoji, aucune image à fournir — */
-.projet-banner {
-  position: relative; aspect-ratio: 16/7;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 3.2rem; overflow: hidden;
-}
+.projet-banner { position: relative; aspect-ratio: 16/7; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; overflow: hidden; }
 .projet-banner::after {
   content: ''; position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-image: linear-gradient(var(--grille) 1px, transparent 1px), linear-gradient(90deg, var(--grille) 1px, transparent 1px);
   background-size: 22px 22px; mix-blend-mode: overlay;
 }
 .projet-banner span { position: relative; z-index: 1; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
-/* Palettes par thème */
-.bn-virtu   { background: linear-gradient(135deg, #E8B4BC, #A85C6C); }
-.bn-superv  { background: linear-gradient(135deg, #F5C5B8, #C87A8B); }
-.bn-stockage{ background: linear-gradient(135deg, #D9A7C7, #A85C8C); }
-.bn-hci     { background: linear-gradient(135deg, #E8B4BC, #C89AA8); }
-.bn-objet   { background: linear-gradient(135deg, #F0B8A8, #B86C7C); }
-.bn-ticket  { background: linear-gradient(135deg, #E5B8C8, #9C6C8C); }
-.bn-voip    { background: linear-gradient(135deg, #F5C5B8, #D48B97); }
-.bn-mail    { background: linear-gradient(135deg, #E8C4BC, #B87C8C); }
-.bn-proxy   { background: linear-gradient(135deg, #D9B8D7, #A87C9C); }
-.bn-cisco   { background: linear-gradient(135deg, #F0BCB0, #C07484); }
-.bn-web     { background: linear-gradient(135deg, #E8B4BC, #8C5C7C); }
+.bn-virtu { background: linear-gradient(135deg, #E8B4BC, #A85C6C); }
+.bn-superv { background: linear-gradient(135deg, #F5C5B8, #C87A8B); }
+.bn-stockage { background: linear-gradient(135deg, #D9A7C7, #A85C8C); }
+.bn-hci { background: linear-gradient(135deg, #E8B4BC, #C89AA8); }
+.bn-objet { background: linear-gradient(135deg, #F0B8A8, #B86C7C); }
+.bn-ticket { background: linear-gradient(135deg, #E5B8C8, #9C6C8C); }
+.bn-voip { background: linear-gradient(135deg, #F5C5B8, #D48B97); }
+.bn-mail { background: linear-gradient(135deg, #E8C4BC, #B87C8C); }
+.bn-proxy { background: linear-gradient(135deg, #D9B8D7, #A87C9C); }
+.bn-cisco { background: linear-gradient(135deg, #F0BCB0, #C07484); }
+.bn-web { background: linear-gradient(135deg, #E8B4BC, #8C5C7C); }
 
 .featured-badge {
   position: absolute; top: 0.8rem; right: 0.8rem; z-index: 2;
-  background: var(--bg); color: var(--rose-pale);
-  font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
-  padding: 0.3rem 0.7rem; border-radius: 99px; border: 1px solid var(--card-border);
+  background: var(--bg); color: var(--rose-pale); font-size: 0.65rem; font-weight: 700;
+  text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 99px; border: 1px solid var(--card-border);
+  font-style: normal;
 }
-
 .featured-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
-.featured-card__title { font-family: var(--font-titre); font-size: 1.3rem; color: #fff; margin-bottom: 0.5rem; }
+.featured-card__title { font-family: var(--font-titre); font-size: 1.3rem; color: var(--texte); margin-bottom: 0.5rem; }
 .featured-card__desc { font-size: 0.9rem; color: var(--texte-doux); line-height: 1.5; margin-bottom: 1.2rem; flex: 1; }
-
 .doc-btn {
   display: inline-flex; align-items: center; gap: 0.45rem; align-self: flex-start;
-  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--card-border);
-  color: var(--texte); text-decoration: none; font-size: 0.85rem;
-  padding: 0.55rem 1.1rem; border-radius: 8px; transition: all 0.3s ease; font-weight: 600;
+  background: var(--card-bg); border: 1px solid var(--card-border); color: var(--texte);
+  text-decoration: none; font-size: 0.85rem; padding: 0.55rem 1.1rem; border-radius: 8px; transition: all 0.3s ease; font-weight: 600;
 }
 .doc-btn:hover { background: var(--rose-pale); color: var(--bg); border-color: var(--rose-pale); gap: 0.7rem; }
 
-/* Projets secondaires : bannière plus courte */
 .secondary-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
-.secondary-card {
-  background: var(--card-bg); border: 1px solid var(--card-border);
-  border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
-  transition: all 0.3s ease;
-}
+.secondary-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease; }
 .secondary-card:hover { border-color: var(--rose-doux); transform: translateY(-3px); }
 .secondary-card .projet-banner { aspect-ratio: 16/6; font-size: 2rem; }
 .secondary-body { padding: 1.1rem; display: flex; flex-direction: column; flex: 1; }
@@ -329,107 +287,78 @@ main.container { position: relative; z-index: 1; width: 100%; }
    ══════════════════════════════════════════════════════════════════ */
 .search-container { margin: 0 auto 2rem; position: relative; max-width: 600px; }
 .search-input {
-  width: 100%; padding: 1rem 1.5rem;
-  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--card-border);
-  border-radius: 99px; color: var(--texte); font-family: var(--font-corps);
-  font-size: 0.95rem; outline: none; backdrop-filter: blur(10px); transition: all 0.3s ease;
+  width: 100%; padding: 1rem 1.5rem; background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 99px; color: var(--texte); font-family: var(--font-corps); font-size: 0.95rem;
+  outline: none; backdrop-filter: blur(10px); transition: all 0.3s ease;
 }
 .search-input:focus { border-color: var(--rose-pale); box-shadow: 0 0 20px rgba(232, 180, 188, 0.2); }
-
 .news-list { display: flex; flex-direction: column; gap: 1rem; }
 .news-item {
-  background: var(--card-bg); border: 1px solid var(--card-border);
-  border-radius: 14px; padding: 1.2rem 1.8rem;
-  display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
-  backdrop-filter: blur(10px); transition: all 0.3s ease;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px; padding: 1.2rem 1.8rem;
+  display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; backdrop-filter: blur(10px); transition: all 0.3s ease;
 }
-.news-item:hover { border-color: rgba(232, 180, 188, 0.4); transform: translateX(5px); background: rgba(255, 245, 247, 0.06); }
+.news-item:hover { border-color: rgba(232, 180, 188, 0.4); transform: translateX(5px); }
 .news-date { font-size: 0.8rem; color: var(--rose-pale); font-weight: 600; min-width: 90px; }
 .news-content { flex: 1; }
 .news-title { font-family: var(--font-titre); font-size: 1.05rem; font-weight: 600; margin-bottom: 0.2rem; }
 .news-desc { font-size: 0.85rem; color: var(--texte-doux); }
-.news-tag { background: rgba(232, 180, 188, 0.1); color: var(--rose-pale); padding: 0.3rem 0.8rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.news-tag { background: color-mix(in srgb, var(--rose-pale) 12%, transparent); color: var(--rose-pale); padding: 0.3rem 0.8rem; border-radius: 99px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
 .news-empty { text-align: center; color: var(--texte-doux); padding: 2rem; display: none; }
 
 /* ══════════════════════════════════════════════════════════════════
    11. CONTACT + QUIZ
    ══════════════════════════════════════════════════════════════════ */
-.contact-card {
-  max-width: 650px; margin: 0 auto;
-  background: var(--card-bg); border: 1px solid var(--card-border);
-  padding: 2.5rem; border-radius: 24px; backdrop-filter: blur(16px);
-}
+.contact-card { max-width: 650px; margin: 0 auto; background: var(--card-bg); border: 1px solid var(--card-border); padding: 2.5rem; border-radius: 24px; backdrop-filter: blur(16px); }
 .contact-form { display: flex; flex-direction: column; gap: 1.2rem; text-align: left; }
 .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
 .form-group label { font-size: 0.85rem; color: var(--rose-pale); font-weight: 600; }
 .form-input, .form-textarea {
-  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--card-border);
-  border-radius: 12px; padding: 0.9rem 1.2rem; color: var(--texte);
-  font-family: var(--font-corps); font-size: 0.95rem; outline: none; transition: all 0.3s ease;
+  background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 0.9rem 1.2rem;
+  color: var(--texte); font-family: var(--font-corps); font-size: 0.95rem; outline: none; transition: all 0.3s ease;
 }
 .form-input:focus, .form-textarea:focus { border-color: var(--rose-pale); box-shadow: 0 0 15px rgba(232, 180, 188, 0.15); }
 .form-textarea { resize: vertical; min-height: 120px; }
 .submit-btn {
-  background: linear-gradient(135deg, var(--rose-pale), var(--rose-doux));
-  color: var(--bg); border: none; padding: 1rem 2rem; border-radius: 12px;
-  font-family: var(--font-titre); font-weight: 700; font-size: 1rem; cursor: pointer;
-  transition: all 0.3s ease; box-shadow: 0 10px 25px rgba(212, 139, 151, 0.25);
+  background: linear-gradient(135deg, var(--rose-pale), var(--rose-doux)); color: var(--bg); border: none;
+  padding: 1rem 2rem; border-radius: 12px; font-family: var(--font-titre); font-weight: 700; font-size: 1rem;
+  cursor: pointer; transition: all 0.3s ease; box-shadow: 0 10px 25px rgba(212, 139, 151, 0.25);
 }
 .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(212, 139, 151, 0.4); }
 .submit-btn:disabled { opacity: .6; cursor: default; transform: none; }
-
-.contact-foot {
-  margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--card-border);
-  display: flex; justify-content: center; gap: 1.5rem; font-size: 0.9rem; flex-wrap: wrap;
-}
+.contact-foot { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--card-border); display: flex; justify-content: center; gap: 1.5rem; font-size: 0.9rem; flex-wrap: wrap; }
 .contact-foot a { color: var(--rose-pale); text-decoration: none; }
 
-/* — Écran de succès + quiz (caché au départ) — */
 .quiz-wrap { display: none; text-align: center; }
 .quiz-wrap.show { display: block; animation: apparait .5s ease both; }
-
-.quiz-ok-banner {
-  background: rgba(232,180,188,.12); border: 1px solid rgba(232,180,188,.4);
-  border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.75rem;
-  color: var(--rose-pale); font-weight: 600;
-}
+.quiz-ok-banner { background: color-mix(in srgb, var(--rose-pale) 12%, transparent); border: 1px solid rgba(232,180,188,.4); border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.75rem; color: var(--rose-pale); font-weight: 600; }
 .quiz-progress { font-family: var(--font-titre); font-size: .75rem; color: var(--texte-doux); letter-spacing: .1em; margin-bottom: .75rem; }
 .quiz-question { font-family: var(--font-titre); font-size: 1.35rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.3; }
 .quiz-answers { display: grid; gap: .8rem; max-width: 460px; margin: 0 auto; }
-.quiz-answer {
-  background: rgba(255,255,255,0.03); border: 1px solid var(--card-border);
-  color: var(--texte); font-family: var(--font-corps); font-size: 1rem; font-weight: 500;
-  padding: .95rem 1.25rem; border-radius: 12px; cursor: pointer; text-align: left;
-  transition: all .2s ease;
-}
-.quiz-answer:hover:not(:disabled) { border-color: var(--rose-pale); background: rgba(232,180,188,.1); transform: translateX(4px); }
+.quiz-answer { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--texte); font-family: var(--font-corps); font-size: 1rem; font-weight: 500; padding: .95rem 1.25rem; border-radius: 12px; cursor: pointer; text-align: left; transition: all .2s ease; }
+.quiz-answer:hover:not(:disabled) { border-color: var(--rose-pale); background: color-mix(in srgb, var(--rose-pale) 10%, transparent); transform: translateX(4px); }
 .quiz-answer:disabled { cursor: default; }
-.quiz-answer.correct { border-color: #7BC47F; background: rgba(123,196,127,.15); color: #C6EBC8; }
-.quiz-answer.wrong   { border-color: #E88; background: rgba(232,136,136,.12); color: #F3C6C6; }
+.quiz-answer.correct { border-color: #7BC47F; background: rgba(123,196,127,.15); color: #4A9A4E; }
+html:not([data-theme="clair"]) .quiz-answer.correct { color: #C6EBC8; }
+.quiz-answer.wrong { border-color: #E88; background: rgba(232,136,136,.12); color: #C0504E; }
+html:not([data-theme="clair"]) .quiz-answer.wrong { color: #F3C6C6; }
 .quiz-feedback { margin-top: 1.25rem; font-size: .95rem; color: var(--texte-doux); min-height: 1.5rem; }
-.quiz-next {
-  margin-top: 1.5rem; background: var(--rose-pale); color: var(--bg); border: none;
-  font-family: var(--font-titre); font-weight: 700; font-size: .95rem;
-  padding: .8rem 1.8rem; border-radius: 10px; cursor: pointer; display: none; transition: all .3s ease;
-}
+.quiz-next { margin-top: 1.5rem; background: var(--rose-pale); color: var(--bg); border: none; font-family: var(--font-titre); font-weight: 700; font-size: .95rem; padding: .8rem 1.8rem; border-radius: 10px; cursor: pointer; display: none; transition: all .3s ease; }
 .quiz-next:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(232,180,188,.3); }
 .quiz-next.show { display: inline-block; }
-
 .quiz-score { font-family: var(--font-titre); font-size: 3rem; font-weight: 700; color: var(--rose-pale); margin: .5rem 0; }
-.quiz-restart {
-  margin-top: 1rem; background: transparent; border: 1px solid var(--card-border);
-  color: var(--texte-doux); font-family: var(--font-corps); font-weight: 600; font-size: .85rem;
-  padding: .6rem 1.3rem; border-radius: 99px; cursor: pointer; transition: all .3s ease;
-}
+.quiz-restart { margin-top: 1rem; background: transparent; border: 1px solid var(--card-border); color: var(--texte-doux); font-family: var(--font-corps); font-weight: 600; font-size: .85rem; padding: .6rem 1.3rem; border-radius: 99px; cursor: pointer; transition: all .3s ease; }
 .quiz-restart:hover { border-color: var(--rose-pale); color: var(--rose-pale); }
 
 /* ══════════════════════════════════════════════════════════════════
    12. RESPONSIVE
    ══════════════════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  header.hud { flex-direction: column; gap: 0.6rem; padding: 0.8rem; }
+  .hud__right { flex-direction: column; gap: .6rem; }
+}
 @media (max-width: 768px) {
-  header.hud { padding: 0.8rem; flex-direction: column; gap: 0.6rem; }
   nav.hud__nav button { padding: 0.4rem 0.7rem; font-size: 0.75rem; }
-  .page-section { padding-top: 11rem; }
+  .page-section { padding-top: 13rem; }
   .news-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
   .contact-card { padding: 1.5rem; }
 }
@@ -438,84 +367,99 @@ main.container { position: relative; z-index: 1; width: 100%; }
 
 <body>
 
-<!-- Fond animé + halo -->
 <canvas id="particles-canvas"></canvas>
 <div class="glow-bg"></div>
 
-<!-- Menu HUD -->
+<!-- ═══ BARRE DU HAUT ═══════════════════════════════════════════ -->
 <header class="hud">
   <button class="hud__logo" onclick="switchPage('accueil')">Celina<span>.ab</span></button>
-  <nav class="hud__nav">
-    <button onclick="switchPage('accueil')" id="nav-accueil" class="active">ACCUEIL</button>
-    <button onclick="switchPage('apropos')" id="nav-apropos">À PROPOS</button>
-    <button onclick="switchPage('parcours')" id="nav-parcours">PARCOURS</button>
-    <button onclick="switchPage('competences')" id="nav-competences">COMPÉTENCES</button>
-    <button onclick="switchPage('projets')" id="nav-projets">PROJETS</button>
-    <button onclick="switchPage('veille')" id="nav-veille">VEILLE TECH</button>
-    <button onclick="switchPage('contact')" id="nav-contact">CONTACT</button>
-  </nav>
+
+  <div class="hud__right">
+    <nav class="hud__nav">
+      <button onclick="switchPage('accueil')"     id="nav-accueil" class="active" data-fr="ACCUEIL"      data-en="HOME">ACCUEIL</button>
+      <button onclick="switchPage('apropos')"     id="nav-apropos"                data-fr="À PROPOS"     data-en="ABOUT">À PROPOS</button>
+      <button onclick="switchPage('parcours')"    id="nav-parcours"               data-fr="PARCOURS"     data-en="JOURNEY">PARCOURS</button>
+      <button onclick="switchPage('competences')" id="nav-competences"            data-fr="COMPÉTENCES"  data-en="SKILLS">COMPÉTENCES</button>
+      <button onclick="switchPage('projets')"     id="nav-projets"                data-fr="PROJETS"      data-en="PROJECTS">PROJETS</button>
+      <button onclick="switchPage('veille')"      id="nav-veille"                 data-fr="VEILLE TECH"  data-en="TECH WATCH">VEILLE TECH</button>
+      <button onclick="switchPage('contact')"     id="nav-contact"                data-fr="CONTACT"      data-en="CONTACT">CONTACT</button>
+    </nav>
+
+    <!-- 👉 Les deux boutons demandés : thème clair/sombre + langue FR/EN -->
+    <div class="hud__tools">
+      <button class="tool-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Changer de thème" title="Thème clair / sombre">
+        <!-- l'icône (lune ou soleil) est injectée par le script -->
+      </button>
+      <button class="tool-btn" id="langBtn" onclick="toggleLang()" aria-label="Change language" title="Français / English">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-3a15.7 15.7 0 00-1.4-3.6A8 8 0 0118.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 010-4h3.4a16.6 16.6 0 000 4H4.3zm.8 2h3a15.7 15.7 0 001.4 3.6A8 8 0 015.1 16zM8.1 8h-3a8 8 0 014.4-3.6A15.7 15.7 0 008.1 8zm3.9 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 010-4h4.6a14.7 14.7 0 010 4zm.6 5.6a15.7 15.7 0 001.4-3.6h3a8 8 0 01-4.4 3.6zm1.8-5.6a16.6 16.6 0 000-4h3.4a8 8 0 010 4h-3.4z"/></svg>
+        <span class="lang-code" id="langCode">EN</span>
+      </button>
+    </div>
+  </div>
 </header>
 
 <main class="container">
 
-  <!-- ═══ PAGE 1 : ACCUEIL ═══════════════════════════════════════ -->
+  <!-- ═══ ACCUEIL ═══ -->
   <section class="page-section active" id="accueil">
     <div class="content-wrap">
       <div class="hero-center">
-        <p class="eyebrow">Bienvenue sur mon portfolio</p>
-        <h1 class="hero__subtitle-main">Administratrice systèmes &amp; réseaux en formation</h1>
-        <p class="hero__desc">Je conçois, administre et sécurise des infrastructures systèmes et réseaux</p>
+        <p class="eyebrow" data-fr="Bienvenue sur mon portfolio" data-en="Welcome to my portfolio">Bienvenue sur mon portfolio</p>
+        <h1 class="hero__subtitle-main" data-fr="Administratrice systèmes &amp; réseaux en formation" data-en="Systems &amp; network administrator in training">Administratrice systèmes &amp; réseaux en formation</h1>
+        <p class="hero__desc" data-fr="Je conçois, administre et sécurise des infrastructures systèmes et réseaux" data-en="I design, administer and secure systems and network infrastructures">Je conçois, administre et sécurise des infrastructures systèmes et réseaux</p>
 
         <div class="quick-menu">
-          <div class="quick-menu-btn" onclick="switchPage('apropos')">À PROPOS</div>
-          <div class="quick-menu-btn" onclick="switchPage('parcours')">PARCOURS</div>
-          <div class="quick-menu-btn" onclick="switchPage('competences')">COMPÉTENCES</div>
-          <div class="quick-menu-btn" onclick="switchPage('projets')">PROJETS</div>
-          <div class="quick-menu-btn" onclick="switchPage('contact')">CONTACT</div>
+          <div class="quick-menu-btn" onclick="switchPage('apropos')"     data-fr="À PROPOS"    data-en="ABOUT">À PROPOS</div>
+          <div class="quick-menu-btn" onclick="switchPage('parcours')"    data-fr="PARCOURS"    data-en="JOURNEY">PARCOURS</div>
+          <div class="quick-menu-btn" onclick="switchPage('competences')" data-fr="COMPÉTENCES" data-en="SKILLS">COMPÉTENCES</div>
+          <div class="quick-menu-btn" onclick="switchPage('projets')"     data-fr="PROJETS"     data-en="PROJECTS">PROJETS</div>
+          <div class="quick-menu-btn" onclick="switchPage('contact')"     data-fr="CONTACT"     data-en="CONTACT">CONTACT</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ PAGE 2 : À PROPOS ══════════════════════════════════════ -->
+  <!-- ═══ À PROPOS ═══ -->
   <section class="page-section" id="apropos">
     <div class="content-wrap">
       <div class="apropos-layout">
 
-        <!-- 👉 PHOTO : déposez un fichier photo.jpg à la racine du dépôt.
-             Tant qu'il n'existe pas, les initiales CA s'affichent. -->
+        <!-- 👉 PHOTO : déposez photo.jpg à la racine du dépôt -->
         <div class="profile-card">
-          <img src="photo.jpg" alt="Celina Ait Bouali"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <img src="photo.jpg" alt="Celina Ait Bouali" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="profile-card__fallback" style="display:none;">
             CA
-            <span class="profile-card__hint">Déposez photo.jpg</span>
+            <span class="profile-card__hint" data-fr="Déposez photo.jpg" data-en="Add photo.jpg">Déposez photo.jpg</span>
           </div>
         </div>
 
         <div>
-          <p class="eyebrow">Présentation</p>
-          <h2 class="section-h2" style="margin-bottom:1rem;">À propos de moi</h2>
-          <p style="color: var(--texte-doux); line-height: 1.7; margin-bottom: 1rem;">
+          <p class="eyebrow" data-fr="Présentation" data-en="Introduction">Présentation</p>
+          <h2 class="section-h2" style="margin-bottom:1rem;" data-fr="À propos de moi" data-en="About me">À propos de moi</h2>
+          <p style="color: var(--texte-doux); line-height: 1.7; margin-bottom: 1rem;"
+             data-fr="Passionnée par l'ingénierie système et les architectures réseau, je suis actuellement en alternance chez &lt;strong&gt;SPIE ICS&lt;/strong&gt; en tant que &lt;strong&gt;Technicienne Data Protection &amp; Automatisation&lt;/strong&gt;."
+             data-en="Passionate about systems engineering and network architecture, I'm currently doing a work-study program at &lt;strong&gt;SPIE ICS&lt;/strong&gt; as a &lt;strong&gt;Data Protection &amp; Automation Technician&lt;/strong&gt;.">
             Passionnée par l'ingénierie système et les architectures réseau, je suis actuellement en alternance chez <strong>SPIE ICS</strong> en tant que <strong>Technicienne Data Protection &amp; Automatisation</strong>.
           </p>
-          <p style="color: var(--texte-doux); line-height: 1.7;">
+          <p style="color: var(--texte-doux); line-height: 1.7;"
+             data-fr="Spécialisée dans la gestion d'infrastructures virtualisées, les plans de sauvegarde durcis et la supervision d'entreprise, je prépare mon diplôme d'&lt;strong&gt;Administratrice Systèmes, Réseaux, Cloud &amp; Cybersécurité&lt;/strong&gt;."
+             data-en="Specialized in virtualized infrastructure management, hardened backup plans and enterprise monitoring, I'm preparing my degree as a &lt;strong&gt;Systems, Networks, Cloud &amp; Cybersecurity Administrator&lt;/strong&gt;.">
             Spécialisée dans la gestion d'infrastructures virtualisées, les plans de sauvegarde durcis et la supervision d'entreprise, je prépare mon diplôme d'<strong>Administratrice Systèmes, Réseaux, Cloud &amp; Cybersécurité</strong>.
           </p>
 
           <div class="stats-grid">
             <div class="stat-item">
               <div class="stat-number">2+</div>
-              <div style="font-size:0.8rem; color:var(--texte-doux);">Ans d'expérience</div>
+              <div style="font-size:0.8rem; color:var(--texte-doux);" data-fr="Ans d'expérience" data-en="Years of experience">Ans d'expérience</div>
             </div>
             <div class="stat-item">
               <div class="stat-number">10+</div>
-              <div style="font-size:0.8rem; color:var(--texte-doux);">Projets déployés</div>
+              <div style="font-size:0.8rem; color:var(--texte-doux);" data-fr="Projets déployés" data-en="Projects deployed">Projets déployés</div>
             </div>
           </div>
 
           <div class="link-row">
-            <a class="pill-link" href="cv.pdf">📄 Mon CV</a>
+            <a class="pill-link" href="cv.pdf" data-fr="📄 Mon CV" data-en="📄 My résumé">📄 Mon CV</a>
             <a class="pill-link" href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener">💻 GitHub</a>
             <a class="pill-link" href="https://www.linkedin.com/in/celina-ait-bouali/" target="_blank" rel="noopener">💼 LinkedIn</a>
           </div>
@@ -525,66 +469,76 @@ main.container { position: relative; z-index: 1; width: 100%; }
     </div>
   </section>
 
-  <!-- ═══ PAGE 3 : PARCOURS (NOUVELLE PAGE) ══════════════════════ -->
+  <!-- ═══ PARCOURS (chronologie corrigée) ═══ -->
   <section class="page-section" id="parcours">
     <div class="content-wrap">
       <div class="section-head">
-        <p class="eyebrow">Mon chemin</p>
-        <h2 class="section-h2">Parcours</h2>
+        <p class="eyebrow" data-fr="Mon chemin" data-en="My path">Mon chemin</p>
+        <h2 class="section-h2" data-fr="Parcours" data-en="Journey">Parcours</h2>
       </div>
 
       <div class="parcours-cols">
 
         <!-- Expériences -->
         <div>
-          <h3 class="timeline-title">💼 Expériences</h3>
+          <h3 class="timeline-title" data-fr="💼 Expériences" data-en="💼 Experience">💼 Expériences</h3>
           <ul class="timeline">
             <li class="tl-item tl-item--actif">
-              <div class="tl-date">Sept. 2025 → Août 2026</div>
-              <div class="tl-titre">Technicienne Data Protection &amp; Automatisation</div>
-              <div class="tl-lieu">SPIE ICS · Alternance</div>
-              <p class="tl-detail">Déploiement de scripts d'automatisation et paramétrage d'environnements VMware, vSphere et Nutanix. Standardisation d'appliances de sauvegarde Veeam à grande échelle. Participation à l'avant-vente technique.</p>
+              <div class="tl-date" data-fr="Sept. 2025 → Août 2026" data-en="Sep. 2025 → Aug. 2026">Sept. 2025 → Août 2026</div>
+              <div class="tl-titre" data-fr="Technicienne Data Protection &amp; Automatisation" data-en="Data Protection &amp; Automation Technician">Technicienne Data Protection &amp; Automatisation</div>
+              <div class="tl-lieu" data-fr="SPIE ICS · Alternance" data-en="SPIE ICS · Work-study">SPIE ICS · Alternance</div>
+              <p class="tl-detail" data-fr="Déploiement de scripts d'automatisation et paramétrage d'environnements VMware, vSphere et Nutanix. Standardisation d'appliances de sauvegarde Veeam à grande échelle. Participation à l'avant-vente technique." data-en="Deployment of automation scripts and configuration of VMware, vSphere and Nutanix environments. Large-scale standardization of Veeam backup appliances. Involvement in technical pre-sales.">Déploiement de scripts d'automatisation et paramétrage d'environnements VMware, vSphere et Nutanix. Standardisation d'appliances de sauvegarde Veeam à grande échelle. Participation à l'avant-vente technique.</p>
             </li>
             <li class="tl-item">
-              <div class="tl-date">Déc. 2024 → Août 2025</div>
-              <div class="tl-titre">Technicienne Support Informatique</div>
-              <div class="tl-lieu">Carrefour · Alternance</div>
-              <p class="tl-detail">Configuration et dépannage de terminaux de paiement et de logiciels de caisse. Mises à jour de sécurité, contrôle des accès, maintenance de systèmes Windows en production.</p>
+              <div class="tl-date" data-fr="Déc. 2024 → Août 2025" data-en="Dec. 2024 → Aug. 2025">Déc. 2024 → Août 2025</div>
+              <div class="tl-titre" data-fr="Technicienne Support Informatique" data-en="IT Support Technician">Technicienne Support Informatique</div>
+              <div class="tl-lieu" data-fr="Carrefour · Alternance" data-en="Carrefour · Work-study">Carrefour · Alternance</div>
+              <p class="tl-detail" data-fr="Configuration et dépannage de terminaux de paiement et de logiciels de caisse. Mises à jour de sécurité, contrôle des accès, maintenance de systèmes Windows en production." data-en="Configuration and troubleshooting of payment terminals and checkout software. Security updates, access control, maintenance of Windows systems in production.">Configuration et dépannage de terminaux de paiement et de logiciels de caisse. Mises à jour de sécurité, contrôle des accès, maintenance de systèmes Windows en production.</p>
             </li>
             <li class="tl-item">
-              <div class="tl-date">Fév. 2020 → Juil. 2021</div>
-              <div class="tl-titre">Technicienne Informatique — Réparation &amp; Maintenance</div>
-              <div class="tl-lieu">En indépendante</div>
-              <p class="tl-detail">Diagnostic, réparation matérielle, installation et configuration de systèmes d'exploitation. Maintenance préventive du parc.</p>
+              <div class="tl-date" data-fr="Fév. 2020 → Juil. 2021" data-en="Feb. 2020 → Jul. 2021">Fév. 2020 → Juil. 2021</div>
+              <div class="tl-titre" data-fr="Technicienne Informatique — Réparation &amp; Maintenance" data-en="IT Technician — Repair &amp; Maintenance">Technicienne Informatique — Réparation &amp; Maintenance</div>
+              <div class="tl-lieu" data-fr="En indépendante" data-en="Freelance">En indépendante</div>
+              <p class="tl-detail" data-fr="Diagnostic, réparation matérielle, installation et configuration de systèmes d'exploitation. Maintenance préventive du parc." data-en="Diagnosis, hardware repair, installation and configuration of operating systems. Preventive maintenance of the IT fleet.">Diagnostic, réparation matérielle, installation et configuration de systèmes d'exploitation. Maintenance préventive du parc.</p>
             </li>
           </ul>
         </div>
 
-        <!-- Formation -->
+        <!-- Formation (corrigée : Le Mans → Sorbonne SI → Sorbonne électronique) -->
         <div>
-          <h3 class="timeline-title">🎓 Formation</h3>
+          <h3 class="timeline-title" data-fr="🎓 Formation" data-en="🎓 Education">🎓 Formation</h3>
           <ul class="timeline">
             <li class="tl-item tl-item--actif">
-              <div class="tl-date">En cours</div>
-              <div class="tl-titre">Bachelor Systèmes, Réseaux, Cloud &amp; Cybersécurité</div>
+              <div class="tl-date" data-fr="En cours" data-en="Ongoing">En cours</div>
+              <div class="tl-titre" data-fr="Bachelor Systèmes, Réseaux, Cloud &amp; Cybersécurité" data-en="Bachelor's in Systems, Networks, Cloud &amp; Cybersecurity">Bachelor Systèmes, Réseaux, Cloud &amp; Cybersécurité</div>
               <div class="tl-lieu">Sup de Vinci</div>
-              <p class="tl-detail">Administration des systèmes et réseaux, cloud et cybersécurité.</p>
+              <p class="tl-detail" data-fr="Administration des systèmes et réseaux, cloud et cybersécurité." data-en="Systems and network administration, cloud and cybersecurity.">Administration des systèmes et réseaux, cloud et cybersécurité.</p>
             </li>
             <li class="tl-item">
               <div class="tl-date">2026</div>
-              <div class="tl-titre">BTS SIO option SISR</div>
+              <div class="tl-titre" data-fr="BTS SIO option SISR" data-en="BTS SIO — Infrastructure &amp; Networks track">BTS SIO option SISR</div>
               <div class="tl-lieu">IMIE Paris</div>
-              <p class="tl-detail">Services informatiques aux organisations, option solutions d'infrastructure, systèmes et réseaux.</p>
+              <p class="tl-detail" data-fr="Services informatiques aux organisations, option solutions d'infrastructure, systèmes et réseaux." data-en="IT services for organizations, infrastructure, systems and networks track.">Services informatiques aux organisations, option solutions d'infrastructure, systèmes et réseaux.</p>
             </li>
             <li class="tl-item">
-              <div class="tl-date">2024</div>
-              <div class="tl-titre">Licence d'électronique — 1ʳᵉ année</div>
-              <div class="tl-lieu">Sorbonne Université</div>
+              <div class="tl-date">2023 – 2024</div>
+              <div class="tl-titre" data-fr="Licence Électronique" data-en="Bachelor's in Electronics">Licence Électronique</div>
+              <div class="tl-lieu" data-fr="Sorbonne Université" data-en="Sorbonne University">Sorbonne Université</div>
+            </li>
+            <li class="tl-item">
+              <div class="tl-date">2022 – 2023</div>
+              <div class="tl-titre" data-fr="Licence Sciences de l'ingénieur" data-en="Bachelor's in Engineering Science">Licence Sciences de l'ingénieur</div>
+              <div class="tl-lieu" data-fr="Sorbonne Université" data-en="Sorbonne University">Sorbonne Université</div>
+            </li>
+            <li class="tl-item">
+              <div class="tl-date">2021 – 2022</div>
+              <div class="tl-titre" data-fr="Licence Mathématiques-Physique" data-en="Bachelor's in Mathematics &amp; Physics">Licence Mathématiques-Physique</div>
+              <div class="tl-lieu" data-fr="Le Mans Université" data-en="Le Mans University">Le Mans Université</div>
             </li>
             <li class="tl-item">
               <div class="tl-date">2021</div>
-              <div class="tl-titre">Baccalauréat technique, spécialité mathématiques</div>
-              <div class="tl-lieu">Lycée Ben Boulaid, Algérie</div>
+              <div class="tl-titre" data-fr="Baccalauréat technique, spécialité mathématiques" data-en="Technical Baccalaureate, Mathematics">Baccalauréat technique, spécialité mathématiques</div>
+              <div class="tl-lieu" data-fr="Lycée Ben Boulaid, Algérie" data-en="Ben Boulaid High School, Algeria">Lycée Ben Boulaid, Algérie</div>
             </li>
           </ul>
         </div>
@@ -593,263 +547,255 @@ main.container { position: relative; z-index: 1; width: 100%; }
     </div>
   </section>
 
-  <!-- ═══ PAGE 4 : COMPÉTENCES ═══════════════════════════════════ -->
+  <!-- ═══ COMPÉTENCES ═══ -->
   <section class="page-section" id="competences">
     <div class="content-wrap">
       <div class="section-head">
-        <p class="eyebrow">Expertise</p>
-        <h2 class="section-h2">Compétences techniques</h2>
+        <p class="eyebrow" data-fr="Expertise" data-en="Expertise">Expertise</p>
+        <h2 class="section-h2" data-fr="Compétences techniques" data-en="Technical skills">Compétences techniques</h2>
       </div>
-
       <div class="skills-grid">
         <div class="skill-card">
-          <h3>Systèmes &amp; Virtualisation</h3>
+          <h3 data-fr="Systèmes &amp; Virtualisation" data-en="Systems &amp; Virtualization">Systèmes &amp; Virtualisation</h3>
           <p>Windows Server, Linux (Debian, Ubuntu), VMware vSphere, Nutanix AHV, VirtualBox, Proxmox.</p>
         </div>
         <div class="skill-card">
-          <h3>Réseaux &amp; Sécurité</h3>
-          <p>Cisco (VLAN, routage), VoIP / Asterisk, HAProxy, DNS/DHCP, pare-feux &amp; VPN, Postfix.</p>
+          <h3 data-fr="Réseaux &amp; Sécurité" data-en="Networks &amp; Security">Réseaux &amp; Sécurité</h3>
+          <p data-fr="Cisco (VLAN, routage), VoIP / Asterisk, HAProxy, DNS/DHCP, pare-feux &amp; VPN, Postfix." data-en="Cisco (VLAN, routing), VoIP / Asterisk, HAProxy, DNS/DHCP, firewalls &amp; VPN, Postfix.">Cisco (VLAN, routage), VoIP / Asterisk, HAProxy, DNS/DHCP, pare-feux &amp; VPN, Postfix.</p>
         </div>
         <div class="skill-card">
-          <h3>Stockage &amp; Sauvegarde</h3>
-          <p>Veeam Backup &amp; Replication, TrueNAS, Scality Artesca, stockage S3/NAS.</p>
+          <h3 data-fr="Stockage &amp; Sauvegarde" data-en="Storage &amp; Backup">Stockage &amp; Sauvegarde</h3>
+          <p data-fr="Veeam Backup &amp; Replication, TrueNAS, Scality Artesca, stockage S3/NAS." data-en="Veeam Backup &amp; Replication, TrueNAS, Scality Artesca, S3/NAS storage.">Veeam Backup &amp; Replication, TrueNAS, Scality Artesca, stockage S3/NAS.</p>
         </div>
         <div class="skill-card">
-          <h3>Supervision &amp; Automatisation</h3>
-          <p>Zabbix, GLPI, PowerShell, Bash, notions d'Ansible &amp; Terraform.</p>
+          <h3 data-fr="Supervision &amp; Automatisation" data-en="Monitoring &amp; Automation">Supervision &amp; Automatisation</h3>
+          <p data-fr="Zabbix, GLPI, PowerShell, Bash, notions d'Ansible &amp; Terraform." data-en="Zabbix, GLPI, PowerShell, Bash, basics of Ansible &amp; Terraform.">Zabbix, GLPI, PowerShell, Bash, notions d'Ansible &amp; Terraform.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ PAGE 5 : PROJETS ═══════════════════════════════════════
-       👉 CHAQUE bouton "À découvrir" pointe vers un dépôt GitHub.
-          Remplacez les URLd d'exemple par les vôtres (attribut href).
-       ═════════════════════════════════════════════════════════════ -->
+  <!-- ═══ PROJETS ═══
+       👉 Remplacez chaque href par le lien du dépôt GitHub correspondant. -->
   <section class="page-section" id="projets">
     <div class="content-wrap">
       <div class="section-head" style="margin-bottom:1.5rem;">
-        <p class="eyebrow">Réalisations</p>
-        <h2 class="section-h2">Mes projets techniques</h2>
+        <p class="eyebrow" data-fr="Réalisations" data-en="Work">Réalisations</p>
+        <h2 class="section-h2" data-fr="Mes projets techniques" data-en="My technical projects">Mes projets techniques</h2>
       </div>
 
-      <div class="project-section-title"><span>⭐ Projets majeurs &amp; infrastructures</span></div>
+      <div class="project-section-title"><span data-fr="⭐ Projets majeurs &amp; infrastructures" data-en="⭐ Major projects &amp; infrastructure">⭐ Projets majeurs &amp; infrastructures</span></div>
 
       <div class="featured-projects">
 
         <article class="featured-card">
-          <div class="projet-banner bn-virtu"><span>🖥️</span><em class="featured-badge">Majeur</em></div>
+          <div class="projet-banner bn-virtu"><span>🖥️</span><em class="featured-badge" data-fr="Majeur" data-en="Major">Majeur</em></div>
           <div class="featured-body">
-            <h3 class="featured-card__title">Virtualisation VMware &amp; ESXi</h3>
-            <p class="featured-card__desc">Mise en place d'un cluster d'hyperviseurs VMware vSphere : gestion des ressources, haute disponibilité (HA) et répartition de charge.</p>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn">À découvrir →</a>
+            <h3 class="featured-card__title" data-fr="Virtualisation VMware &amp; ESXi" data-en="VMware &amp; ESXi Virtualization">Virtualisation VMware &amp; ESXi</h3>
+            <p class="featured-card__desc" data-fr="Mise en place d'un cluster d'hyperviseurs VMware vSphere : gestion des ressources, haute disponibilité (HA) et répartition de charge." data-en="Set up a VMware vSphere hypervisor cluster: resource management, high availability (HA) and load balancing.">Mise en place d'un cluster d'hyperviseurs VMware vSphere : gestion des ressources, haute disponibilité (HA) et répartition de charge.</p>
+            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
 
         <article class="featured-card">
-          <div class="projet-banner bn-superv"><span>📊</span><em class="featured-badge">Majeur</em></div>
+          <div class="projet-banner bn-superv"><span>📊</span><em class="featured-badge" data-fr="Majeur" data-en="Major">Majeur</em></div>
           <div class="featured-body">
-            <h3 class="featured-card__title">Supervision Zabbix</h3>
-            <p class="featured-card__desc">Déploiement d'une infrastructure Zabbix complète : agents Linux/Windows, cartes d'interconnexion réseau et système d'alertes.</p>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn">À découvrir →</a>
+            <h3 class="featured-card__title" data-fr="Supervision Zabbix" data-en="Zabbix Monitoring">Supervision Zabbix</h3>
+            <p class="featured-card__desc" data-fr="Déploiement d'une infrastructure Zabbix complète : agents Linux/Windows, cartes d'interconnexion réseau et système d'alertes." data-en="Deployment of a full Zabbix infrastructure: Linux/Windows agents, network interconnection maps and alerting system.">Déploiement d'une infrastructure Zabbix complète : agents Linux/Windows, cartes d'interconnexion réseau et système d'alertes.</p>
+            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
 
         <article class="featured-card">
-          <div class="projet-banner bn-stockage"><span>🗄️</span><em class="featured-badge">Majeur</em></div>
+          <div class="projet-banner bn-stockage"><span>🗄️</span><em class="featured-badge" data-fr="Majeur" data-en="Major">Majeur</em></div>
           <div class="featured-body">
-            <h3 class="featured-card__title">Stockage TrueNAS</h3>
-            <p class="featured-card__desc">Conception d'un NAS d'entreprise sous TrueNAS : pools ZFS, quotas, partages SMB/NFS et snapshots automatiques.</p>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn">À découvrir →</a>
+            <h3 class="featured-card__title" data-fr="Stockage TrueNAS" data-en="TrueNAS Storage">Stockage TrueNAS</h3>
+            <p class="featured-card__desc" data-fr="Conception d'un NAS d'entreprise sous TrueNAS : pools ZFS, quotas, partages SMB/NFS et snapshots automatiques." data-en="Design of an enterprise NAS on TrueNAS: ZFS pools, quotas, SMB/NFS shares and automatic snapshots.">Conception d'un NAS d'entreprise sous TrueNAS : pools ZFS, quotas, partages SMB/NFS et snapshots automatiques.</p>
+            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
 
         <article class="featured-card">
-          <div class="projet-banner bn-hci"><span>🧩</span><em class="featured-badge">Majeur</em></div>
+          <div class="projet-banner bn-hci"><span>🧩</span><em class="featured-badge" data-fr="Majeur" data-en="Major">Majeur</em></div>
           <div class="featured-body">
-            <h3 class="featured-card__title">Cluster Nutanix (HCI)</h3>
-            <p class="featured-card__desc">Administration d'une infrastructure hyperconvergée : déploiement de VMs via Prism Element et gestion du stockage distribué.</p>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn">À découvrir →</a>
+            <h3 class="featured-card__title" data-fr="Cluster Nutanix (HCI)" data-en="Nutanix Cluster (HCI)">Cluster Nutanix (HCI)</h3>
+            <p class="featured-card__desc" data-fr="Administration d'une infrastructure hyperconvergée : déploiement de VMs via Prism Element et gestion du stockage distribué." data-en="Administration of a hyperconverged infrastructure: VM deployment via Prism Element and distributed storage management.">Administration d'une infrastructure hyperconvergée : déploiement de VMs via Prism Element et gestion du stockage distribué.</p>
+            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
 
         <article class="featured-card">
-          <div class="projet-banner bn-objet"><span>🔐</span><em class="featured-badge">Majeur</em></div>
+          <div class="projet-banner bn-objet"><span>🔐</span><em class="featured-badge" data-fr="Majeur" data-en="Major">Majeur</em></div>
           <div class="featured-body">
-            <h3 class="featured-card__title">Scality Artesca (stockage S3)</h3>
-            <p class="featured-card__desc">Déploiement d'une solution de stockage objet S3 sécurisée pour des sauvegardes immuables résistantes aux ransomwares.</p>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn">À découvrir →</a>
+            <h3 class="featured-card__title" data-fr="Scality Artesca (stockage S3)" data-en="Scality Artesca (S3 storage)">Scality Artesca (stockage S3)</h3>
+            <p class="featured-card__desc" data-fr="Déploiement d'une solution de stockage objet S3 sécurisée pour des sauvegardes immuables résistantes aux ransomwares." data-en="Deployment of a secure S3 object storage solution for immutable, ransomware-resistant backups.">Déploiement d'une solution de stockage objet S3 sécurisée pour des sauvegardes immuables résistantes aux ransomwares.</p>
+            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
 
       </div>
 
-      <div class="project-section-title"><span>🛠️ Autres réalisations</span></div>
+      <div class="project-section-title"><span data-fr="🛠️ Autres réalisations" data-en="🛠️ Other work">🛠️ Autres réalisations</span></div>
 
       <div class="secondary-projects">
-
         <article class="secondary-card">
           <div class="projet-banner bn-ticket"><span>🎫</span></div>
           <div class="secondary-body">
             <div class="secondary-card__title">GLPI</div>
-            <div class="secondary-card__desc">Ticketing et gestion du parc informatique.</div>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;">À découvrir →</a>
+            <div class="secondary-card__desc" data-fr="Ticketing et gestion du parc informatique." data-en="Ticketing and IT asset management.">Ticketing et gestion du parc informatique.</div>
+            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
-
         <article class="secondary-card">
           <div class="projet-banner bn-voip"><span>☎️</span></div>
           <div class="secondary-body">
             <div class="secondary-card__title">Asterisk &amp; VoIP</div>
-            <div class="secondary-card__desc">Serveur IP-PBX, trunk SIP et téléphonie.</div>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;">À découvrir →</a>
+            <div class="secondary-card__desc" data-fr="Serveur IP-PBX, trunk SIP et téléphonie." data-en="IP-PBX server, SIP trunk and telephony.">Serveur IP-PBX, trunk SIP et téléphonie.</div>
+            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
-
         <article class="secondary-card">
           <div class="projet-banner bn-mail"><span>📮</span></div>
           <div class="secondary-body">
             <div class="secondary-card__title">Postfix Mail</div>
-            <div class="secondary-card__desc">Serveur de messagerie sécurisé sous Linux.</div>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;">À découvrir →</a>
+            <div class="secondary-card__desc" data-fr="Serveur de messagerie sécurisé sous Linux." data-en="Secure mail server on Linux.">Serveur de messagerie sécurisé sous Linux.</div>
+            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
-
         <article class="secondary-card">
           <div class="projet-banner bn-proxy"><span>⚖️</span></div>
           <div class="secondary-body">
             <div class="secondary-card__title">HAProxy</div>
-            <div class="secondary-card__desc">Répartition de charge et haute dispo.</div>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;">À découvrir →</a>
+            <div class="secondary-card__desc" data-fr="Répartition de charge et haute dispo." data-en="Load balancing and high availability.">Répartition de charge et haute dispo.</div>
+            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
-
         <article class="secondary-card">
           <div class="projet-banner bn-cisco"><span>🌐</span></div>
           <div class="secondary-body">
             <div class="secondary-card__title">Cisco Networking</div>
-            <div class="secondary-card__desc">VLANs, routage et sécurité des switches.</div>
-            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;">À découvrir →</a>
+            <div class="secondary-card__desc" data-fr="VLANs, routage et sécurité des switches." data-en="VLANs, routing and switch security.">VLANs, routage et sécurité des switches.</div>
+            <a href="https://github.com/Celinaaitbouali" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
-
         <article class="secondary-card">
           <div class="projet-banner bn-web"><span>💻</span></div>
           <div class="secondary-body">
-            <div class="secondary-card__title">Portfolio Web</div>
-            <div class="secondary-card__desc">Développement du présent site interactif.</div>
-            <a href="https://github.com/Celinaaitbouali/Celinaaitbouali.github.io" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;">À découvrir →</a>
+            <div class="secondary-card__title" data-fr="Portfolio Web" data-en="Web Portfolio">Portfolio Web</div>
+            <div class="secondary-card__desc" data-fr="Développement du présent site interactif." data-en="Development of this interactive website.">Développement du présent site interactif.</div>
+            <a href="https://github.com/Celinaaitbouali/Celinaaitbouali.github.io" target="_blank" rel="noopener" class="doc-btn" style="font-size:0.75rem; padding:0.4rem 0.7rem;" data-fr="À découvrir →" data-en="Explore →">À découvrir →</a>
           </div>
         </article>
-
       </div>
     </div>
   </section>
 
-  <!-- ═══ PAGE 6 : VEILLE TECH ═══════════════════════════════════ -->
+  <!-- ═══ VEILLE TECH ═══ -->
   <section class="page-section" id="veille">
     <div class="content-wrap">
       <div class="section-head" style="margin-bottom:2rem;">
-        <p class="eyebrow">Flux d'actualités IT</p>
-        <h2 class="section-h2">Veille technologique</h2>
+        <p class="eyebrow" data-fr="Flux d'actualités IT" data-en="IT news feed">Flux d'actualités IT</p>
+        <h2 class="section-h2" data-fr="Veille technologique" data-en="Tech watch">Veille technologique</h2>
       </div>
 
       <div class="search-container">
-        <input type="text" id="searchInput" class="search-input"
-               placeholder="🔍 Rechercher un sujet (Veeam, Cloud, Ransomware, Nutanix…)" onkeyup="filterVeille()">
+        <input type="text" id="searchInput" class="search-input" onkeyup="filterVeille()"
+               data-fr-ph="🔍 Rechercher un sujet (Veeam, Cloud, Ransomware, Nutanix…)"
+               data-en-ph="🔍 Search a topic (Veeam, Cloud, Ransomware, Nutanix…)"
+               placeholder="🔍 Rechercher un sujet (Veeam, Cloud, Ransomware, Nutanix…)">
       </div>
 
       <div class="news-list" id="newsList">
         <div class="news-item">
-          <div class="news-date">Juillet 2026</div>
+          <div class="news-date" data-fr="Juillet 2026" data-en="July 2026">Juillet 2026</div>
           <div class="news-content">
-            <div class="news-title">Immutabilité du stockage objet S3 &amp; Veeam v12</div>
-            <div class="news-desc">Protection renforcée contre les ransomwares via le verrouillage des objets S3 (Object Lock) et les dépôts Linux durcis.</div>
+            <div class="news-title" data-fr="Immutabilité du stockage objet S3 &amp; Veeam v12" data-en="S3 object storage immutability &amp; Veeam v12">Immutabilité du stockage objet S3 &amp; Veeam v12</div>
+            <div class="news-desc" data-fr="Protection renforcée contre les ransomwares via le verrouillage des objets S3 (Object Lock) et les dépôts Linux durcis." data-en="Stronger ransomware protection via S3 Object Lock and hardened Linux repositories.">Protection renforcée contre les ransomwares via le verrouillage des objets S3 (Object Lock) et les dépôts Linux durcis.</div>
           </div>
-          <span class="news-tag">Sauvegarde</span>
+          <span class="news-tag" data-fr="Sauvegarde" data-en="Backup">Sauvegarde</span>
         </div>
         <div class="news-item">
-          <div class="news-date">Juin 2026</div>
+          <div class="news-date" data-fr="Juin 2026" data-en="June 2026">Juin 2026</div>
           <div class="news-content">
-            <div class="news-title">Adoption accélérée des architectures hyperconvergées (HCI)</div>
-            <div class="news-desc">Migrations de VMware vSphere vers Nutanix AHV face aux évolutions de licences du marché.</div>
+            <div class="news-title" data-fr="Adoption accélérée des architectures hyperconvergées (HCI)" data-en="Accelerating adoption of hyperconverged infrastructure (HCI)">Adoption accélérée des architectures hyperconvergées (HCI)</div>
+            <div class="news-desc" data-fr="Migrations de VMware vSphere vers Nutanix AHV face aux évolutions de licences du marché." data-en="Migrations from VMware vSphere to Nutanix AHV amid shifting market licensing.">Migrations de VMware vSphere vers Nutanix AHV face aux évolutions de licences du marché.</div>
           </div>
           <span class="news-tag">Nutanix / Cloud</span>
         </div>
         <div class="news-item">
-          <div class="news-date">Mai 2026</div>
+          <div class="news-date" data-fr="Mai 2026" data-en="May 2026">Mai 2026</div>
           <div class="news-content">
-            <div class="news-title">AIOps et automatisation de la supervision avec Zabbix</div>
-            <div class="news-desc">Détection d'anomalies pour anticiper les pannes réseau et réduire les fausses alertes.</div>
+            <div class="news-title" data-fr="AIOps et automatisation de la supervision avec Zabbix" data-en="AIOps and monitoring automation with Zabbix">AIOps et automatisation de la supervision avec Zabbix</div>
+            <div class="news-desc" data-fr="Détection d'anomalies pour anticiper les pannes réseau et réduire les fausses alertes." data-en="Anomaly detection to anticipate network failures and reduce false alerts.">Détection d'anomalies pour anticiper les pannes réseau et réduire les fausses alertes.</div>
           </div>
-          <span class="news-tag">Supervision</span>
+          <span class="news-tag" data-fr="Supervision" data-en="Monitoring">Supervision</span>
         </div>
         <div class="news-item">
-          <div class="news-date">Avril 2026</div>
+          <div class="news-date" data-fr="Avril 2026" data-en="April 2026">Avril 2026</div>
           <div class="news-content">
-            <div class="news-title">Sécurisation des architectures Zero Trust en entreprise</div>
-            <div class="news-desc">Recommandations de l'ANSSI sur la segmentation réseau stricte et le contrôle dynamique des accès.</div>
+            <div class="news-title" data-fr="Sécurisation des architectures Zero Trust en entreprise" data-en="Securing Zero Trust architectures in the enterprise">Sécurisation des architectures Zero Trust en entreprise</div>
+            <div class="news-desc" data-fr="Recommandations de l'ANSSI sur la segmentation réseau stricte et le contrôle dynamique des accès." data-en="ANSSI recommendations on strict network segmentation and dynamic access control.">Recommandations de l'ANSSI sur la segmentation réseau stricte et le contrôle dynamique des accès.</div>
           </div>
-          <span class="news-tag">Cybersécurité</span>
+          <span class="news-tag" data-fr="Cybersécurité" data-en="Cybersecurity">Cybersécurité</span>
         </div>
-        <p class="news-empty" id="newsEmpty">Aucun résultat pour cette recherche.</p>
+        <p class="news-empty" id="newsEmpty" data-fr="Aucun résultat pour cette recherche." data-en="No results for this search.">Aucun résultat pour cette recherche.</p>
       </div>
     </div>
   </section>
 
-  <!-- ═══ PAGE 7 : CONTACT + QUIZ ════════════════════════════════ -->
+  <!-- ═══ CONTACT + QUIZ ═══ -->
   <section class="page-section" id="contact">
     <div class="content-wrap" style="text-align:center;">
       <div class="contact-card">
 
-        <!-- ── Vue 1 : le formulaire ── -->
         <div id="contactView">
-          <p class="eyebrow">Restons en contact</p>
-          <h2 class="section-h2" style="margin-bottom:1.5rem;">Envoyez-moi un message</h2>
+          <p class="eyebrow" data-fr="Restons en contact" data-en="Let's get in touch">Restons en contact</p>
+          <h2 class="section-h2" style="margin-bottom:1.5rem;" data-fr="Envoyez-moi un message" data-en="Send me a message">Envoyez-moi un message</h2>
 
-          <!-- 👉 FORMSPREE : remplacez xxxxxxxx par VOTRE identifiant de formulaire.
-               Voir les explications de Claude sous le code. -->
-          <form class="contact-form" id="contactForm"
-                action="https://formspree.io/f/xxxxxxxx" method="POST">
+          <!-- 👉 FORMSPREE : remplacez xxxxxxxx par VOTRE identifiant (voir explications). -->
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/xxxxxxxx" method="POST">
             <div class="form-group">
-              <label for="name">Votre nom / entreprise</label>
-              <input type="text" id="name" name="name" class="form-input" placeholder="Ex : Jean Dupont" required>
+              <label for="name" data-fr="Votre nom / entreprise" data-en="Your name / company">Votre nom / entreprise</label>
+              <input type="text" id="name" name="name" class="form-input" required
+                     data-fr-ph="Ex : Jean Dupont" data-en-ph="e.g. John Smith" placeholder="Ex : Jean Dupont">
             </div>
             <div class="form-group">
-              <label for="email">Votre adresse email</label>
-              <input type="email" id="email" name="email" class="form-input" placeholder="Ex : jean.dupont@email.com" required>
+              <label for="email" data-fr="Votre adresse email" data-en="Your email address">Votre adresse email</label>
+              <input type="email" id="email" name="email" class="form-input" required
+                     data-fr-ph="Ex : jean.dupont@email.com" data-en-ph="e.g. john.smith@email.com" placeholder="Ex : jean.dupont@email.com">
             </div>
             <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" class="form-textarea" placeholder="Votre message ou proposition d'alternance…" required></textarea>
+              <label for="message" data-fr="Message" data-en="Message">Message</label>
+              <textarea id="message" name="message" class="form-textarea" required
+                        data-fr-ph="Votre message ou proposition d'alternance…" data-en-ph="Your message or work-study offer…"
+                        placeholder="Votre message ou proposition d'alternance…"></textarea>
             </div>
-            <button type="submit" class="submit-btn" id="submitBtn">Envoyer le message 🚀</button>
+            <button type="submit" class="submit-btn" id="submitBtn" data-fr="Envoyer le message 🚀" data-en="Send message 🚀">Envoyer le message 🚀</button>
           </form>
 
           <div class="contact-foot">
-            <a href="mailto:celinaaitbouali03@gmail.com">📧 Mail direct</a>
+            <a href="mailto:celinaaitbouali03@gmail.com" data-fr="📧 Mail direct" data-en="📧 Direct email">📧 Mail direct</a>
             <a href="https://www.linkedin.com/in/celina-ait-bouali/" target="_blank" rel="noopener">💼 LinkedIn</a>
           </div>
         </div>
 
-        <!-- ── Vue 2 : succès + quiz (montrée après l'envoi) ── -->
         <div class="quiz-wrap" id="quizWrap">
-          <div class="quiz-ok-banner" id="okBanner">✅ Message envoyé ! Je vous réponds au plus vite.</div>
+          <div class="quiz-ok-banner" id="okBanner" data-fr="✅ Message envoyé ! Je vous réponds au plus vite." data-en="✅ Message sent! I'll get back to you soon.">✅ Message envoyé ! Je vous réponds au plus vite.</div>
 
           <div id="quizGame">
-            <p class="eyebrow" style="margin-bottom:1.25rem;">En attendant… un mini-quiz 🎮</p>
+            <p class="eyebrow" style="margin-bottom:1.25rem;" data-fr="En attendant… un mini-quiz 🎮" data-en="In the meantime… a mini quiz 🎮">En attendant… un mini-quiz 🎮</p>
             <div class="quiz-progress" id="quizProgress">Question 1 / 3</div>
             <div class="quiz-question" id="quizQuestion">…</div>
             <div class="quiz-answers" id="quizAnswers"></div>
             <div class="quiz-feedback" id="quizFeedback"></div>
-            <button class="quiz-next" id="quizNext" onclick="nextQuestion()">Suivant →</button>
+            <button class="quiz-next" id="quizNext" onclick="nextQuestion()" data-fr="Suivant →" data-en="Next →">Suivant →</button>
           </div>
 
           <div id="quizResult" style="display:none;">
-            <p class="eyebrow">Résultat</p>
+            <p class="eyebrow" data-fr="Résultat" data-en="Result">Résultat</p>
             <div class="quiz-score" id="quizScore">0 / 3</div>
             <p id="quizVerdict" style="color:var(--texte-doux);"></p>
-            <button class="quiz-restart" onclick="startQuiz()">↺ Rejouer</button>
+            <button class="quiz-restart" onclick="startQuiz()" data-fr="↺ Rejouer" data-en="↺ Play again">↺ Rejouer</button>
           </div>
         </div>
 
@@ -859,11 +805,13 @@ main.container { position: relative; z-index: 1; width: 100%; }
 
 </main>
 
-<!-- ═══════════════════════════════════════════════════════════════
-     JAVASCRIPT
-     ═══════════════════════════════════════════════════════════════ -->
 <script>
-/* ── 1. Navigation entre les pages ─────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════════
+   ÉTAT GLOBAL : langue courante
+   ══════════════════════════════════════════════════════════════════ */
+let lang = 'fr';   // 'fr' ou 'en'
+
+/* ── Navigation entre les pages ─────────────────────────────────── */
 function switchPage(pageId){
   document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.hud__nav button').forEach(b => b.classList.remove('active'));
@@ -874,7 +822,48 @@ function switchPage(pageId){
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ── 2. Filtre de la veille techno ─────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════════
+   THÈME CLAIR / SOMBRE
+   ══════════════════════════════════════════════════════════════════ */
+const iconMoon = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12.7 2.1a1 1 0 00-1.1 1.4 7 7 0 01-9 9 1 1 0 00-1.3 1.3A9 9 0 1012.7 2.1z'/></svg>";
+const iconSun  = "<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M12 7a5 5 0 100 10 5 5 0 000-10zm0-5a1 1 0 011 1v2a1 1 0 01-2 0V3a1 1 0 011-1zm0 16a1 1 0 011 1v2a1 1 0 01-2 0v-2a1 1 0 011-1zm10-6a1 1 0 010 2h-2a1 1 0 010-2h2zM5 12a1 1 0 010 2H3a1 1 0 010-2h2zm14.1 6.5a1 1 0 01-1.4 1.4l-1.4-1.4a1 1 0 011.4-1.4l1.4 1.4zM7.7 6.3A1 1 0 016.3 7.7L4.9 6.3a1 1 0 011.4-1.4l1.4 1.4zm11.4-1.4a1 1 0 010 1.4l-1.4 1.4a1 1 0 01-1.4-1.4l1.4-1.4a1 1 0 011.4 0zM7.7 17.7a1 1 0 01-1.4 0l-1.4 1.4a1 1 0 01-1.4-1.4l1.4-1.4a1 1 0 011.4 1.4z'/></svg>";
+
+function applyThemeIcon(){
+  const clair = document.documentElement.getAttribute('data-theme') === 'clair';
+  // En thème sombre, on propose de passer au clair (icône soleil), et inversement.
+  document.getElementById('themeBtn').innerHTML = clair ? iconMoon : iconSun;
+}
+function toggleTheme(){
+  const html = document.documentElement;
+  if (html.getAttribute('data-theme') === 'clair') html.removeAttribute('data-theme');
+  else html.setAttribute('data-theme', 'clair');
+  applyThemeIcon();
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BASCULE DE LANGUE FR / EN
+   Chaque élément traduit porte data-fr et data-en. Les champs de
+   formulaire portent data-fr-ph / data-en-ph pour leur placeholder.
+   ══════════════════════════════════════════════════════════════════ */
+function applyLang(){
+  document.querySelectorAll('[data-fr]').forEach(el => {
+    const val = el.getAttribute('data-' + lang);
+    if (val !== null) el.innerHTML = val;   // innerHTML : gère le gras dans la bio
+  });
+  document.querySelectorAll('[data-fr-ph]').forEach(el => {
+    const val = el.getAttribute('data-' + lang + '-ph');
+    if (val !== null) el.setAttribute('placeholder', val);
+  });
+  document.documentElement.setAttribute('lang', lang);
+  document.getElementById('langCode').textContent = (lang === 'fr') ? 'EN' : 'FR';
+  renderQuestion();   // le quiz suit la langue
+}
+function toggleLang(){
+  lang = (lang === 'fr') ? 'en' : 'fr';
+  applyLang();
+}
+
+/* ── Filtre de la veille ────────────────────────────────────────── */
 function filterVeille(){
   const q = document.getElementById('searchInput').value.toLowerCase();
   const items = document.querySelectorAll('#newsList .news-item');
@@ -887,60 +876,74 @@ function filterVeille(){
   document.getElementById('newsEmpty').style.display = visibles ? 'none' : 'block';
 }
 
-/* ── 3. Envoi du formulaire → le message part, puis le quiz s'ouvre ─ */
+/* ── Envoi du formulaire → quiz ─────────────────────────────────── */
 const form = document.getElementById('contactForm');
 form.addEventListener('submit', async (e) => {
-  e.preventDefault();                      // on gère l'envoi nous-mêmes
+  e.preventDefault();
   const btn = document.getElementById('submitBtn');
   btn.disabled = true;
-  btn.textContent = 'Envoi en cours…';
-
+  btn.textContent = (lang === 'fr') ? 'Envoi en cours…' : 'Sending…';
   const banner = document.getElementById('okBanner');
+
   try {
-    const res = await fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { 'Accept': 'application/json' }
-    });
-    // Si Formspree n'est pas encore configuré, on prévient sans bloquer le jeu
+    const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
     if (!res.ok){
-      banner.innerHTML = '⚠️ Le formulaire n\'est pas encore relié. Écrivez-moi à celinaaitbouali03@gmail.com — en attendant, jouez !';
+      banner.innerHTML = (lang === 'fr')
+        ? '⚠️ Le formulaire n\'est pas encore relié. Écrivez-moi à celinaaitbouali03@gmail.com — en attendant, jouez !'
+        : '⚠️ The form isn\'t connected yet. Email me at celinaaitbouali03@gmail.com — meanwhile, play!';
+    } else {
+      banner.innerHTML = document.getElementById('okBanner').getAttribute('data-' + lang);
     }
   } catch (err) {
-    banner.innerHTML = '⚠️ Connexion impossible pour l\'envoi. Écrivez-moi à celinaaitbouali03@gmail.com — en attendant, jouez !';
+    banner.innerHTML = (lang === 'fr')
+      ? '⚠️ Connexion impossible pour l\'envoi. Écrivez-moi à celinaaitbouali03@gmail.com — en attendant, jouez !'
+      : '⚠️ Couldn\'t connect to send. Email me at celinaaitbouali03@gmail.com — meanwhile, play!';
   }
 
-  // Dans tous les cas, on bascule sur l'écran quiz
   document.getElementById('contactView').style.display = 'none';
   document.getElementById('quizWrap').classList.add('show');
   form.reset();
   btn.disabled = false;
-  btn.textContent = 'Envoyer le message 🚀';
+  btn.textContent = document.getElementById('submitBtn').getAttribute('data-' + lang);
   startQuiz();
 });
 
-/* ── 4. Le mini-quiz (3 questions) ─────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════════
+   LE QUIZ — questions bilingues
+   ══════════════════════════════════════════════════════════════════ */
 const questions = [
   {
-    q: "Un serveur tombe en panne à 3 h du matin. Qui le remarque en premier ? 🌙",
-    answers: ["Zabbix, évidemment", "Le stagiaire insomniaque", "Personne, on verra demain"],
-    correct: 0,
-    good: "Exact ! Zabbix veille pendant que tout le monde dort. 📊",
-    bad: "Raté — c'est Zabbix qui monte la garde 24 h/24 ! 📊"
+    fr: { q: "Un serveur tombe en panne à 3 h du matin. Qui le remarque en premier ? 🌙",
+          answers: ["Zabbix, évidemment", "Le stagiaire insomniaque", "Personne, on verra demain"],
+          good: "Exact ! Zabbix veille pendant que tout le monde dort. 📊",
+          bad:  "Raté — c'est Zabbix qui monte la garde 24 h/24 ! 📊" },
+    en: { q: "A server crashes at 3 a.m. Who notices first? 🌙",
+          answers: ["Zabbix, obviously", "The sleepless intern", "Nobody, we'll see tomorrow"],
+          good: "Right! Zabbix keeps watch while everyone sleeps. 📊",
+          bad:  "Nope — Zabbix is the one on guard 24/7! 📊" },
+    correct: 0
   },
   {
-    q: "En sauvegarde, que veut vraiment dire la règle du 3-2-1 ? 💾",
-    answers: ["3 copies, 2 supports, 1 hors site", "3 cafés, 2 écrans, 1 cerveau", "3 clics, 2 minutes, 1 prière"],
-    correct: 0,
-    good: "Parfait ! 3 copies, 2 types de supports, 1 hors site. La base. ✅",
-    bad: "Presque : 3 copies, 2 supports différents, 1 hors site. 💾"
+    fr: { q: "En sauvegarde, que veut vraiment dire la règle du 3-2-1 ? 💾",
+          answers: ["3 copies, 2 supports, 1 hors site", "3 cafés, 2 écrans, 1 cerveau", "3 clics, 2 minutes, 1 prière"],
+          good: "Parfait ! 3 copies, 2 types de supports, 1 hors site. La base. ✅",
+          bad:  "Presque : 3 copies, 2 supports différents, 1 hors site. 💾" },
+    en: { q: "In backup, what does the 3-2-1 rule really mean? 💾",
+          answers: ["3 copies, 2 media, 1 off-site", "3 coffees, 2 screens, 1 brain", "3 clicks, 2 minutes, 1 prayer"],
+          good: "Perfect! 3 copies, 2 media types, 1 off-site. The basics. ✅",
+          bad:  "Almost: 3 copies, 2 different media, 1 off-site. 💾" },
+    correct: 0
   },
   {
-    q: "Quel est le vrai super-pouvoir d'une admin sys ? ⚡",
-    answers: ["Redémarrer et voir si ça remarche", "Parler couramment aux imprimantes", "Deviner les mots de passe des autres"],
-    correct: 0,
-    good: "Ha ! « As-tu essayé de redémarrer ? » — la magie opère à tous les coups. 🔌",
-    bad: "En vrai, le classique reste : éteindre puis rallumer. Ça marche toujours ! 🔌"
+    fr: { q: "Quel est le vrai super-pouvoir d'une admin sys ? ⚡",
+          answers: ["Redémarrer et voir si ça remarche", "Parler couramment aux imprimantes", "Deviner les mots de passe des autres"],
+          good: "Ha ! « As-tu essayé de redémarrer ? » — la magie opère à tous les coups. 🔌",
+          bad:  "En vrai, le classique reste : éteindre puis rallumer. Ça marche toujours ! 🔌" },
+    en: { q: "What's a sysadmin's true superpower? ⚡",
+          answers: ["Reboot and see if it works", "Speaking fluent printer", "Guessing everyone's passwords"],
+          good: "Ha! \"Have you tried turning it off and on again?\" — works every time. 🔌",
+          bad:  "Honestly, the classic wins: turn it off and back on. Always works! 🔌" },
+    correct: 0
   }
 ];
 
@@ -954,9 +957,12 @@ function startQuiz(){
 }
 
 function renderQuestion(){
+  const game = document.getElementById('quizGame');
+  if (!game || game.style.display === 'none') { /* on met quand même à jour si visible */ }
   locked = false;
-  const item = questions[qIndex];
-  document.getElementById('quizProgress').textContent = `Question ${qIndex + 1} / ${questions.length}`;
+  const item = questions[qIndex][lang];
+  const progTxt = (lang === 'fr') ? `Question ${qIndex + 1} / ${questions.length}` : `Question ${qIndex + 1} of ${questions.length}`;
+  document.getElementById('quizProgress').textContent = progTxt;
   document.getElementById('quizQuestion').textContent = item.q;
   document.getElementById('quizFeedback').textContent = '';
   document.getElementById('quizNext').classList.remove('show');
@@ -975,17 +981,18 @@ function renderQuestion(){
 function choose(i, btn){
   if (locked) return;
   locked = true;
-  const item = questions[qIndex];
+  const data = questions[qIndex];
+  const item = data[lang];
   const all = document.querySelectorAll('#quizAnswers .quiz-answer');
   all.forEach(a => a.disabled = true);
 
-  if (i === item.correct){
+  if (i === data.correct){
     btn.classList.add('correct');
     score++;
     document.getElementById('quizFeedback').textContent = item.good;
   } else {
     btn.classList.add('wrong');
-    all[item.correct].classList.add('correct');
+    all[data.correct].classList.add('correct');
     document.getElementById('quizFeedback').textContent = item.bad;
   }
   document.getElementById('quizNext').classList.add('show');
@@ -993,28 +1000,25 @@ function choose(i, btn){
 
 function nextQuestion(){
   qIndex++;
-  if (qIndex < questions.length){
-    renderQuestion();
-  } else {
-    showResult();
-  }
+  if (qIndex < questions.length) renderQuestion();
+  else showResult();
 }
 
 function showResult(){
   document.getElementById('quizGame').style.display = 'none';
-  const res = document.getElementById('quizResult');
-  res.style.display = 'block';
-  document.getElementById('quizScore').textContent = `${score} / ${questions.length}`;
-  const verdicts = [
-    "Pas de panique, l'important c'est de participer ! 😄",
-    "Pas mal du tout ! 👏",
-    "Presque parfait, bravo ! 🌟",
-    "Sans-faute — vous parlez déjà couramment l'infra ! 🏆"
-  ];
-  document.getElementById('quizVerdict').textContent = verdicts[score];
+  document.getElementById('quizResult').style.display = 'block';
+  const scoreTxt = (lang === 'fr') ? `${score} / ${questions.length}` : `${score} of ${questions.length}`;
+  document.getElementById('quizScore').textContent = scoreTxt;
+  const verdicts = {
+    fr: ["Pas de panique, l'important c'est de participer ! 😄", "Pas mal du tout ! 👏", "Presque parfait, bravo ! 🌟", "Sans-faute — vous parlez déjà couramment l'infra ! 🏆"],
+    en: ["No worries, it's all about taking part! 😄", "Not bad at all! 👏", "Almost perfect, well done! 🌟", "Flawless — you already speak fluent infra! 🏆"]
+  };
+  document.getElementById('quizVerdict').textContent = verdicts[lang][score];
 }
 
-/* ── 5. Fond animé en particules ───────────────────────────────── */
+/* ══════════════════════════════════════════════════════════════════
+   FOND ANIMÉ (couleur des points liée au thème)
+   ══════════════════════════════════════════════════════════════════ */
 const canvas = document.getElementById('particles-canvas');
 const ctx = canvas.getContext('2d');
 let width  = canvas.width  = window.innerWidth;
@@ -1023,16 +1027,16 @@ window.addEventListener('resize', () => {
   width  = canvas.width  = window.innerWidth;
   height = canvas.height = window.innerHeight;
 });
-
+function particleColor(alpha){
+  const rgb = getComputedStyle(document.documentElement).getPropertyValue('--particule').trim();
+  return `rgba(${rgb}, ${alpha})`;
+}
 const particles = [];
 const particleCount = Math.floor((width * height) / 18000);
-
 class Particle {
   constructor(){
-    this.x = Math.random() * width;
-    this.y = Math.random() * height;
-    this.vx = (Math.random() - 0.5) * 0.6;
-    this.vy = (Math.random() - 0.5) * 0.6;
+    this.x = Math.random() * width; this.y = Math.random() * height;
+    this.vx = (Math.random() - 0.5) * 0.6; this.vy = (Math.random() - 0.5) * 0.6;
     this.radius = Math.random() * 1.8 + 1;
   }
   update(){
@@ -1041,19 +1045,15 @@ class Particle {
     if (this.y < 0 || this.y > height) this.vy *= -1;
   }
   draw(){
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(232, 180, 188, 0.4)';
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fillStyle = particleColor(0.4); ctx.fill();
   }
 }
 for (let i = 0; i < particleCount; i++) particles.push(new Particle());
-
 function animate(){
   ctx.clearRect(0, 0, width, height);
   for (let i = 0; i < particles.length; i++){
-    particles[i].update();
-    particles[i].draw();
+    particles[i].update(); particles[i].draw();
     for (let j = i + 1; j < particles.length; j++){
       const dx = particles[i].x - particles[j].x;
       const dy = particles[i].y - particles[j].y;
@@ -1062,15 +1062,18 @@ function animate(){
         ctx.beginPath();
         ctx.moveTo(particles[i].x, particles[i].y);
         ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.strokeStyle = `rgba(232, 180, 188, ${0.15 - dist / 700})`;
-        ctx.lineWidth = 0.6;
-        ctx.stroke();
+        ctx.strokeStyle = particleColor(0.15 - dist / 700);
+        ctx.lineWidth = 0.6; ctx.stroke();
       }
     }
   }
   requestAnimationFrame(animate);
 }
 animate();
+
+/* ── Initialisation ─────────────────────────────────────────────── */
+applyThemeIcon();
+applyLang();
 </script>
 </body>
 </html>
